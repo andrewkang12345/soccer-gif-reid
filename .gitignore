@@ -48,3 +48,4 @@ Labels-v3.json
 share/
 demo_inputs/
 reports/demo_predictions/
+!demo_assets/arsenal_city/arsenal_city_full_demo_inputs.zip
