@@ -1,5 +1,30 @@
 # Soccer GIF ReID
 
+## Run the current model
+
+Run these commands from the repository root. The v8 checkpoint and SoccerNet crops are shared separately; [DATA.md](DATA.md) explains where to put them. For a video demo, prepare `roster/<player name>/<photo>.jpg` with cropped reference photos for at least two players, a short match clip, and YOLO detector weights. Keep reference photos separate from the video being tested.
+
+Create `.venv` with `python -m venv .venv` if needed. On a GPU machine, install a CUDA-enabled PyTorch build in that environment first, then install this project with `.\.venv\Scripts\python.exe -m pip install -e ".[video]"`. Check that `torch.cuda.is_available()` returns `True`; otherwise use `--device cpu`. Add the `jnr` extra only if you plan to use the optional jersey-number model.
+
+To see how the matcher ranks roster photos for fixed SoccerNet examples:
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.soccernet_full_v2.demo_predictions --split train --count 10 --device cuda:0 --output reports/demo_predictions/train_run
+```
+
+Change `train` to `val` or `test` for the other splits. This writes contact sheets and rankings under the output directory. These examples start from player crops, so they do not test detection or tracking. Ten selected cases are not a split-wide accuracy estimate.
+
+To watch the detector, tracker and matcher process a video, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m experiments.soccernet_full_v2.demo_video `
+  --video path/to/clip.mp4 --roster path/to/roster --detector path/to/yolo11n.pt `
+  --checkpoint runs/soccernet_full_v8/best.pt --device cuda:0 `
+  --preview --output reports/demo_predictions/preview_run.mp4
+```
+
+The window shows each annotated frame as it is processed. Press `Q` or `Esc`, or close the window, to stop; the MP4 keeps the frames processed so far. Choose a new output filename for each run. Preview requires a graphical desktop and does not guarantee playback at the source frame rate. The matcher can still assign a wrong name, so this is a demo rather than a measured live-broadcast result. For optional jersey-number reading, add `--roster-numbers path/to/numbers.json --ocr-numbers --number-reader jnr` after installing `.[video,jnr]` and the external JNR checkpoint described in [the demo guide](experiments/soccernet_full_v2/DEMO.md).
+
 > **Repository note:** start with [INDEX.md](INDEX.md) (current layout) and [reports/EXPERIMENT_STATUS.md](reports/EXPERIMENT_STATUS.md). Datasets, checkpoints and media are not in this repository — see [DATA.md](DATA.md). Sections below are the original September working notes and reference paths on the training host.
 
 Train a roster-conditioned image retrieval model on **MuPNIT-ReID queries with kit/background augmentation, retaining their original visual quality**, paired with clean reference images. The initial stage freezes OpenAI CLIP ViT-L/14 and trains the exact GIF `ProjectionModel` (768 → Linear 512 → BatchNorm → ReLU → Linear 768 → BatchNorm). Both the CLIP output and projected embedding are L2 normalized. The objective is GIF's Circle Loss, applied bidirectionally between query and reference branches.

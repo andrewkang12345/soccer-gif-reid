@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
+.pytest_tmp/
 .yolo/
 .browsers/
 .tools/
@@ -45,3 +46,5 @@ ranked_images.jsonl
 vanilla_clip_predictions.jsonl
 Labels-v3.json
 share/
+demo_inputs/
+reports/demo_predictions/
