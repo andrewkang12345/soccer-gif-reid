@@ -7,11 +7,14 @@ name = "soccer-gif-reid"
 version = "0.1.0"
 description = "Asymmetric broadcast-to-roster adaptation of GIF CLIP-ReID-Proj"
 requires-python = ">=3.10"
-dependencies = ["torch>=2.2", "torchvision>=0.17", "numpy>=1.24", "Pillow>=10", "opencv-python>=4.8", "PyYAML>=6", "pytorch-metric-learning==2.9.0", "clip @ git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6", "packaging", "ftfy", "regex", "tqdm"]
+dependencies = ["torch>=2.2", "torchvision>=0.17", "numpy>=1.24", "Pillow>=10", "opencv-python>=4.8", "PyYAML>=6", "pytorch-metric-learning==2.9.0", "clip @ git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6", "packaging", "ftfy", "regex", "requests", "tqdm"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
 masks = ["ultralytics>=8.3"]
+video = ["ultralytics>=8.3", "lap>=0.5.12"]
+ocr = ["rapidocr>=3.10", "onnxruntime>=1.20"]
+jnr = ["timm>=1.0.11,<1.1"]
 
 [project.scripts]
 soccer-reid-prepare = "soccer_gif_reid.prepare:main"
@@ -26,3 +29,4 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+addopts = ["-p", "no:cacheprovider", "--basetemp=.pytest_tmp"]

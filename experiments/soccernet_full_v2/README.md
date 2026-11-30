@@ -24,10 +24,11 @@ From `/mnt/data/soccer_gif_reid`:
 bash experiments/soccernet_full_v2/run_identity_disjoint.sh --resume
 ```
 
-The clean run is already active in tmux `soccer_full_v8_clean`. Its wrapper trains, scores the
+The clean run completed and passed verification on 2026-10-21. Its wrapper trains, scores the
 selected checkpoint and baselines, computes validation-selected roster-number fusion, and
-independently recounts the saved rankings. A companion `soccer_full_v8_report` session writes
-`reports/soccernet_full_v2/results_soccernet_full_v8.md` when verification finishes.
+independently recounts the saved rankings. See the
+[v8 results](../../reports/soccernet_full_v2/results_soccernet_full_v8.md) and
+[data and checkpoint setup](../../DATA.md).
 
 `train_v2.py` disables auxiliary pretraining by default. If `--ssl-epochs` is explicitly positive,
 it excludes every auxiliary match with a held-out roster ID/name or missing roster metadata.

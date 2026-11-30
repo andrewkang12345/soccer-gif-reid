@@ -7,8 +7,16 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 from soccer_gif_reid.common import image_paths,digest_file,atomic_json,atomic_write
 from experiments.ap3d_no_quality_v2.evaluate import load_model
-from .screen_references import CROP_MARGIN,MIN_CONFIDENCE,MIN_SUBJECT_PIXELS,crop_box
 from .train import Images
+
+CROP_MARGIN=.10
+MIN_CONFIDENCE=.30
+MIN_SUBJECT_PIXELS=56
+
+
+def crop_box(box,width,height):
+ x0,y0,x1,y1=[float(v) for v in box];mx=CROP_MARGIN*(x1-x0);my=CROP_MARGIN*(y1-y0)
+ return [max(0.,x0-mx),max(0.,y0-my),min(float(width),x1+mx),min(float(height),y1+my)]
 
 
 def roster_crops(paths,cache_dir,device='cuda:0',weights='/mnt/data/sports_reID/yolo11m-seg.pt'):
@@ -40,7 +48,7 @@ def roster_crops(paths,cache_dir,device='cuda:0',weights='/mnt/data/sports_reID/
  return out,skipped
 
 @torch.inference_mode()
-def rank(checkpoint,roster,query,device='cuda:0',top_k=10,max_frames=64,cache=None,roster_crop=True,crop_dir=None,roster_numbers=None,photo_weight=1.):
+def rank(checkpoint,roster,query,device='cuda:0',top_k=10,max_frames=64,cache=None,roster_crop=True,crop_dir=None,roster_numbers=None,photo_weight=1.,roster_weights=None):
  if top_k<1 or max_frames<1:raise ValueError('top-k and max-frames must be positive')
  if not 0<=photo_weight<=1:raise ValueError('photo-weight must be between 0 and 1')
  if photo_weight<1 and roster_numbers is None:raise ValueError('Number fusion requires --roster-numbers')
@@ -52,7 +60,7 @@ def rank(checkpoint,roster,query,device='cuda:0',top_k=10,max_frames=64,cache=No
   ids.append(rel.parts[0])
  fingerprint=hashlib.sha256(json.dumps({'checkpoint':digest_file(checkpoint),'files':[(str(p.relative_to(roster)),digest_file(p)) for p in refs],'preprocess':'letterbox_clip_224_v1','roster_crop':roster_crop,'aggregation':'normalized mean of individually normalized embeddings'}).encode()).hexdigest()
  undetected=[]
- if roster_crop:refs,undetected=roster_crops(refs,crop_dir or (Path(cache).parent if cache else roster.parent)/'roster_person_crops',device)
+ if roster_crop:refs,undetected=roster_crops(refs,crop_dir or (Path(cache).parent if cache else roster.parent)/'roster_person_crops',device,roster_weights or '/mnt/data/sports_reID/yolo11m-seg.pt')
  model,payload=load_model(checkpoint,device)
  if payload['kind']!='clip':raise ValueError('This experiment expects a GIF CLIP projection checkpoint')
  numbers=None;adapted=None
@@ -96,9 +104,10 @@ def main():
  p.add_argument('--device',default='cuda:0');p.add_argument('--top-k',type=int,default=10);p.add_argument('--max-frames',type=int,default=64);p.add_argument('--cache');p.add_argument('--output')
  p.add_argument('--no-roster-crop',action='store_true',help='Use whole roster photographs instead of dominant-person crops')
  p.add_argument('--crop-dir',help='Where cropped roster photographs are written')
+ p.add_argument('--roster-weights',help='YOLO segmentation checkpoint for cropping full roster photographs')
  p.add_argument('--roster-numbers',help='JSON mapping roster folder names to jersey numbers; duplicate numbers are allowed')
  p.add_argument('--photo-weight',type=float,default=1.,help='Photo fraction in a fused prototype; use a weight chosen on validation')
- a=p.parse_args();result=rank(a.checkpoint,a.roster,a.query,a.device,a.top_k,a.max_frames,a.cache,not a.no_roster_crop,a.crop_dir,a.roster_numbers,a.photo_weight)
+ a=p.parse_args();result=rank(a.checkpoint,a.roster,a.query,a.device,a.top_k,a.max_frames,a.cache,not a.no_roster_crop,a.crop_dir,a.roster_numbers,a.photo_weight,a.roster_weights)
  if a.output:atomic_json(a.output,result)
  print(json.dumps(result,indent=2))
 if __name__=='__main__':main()

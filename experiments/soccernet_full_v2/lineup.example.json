@@ -1,0 +1,14 @@
+{
+  "Red Team": {
+    "kit_color": "red",
+    "starters": ["Alex Example"],
+    "used_substitutes": [],
+    "unused_substitutes": []
+  },
+  "Blue Team": {
+    "kit_color": "sky_blue",
+    "starters": ["Casey Example"],
+    "used_substitutes": [],
+    "unused_substitutes": []
+  }
+}

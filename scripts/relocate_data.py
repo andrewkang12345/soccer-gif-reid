@@ -1,27 +1,64 @@
-"""Rewrite the absolute data paths in the shared manifest to this checkout's location.
+"""Point SoccerNet v2 manifest image paths at this checkout after extraction."""
 
-The manifest records image and mask paths under the original training host's root
-(/mnt/data/soccer_gif_reid/). After unzipping the shared data archive at the repository
-root, run this once:
-
-    python scripts/relocate_data.py
-
-The manifest's SHA-256 changes, so run configs written afterwards record a different
-manifest_sha256 than the published runs; the rows themselves are unchanged.
-"""
+import json
 from pathlib import Path
 
-OLD = '/mnt/data/soccer_gif_reid/'
-root = Path(__file__).resolve().parents[1]
-new = str(root) + '/'
-data = root / 'data/soccernet_full_v2'
 
-for path in [data / 'manifest.jsonl', data / 'backup_prerepartition/masked_queries.jsonl']:
-    if not path.exists():
-        print('missing', path)
-        continue
-    text = path.read_text()
-    count = text.count(OLD)
-    if new != OLD and count:
-        path.write_text(text.replace(OLD, new))
-    print(f'{path.relative_to(root)}: {count} paths -> {new}')
+DATA_SUFFIX = "/data/soccernet_full_v2/"
+IMAGE_FIELDS = ("path", "person_mask", "shirt_mask", "shorts_mask")
+
+
+def local_image_path(value, root):
+    normalized = value.replace("\\", "/")
+    start = normalized.lower().find(DATA_SUFFIX)
+    if start < 0:
+        return value
+    relative = normalized[start + len(DATA_SUFFIX):]
+    if ".." in Path(relative).parts:
+        raise ValueError(f"Image path leaves the data directory: {value}")
+    return (root / "data/soccernet_full_v2" / relative).as_posix()
+
+
+def relocate_file(path, root):
+    if not path.is_file():
+        print("missing", path)
+        return 0
+
+    changed = 0
+    rows = []
+    with path.open(encoding="utf-8") as source:
+        for line in source:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            for field in IMAGE_FIELDS:
+                value = row.get(field)
+                if isinstance(value, str):
+                    updated = local_image_path(value, root)
+                    if updated != value:
+                        row[field] = updated
+                        changed += 1
+            rows.append(row)
+
+    if changed:
+        with path.open("w", encoding="utf-8", newline="\n") as target:
+            for row in rows:
+                target.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"{path.relative_to(root)}: {changed} image paths updated")
+    return changed
+
+
+def main():
+    root = Path(__file__).resolve().parents[1]
+    data = root / "data/soccernet_full_v2"
+    manifest = data / "manifest.jsonl"
+    if not manifest.is_file():
+        raise FileNotFoundError(f"Dataset manifest missing: {manifest}. See DATA.md")
+    relocate_file(manifest, root)
+    backup = data / "backup_prerepartition/masked_queries.jsonl"
+    if backup.is_file():
+        relocate_file(backup, root)
+
+
+if __name__ == "__main__":
+    main()
