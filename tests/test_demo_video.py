@@ -8,8 +8,11 @@ import torch
 
 from experiments.soccernet_full_v2 import demo_video
 from experiments.soccernet_full_v2.demo_video import (
-    ShotCutDetector, TrackState, fuse_number_prototypes, load_lineup,
-    revoke_conflicting_name, run_video, shirt_color_scores,
+    ShotCutDetector, TrackState, run_video,
+)
+from experiments.soccernet_full_v2.optional_cues import (
+    fuse_number_prototypes, load_lineup, observe_kit, observe_number,
+    revoke_conflicting_name, shirt_color_scores,
 )
 
 
@@ -46,10 +49,10 @@ def test_shirt_colors_and_team_votes_hold_unknown_when_color_is_missing():
     assert shirt_color_scores(red, kits)["Arsenal"] > 0.9
     assert shirt_color_scores(blue, kits)["Manchester City"] > 0.9
     state = TrackState()
-    state.observe_kit(black, kits)
-    state.observe_kit(red, kits)
+    observe_kit(state, black, kits)
+    observe_kit(state, red, kits)
     assert state.team is None
-    state.observe_kit(red, kits)
+    observe_kit(state, red, kits)
     assert state.team == "Arsenal"
 
 
@@ -130,8 +133,8 @@ def test_conflicting_confirmed_number_revokes_displayed_name():
     state.name = "Alex"
     state.feature_sum = torch.tensor([1.0, 0.0])
     state.observations = 3
-    state.observe_number(9, 2)
-    state.observe_number(9, 2)
+    observe_number(state, 9, 2)
+    observe_number(state, 9, 2)
     assert state.number == 9
     assert revoke_conflicting_name(state, {"Alex": 7, "Blair": 9}, {})
     assert state.name is None
@@ -182,11 +185,11 @@ def test_track_uses_confirmed_ocr_number_as_candidate_gate():
     state = TrackState()
     identities = ["Alex", "Blair"]
     prototypes = torch.eye(2)
-    state.observe_number(7, 2)
+    observe_number(state, 7, 2)
     state.observe(torch.tensor([0.6, 0.8]), identities, prototypes,
                   2, 0.0, candidate_indices=[])
     assert state.name is None
-    state.observe_number(7, 2)
+    observe_number(state, 7, 2)
     assert state.number == 7
     state.observe(torch.tensor([0.6, 0.8]), identities, prototypes,
                   2, 0.0, candidate_indices=[0])

@@ -5,9 +5,9 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from experiments.ap3d_comparison.prepare import windows
-from experiments.ap3d_comparison.train import validate_clips
-from experiments.ap3d_comparison.model import AP3DEncoder
+from archive.superseded.exp_ap3d_comparison.prepare import windows
+from archive.superseded.exp_ap3d_comparison.train import validate_clips
+from archive.superseded.exp_ap3d_comparison.model import AP3DEncoder
 
 
 def test_windows_do_not_stitch_gaps_tracks_or_duplicate_suffixes():

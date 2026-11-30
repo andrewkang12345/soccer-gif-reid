@@ -48,24 +48,10 @@ class RosterMatcher:
             for identity in self.identities
         ])
         self.prototypes = self.photo_prototypes
-        self.number_anchor_hash = payload.get("config", {}).get("number_anchors_sha256")
         if photo_weight < 1:
-            self.prototypes = self.number_prototypes(roster_numbers, photo_weight)
+            from .optional_cues import number_prototypes
 
-    def number_prototypes(self, roster_numbers, photo_weight):
-        from .numbers import CACHE, load
-
-        if self.model.number_adapter is None:
-            raise ValueError("Checkpoint has no trained number adapter")
-        if not CACHE.is_file():
-            raise FileNotFoundError(f"Missing trained number anchors: {CACHE}")
-        if self.number_anchor_hash and digest_file(CACHE) != self.number_anchor_hash:
-            raise ValueError("Number anchors differ from training")
-        with torch.inference_mode():
-            adapted = self.model.number_adapter(load(self.device)).float().cpu()
-        numbers = json.loads(Path(roster_numbers).read_text(encoding="utf-8"))
-        return fuse_number_prototypes(
-            self.photo_prototypes, self.identities, numbers, adapted, photo_weight)
+            self.prototypes = number_prototypes(self, payload, roster_numbers, photo_weight)
 
     @torch.inference_mode()
     def _encode(self, images):
@@ -80,73 +66,6 @@ class RosterMatcher:
     def encode_crops(self, crops):
         images = [Image.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)) for crop in crops]
         return self._encode(images)
-
-
-def fuse_number_prototypes(photos, identities, numbers, number_features, photo_weight):
-    from .numbers import label
-
-    if not isinstance(numbers, dict):
-        raise ValueError("Roster numbers must map player names to shirt numbers")
-    missing = sorted(set(identities) - set(numbers))
-    if missing:
-        raise ValueError(f"Missing roster numbers for: {missing}")
-    labels = [label(numbers[name]) for name in identities]
-    if any(number < 0 for number in labels):
-        raise ValueError("Roster numbers must be integers from 0 through 99")
-    return F.normalize(photo_weight * photos +
-                       (1 - photo_weight) * number_features[labels], dim=-1)
-
-
-def load_lineup(path, identities, use_colors=True):
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    kits = {}
-    teams = {}
-    for team, entry in data.items():
-        if not isinstance(entry, dict):
-            continue
-        if use_colors:
-            color = entry.get("kit_color")
-            if color not in {"red", "sky_blue"}:
-                raise ValueError(f"Unsupported or missing kit color for {team}")
-            kits[team] = color
-        for role in ("starters", "used_substitutes", "unused_substitutes"):
-            for name in entry.get(role, []):
-                if name in teams:
-                    raise ValueError(f"Player listed on multiple teams: {name}")
-                teams[name] = team
-    missing = sorted(set(identities) - set(teams))
-    if missing:
-        raise ValueError(f"Players missing from lineup: {missing}")
-    if len(set(kits.values())) != len(kits):
-        raise ValueError("Team kit colors must differ")
-    return kits, teams
-
-
-def shirt_color_scores(crop, kits):
-    height, width = crop.shape[:2]
-    shirt = crop[int(height * 0.2):int(height * 0.65),
-                 int(width * 0.2):int(width * 0.8)]
-    if shirt.size == 0:
-        return {team: 0.0 for team in kits}
-    hsv = cv2.cvtColor(shirt, cv2.COLOR_BGR2HSV)
-    hue, saturation, value = cv2.split(hsv)
-    colored = (saturation > 55) & (value > 55)
-    masks = {
-        "red": ((hue < 12) | (hue > 170)) & colored,
-        "sky_blue": (hue >= 85) & (hue <= 115) & (saturation > 45) & (value > 65),
-    }
-    return {team: float(masks[color].mean()) for team, color in kits.items()}
-
-
-def revoke_conflicting_name(state, roster_numbers, teams):
-    if state.name is None:
-        return False
-    if ((state.number is not None and roster_numbers and
-         roster_numbers[state.name] != state.number) or
-            (state.team is not None and teams and teams[state.name] != state.team)):
-        state.revoke_name()
-        return True
-    return False
 
 
 @dataclass
@@ -189,38 +108,6 @@ class TrackState:
         if changed or self.appearance_changes == 0:
             self.last_feature = feature.clone()
         return changed
-
-    def observe_team(self, team):
-        if team is None:
-            return
-        self.team_scores[team] = self.team_scores.get(team, 0.0) + 1.0
-        self.team_observations += 1
-        if self.team_observations >= 2:
-            ranked = sorted(self.team_scores.items(), key=lambda item: item[1], reverse=True)
-            runner_up = ranked[1][1] if len(ranked) > 1 else 0.0
-            self.team = ranked[0][0] if ranked[0][1] >= 2 * runner_up else None
-
-    def observe_number(self, reading, min_votes):
-        if reading is None:
-            return
-        from .jersey_ocr import confirmed_number
-
-        self.number_votes[reading] += 1
-        self.number = confirmed_number(self.number_votes, min_votes)
-
-    def observe_kit(self, crop, kits):
-        scores = shirt_color_scores(crop, kits)
-        ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
-        if len(ranked) < 2 or ranked[0][1] < 0.15 or ranked[0][1] < 1.5 * ranked[1][1]:
-            return
-        team, evidence = ranked[0]
-        self.team_scores[team] = self.team_scores.get(team, 0.0) + evidence
-        self.team_observations += 1
-        if self.team_observations >= 2:
-            totals = sorted(self.team_scores.items(), key=lambda item: item[1], reverse=True)
-            runner_up = totals[1][1] if len(totals) > 1 else 0.0
-            if totals[0][1] >= 1.5 * runner_up:
-                self.team = totals[0][0]
 
     def observe(self, feature, identities, prototypes, min_observations, min_margin,
                 min_similarity=None, candidate_indices=None, min_agree=1):
@@ -295,39 +182,11 @@ def run_video(args, detector=None, matcher=None, number_reader=None):
     if matcher is None:
         matcher = RosterMatcher(args.checkpoint, args.roster, args.device,
                                 args.roster_numbers, args.photo_weight)
-    auto_team = getattr(args, "auto_team", False)
-    kits, teams = (load_lineup(args.lineup, matcher.identities, use_colors=not auto_team)
-                   if getattr(args, "lineup", None) else ({}, {}))
-    team_indices = {team: [index for index, name in enumerate(matcher.identities)
-                           if teams.get(name) == team] for team in set(teams.values())}
-    read_numbers = getattr(args, "ocr_numbers", False)
-    roster_numbers = {}
-    if read_numbers:
-        from .numbers import label
+    cues = None
+    if getattr(args, "ocr_numbers", False) or getattr(args, "lineup", None):
+        from .optional_cues import OptionalCues
 
-        roster_numbers = json.loads(Path(args.roster_numbers).read_text(encoding="utf-8"))
-        missing = sorted(set(matcher.identities) - set(roster_numbers))
-        if missing:
-            raise ValueError(f"Missing roster numbers for: {missing}")
-        roster_numbers = {name: label(roster_numbers[name]) for name in matcher.identities}
-        if any(number < 0 for number in roster_numbers.values()):
-            raise ValueError("OCR roster numbers must be integers from 0 through 99")
-        if number_reader is None:
-            if getattr(args, "number_reader", "rapidocr") == "jnr":
-                from .jersey_model import JerseyModelReader
-
-                number_reader = JerseyModelReader(
-                    args.jnr_checkpoint, args.jnr_source, roster_numbers.values(), args.device,
-                    args.jnr_min_score, args.jnr_max_uncertainty)
-            else:
-                from .jersey_ocr import JerseyNumberReader
-
-                number_reader = JerseyNumberReader(roster_numbers.values())
-
-    if auto_team:
-        from .team_color import AutoTeamColors
-
-        team_colors = AutoTeamColors(teams, roster_numbers)
+        cues = OptionalCues(args, matcher.identities, number_reader)
 
     capture = cv2.VideoCapture(str(args.video))
     if not capture.isOpened():
@@ -370,10 +229,7 @@ def run_video(args, detector=None, matcher=None, number_reader=None):
     track_bounds = {}
     last_named = {}
     name_switches = Counter()
-    ocr_reads = 0
-    ocr_confirmed = set()
     appearance_resets = 0
-    evidence_revocations = 0
     preview_stopped = False
     preview_start = None
     frames = 0
@@ -386,8 +242,8 @@ def run_video(args, detector=None, matcher=None, number_reader=None):
             if not args.no_cut_detection and cut_detector.update(frame, frames):
                 reset_tracker(detector)
                 states.clear()
-                if auto_team:
-                    team_colors = AutoTeamColors(teams, roster_numbers)
+                if cues is not None:
+                    cues.reset()
                 shot_index += 1
                 shot_start = frames
                 cut_frames.append(frames)
@@ -415,8 +271,8 @@ def run_video(args, detector=None, matcher=None, number_reader=None):
                     track_bounds[key][1] = frames
                     if (frames - shot_start) % args.sample_every == 0 and min(x2 - x1, y2 - y1) >= args.min_crop_side:
                         crop = frame[y1:y2, x1:x2]
-                        if kits and not auto_team:
-                            state.observe_kit(crop, kits)
+                        if cues is not None:
+                            cues.observe_kit(state, crop)
                         crops.append(crop)
                         sampled_ids.append(track_id)
             if crops:
@@ -424,38 +280,14 @@ def run_video(args, detector=None, matcher=None, number_reader=None):
                 for track_id, feature in zip(sampled_ids, features):
                     if states[track_id].check_appearance(feature, getattr(args, "appearance_threshold", 0.35)):
                         appearance_resets += 1
-                        if auto_team:
-                            team_colors.forget(track_id)
-                if read_numbers:
-                    readings = (number_reader.read_crops(crops)
-                                if hasattr(number_reader, "read_crops") else
-                                [number_reader(crop) for crop in crops])
-                    for track_id, reading in zip(sampled_ids, readings):
-                        state = states[track_id]
-                        ocr_reads += int(reading is not None)
-                        state.observe_number(reading, getattr(args, "min_ocr_votes", 2))
-                        if state.number is not None:
-                            ocr_confirmed.add((shot_index, track_id))
-                if auto_team:
-                    from .team_color import shirt_descriptor
-
-                    for track_id, crop in zip(sampled_ids, crops):
-                        descriptor = shirt_descriptor(crop)
-                        team_colors.observe(track_id, states[track_id].number, descriptor)
-                        states[track_id].observe_team(team_colors.predict(descriptor))
+                        if cues is not None:
+                            cues.forget(track_id)
+                if cues is not None:
+                    cues.observe_crops(states, sampled_ids, crops, shot_index)
                 for track_id, feature in zip(sampled_ids, features):
                     state = states[track_id]
-                    if revoke_conflicting_name(state, roster_numbers, teams):
-                        evidence_revocations += 1
-                    candidates = team_indices.get(state.team, []) if (kits or auto_team) else None
-                    if read_numbers and state.number is not None:
-                        matching = [index for index, name in enumerate(matcher.identities)
-                                    if roster_numbers[name] == state.number]
-                        candidates = [index for index in matching if index in candidates] if candidates is not None else matching
-                    elif getattr(args, "require_ocr_number", False):
-                        candidates = []
-                    prototypes = (getattr(matcher, "photo_prototypes", matcher.prototypes)
-                                  if auto_team and state.number is None else matcher.prototypes)
+                    candidates, prototypes = (cues.candidates(state, matcher) if cues is not None
+                                              else (None, matcher.prototypes))
                     state.observe(feature, matcher.identities, prototypes,
                                              args.min_observations, args.min_margin,
                                              args.min_similarity, candidates,
@@ -513,33 +345,21 @@ def run_video(args, detector=None, matcher=None, number_reader=None):
           f"({frames / max(elapsed, 1e-6):.2f} fps); "
           f"tracked IDs: {len(tracked_ids)}, named IDs: {len(named_ids)}, "
           f"shot cuts: {cut_frames}, appearance resets: {appearance_resets}, "
-          f"evidence revocations: {evidence_revocations}"
+          f"evidence revocations: {cues.evidence_revocations if cues is not None else 0}"
           + (", preview stopped early" if preview_stopped else "")
-          + (f", OCR reads: {ocr_reads}, OCR-confirmed IDs: {len(ocr_confirmed)}"
-             if read_numbers else ""))
+          + (f", OCR reads: {cues.ocr_reads}, OCR-confirmed IDs: {len(cues.ocr_confirmed)}"
+             if cues is not None and cues.read_numbers else ""))
 
 
 def main():
+    from .optional_cues import add_arguments, validate_args
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--roster", type=Path, required=True)
     parser.add_argument("--detector", type=Path, required=True, help="YOLO detector weights")
     parser.add_argument("--checkpoint", type=Path, default=ROOT / "runs/soccernet_full_v8/best.pt")
-    parser.add_argument("--roster-numbers", type=Path)
-    parser.add_argument("--ocr-numbers", action="store_true",
-                        help="Read visible shirt digits before ranking names")
-    parser.add_argument("--number-reader", choices=("rapidocr", "jnr"), default="rapidocr")
-    parser.add_argument("--jnr-source", type=Path, default=ROOT / "weights/uncertainty_jnr_source")
-    parser.add_argument("--jnr-checkpoint", type=Path, default=ROOT / "weights/uncertainty_jnr_small.pt")
-    parser.add_argument("--jnr-min-score", type=float, default=0.5)
-    parser.add_argument("--jnr-max-uncertainty", type=float, default=0.5)
-    parser.add_argument("--require-ocr-number", action="store_true",
-                        help="Leave a track Unknown until its shirt number is confirmed")
-    parser.add_argument("--min-ocr-votes", type=int, default=2)
-    parser.add_argument("--photo-weight", type=float, default=1.0)
-    parser.add_argument("--lineup", type=Path, help="Match lineup JSON with red and sky_blue kit colors")
-    parser.add_argument("--auto-team", action="store_true",
-                        help="Infer team colors from repeated shirt-number reads; ignore lineup kit_color")
+    add_arguments(parser)
     parser.add_argument("--output", type=Path, default=ROOT / "reports/demo_predictions/video.mp4")
     parser.add_argument("--predictions", type=Path,
                         help="Write per-track displayed names for later blind evaluation")
@@ -573,31 +393,14 @@ def main():
             parser.error(f"Missing file: {path}")
     if not args.roster.is_dir():
         parser.error(f"Missing roster directory: {args.roster}")
-    if args.lineup is not None and not args.lineup.is_file():
-        parser.error(f"Missing lineup file: {args.lineup}")
-    if args.auto_team and (args.lineup is None or not args.ocr_numbers):
-        parser.error("--auto-team requires --lineup and --ocr-numbers")
-    if not 0 <= args.photo_weight <= 1:
-        parser.error("Photo-weight must be in [0, 1]")
-    if args.photo_weight < 1 and (args.roster_numbers is None or not args.roster_numbers.is_file()):
-        parser.error("Number fusion requires an existing --roster-numbers JSON file")
-    if args.ocr_numbers and (args.roster_numbers is None or not args.roster_numbers.is_file()):
-        parser.error("OCR requires an existing --roster-numbers JSON file")
-    if args.require_ocr_number and not args.ocr_numbers:
-        parser.error("--require-ocr-number requires --ocr-numbers")
-    if args.ocr_numbers and args.number_reader == "jnr" and not args.jnr_checkpoint.is_file():
-        parser.error(f"Missing JNR checkpoint: {args.jnr_checkpoint}")
-    if args.ocr_numbers and args.number_reader == "jnr" and not args.jnr_source.is_dir():
-        parser.error(f"Missing JNR source: {args.jnr_source}")
-    if not 0 <= args.jnr_min_score <= 1 or not 0 <= args.jnr_max_uncertainty <= 1:
-        parser.error("JNR score and uncertainty gates must be in [0, 1]")
+    validate_args(parser, args)
     if args.output.exists():
         parser.error(f"Output already exists: {args.output}")
     if args.predictions is not None and args.predictions.exists():
         parser.error(f"Predictions already exist: {args.predictions}")
     if args.preview_max_width < 1:
         parser.error("--preview-max-width must be positive")
-    if args.sample_every < 1 or args.min_observations < 1 or args.min_ocr_votes < 1 or not 1 <= args.min_agree <= 5 or args.min_crop_side < 1 or args.track_ttl < 1 or args.max_frames < 0:
+    if args.sample_every < 1 or args.min_observations < 1 or not 1 <= args.min_agree <= 5 or args.min_crop_side < 1 or args.track_ttl < 1 or args.max_frames < 0:
         parser.error("Sampling, crop size, and TTL must be positive; max-frames must be nonnegative")
     if not 0 <= args.conf <= 1 or args.min_margin < 0:
         parser.error("Confidence must be in [0, 1] and min-margin must be nonnegative")
