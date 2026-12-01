@@ -1,6 +1,6 @@
 # Soccer player re-identification — full experiment status
 
-_Updated 2026-10-22. Current model: `runs/soccernet_full_v8/best.pt` (completed and verified
+_Updated 2026-12-01. Current model: `runs/soccernet_full_v8/best.pt` (completed and verified
 2026-10-21, paired-data only). Previous run: `runs/soccernet_full_v7/` (historical, auxiliary
 identity leakage found). Frozen supervised manifest: `4f9de598127cd103…`._
 
@@ -107,6 +107,17 @@ bootstrap, even before the leakage caveat. Whole-split photo retrieval, across a
 identities, was Rank-1 7.80%, mAP 8.96% for v8 and 10.29%, 10.34% for v7 (frozen CLIP 3.87%,
 4.44%). Number reading within the match roster: v8 33.8%, v7 31.4%, chance 7.2%.
 Independent float64 recounts can reorder nearly tied images relative to float32 metrics.
+
+### DINOv2 backbone comparison
+
+On the same 1,448 test crops, frozen DINOv2 ViT-S/14 scored 8.43% within-match Rank-1 and
+12.83% mAP. Frozen CLIP ViT-L/14 scored 14.85% and 19.12%. With projection heads trained
+on identical unaugmented soccer pairs and both backbones frozen, DINOv2 reached 11.12%
+Rank-1 and 17.22% mAP, while CLIP reached 22.03% and 26.87%. CLIP's paired Rank-1 lead
+was 10.91 percentage points (95% player-clustered bootstrap CI 6.59–15.50). The full v8
+recipe remains the strongest within-match photo retriever in this comparison.
+See the [DINOv2 comparison report](soccernet_full_v2/dinov2_comparison.md) for whole-split
+scores, uncertainty estimates, and reproduction instructions.
 
 ## 5. Argentina–France remains poor
 

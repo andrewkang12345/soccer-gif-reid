@@ -72,7 +72,7 @@ The training command also scores the saved NBA-trained GIF projection on the soc
 Download that checkpoint to reproduce the cross-sport comparison. See
 [data and checkpoint setup](DATA.md).
 
-## Midterm results
+## Photo retrieval and ablations
 
 Photo-only retrieval ranks individual reference photos. Within-match evaluation uses
 reference-covered players observed in the labeled match. Whole-split evaluation uses
@@ -80,9 +80,17 @@ all 818 test reference photos.
 
 | Model | Within-match Rank-1 | Within-match mAP | Whole-split Rank-1 | Whole-split mAP |
 |---|---:|---:|---:|---:|
+| Frozen DINOv2 ViT-S/14 | 8.43% | 12.83% | 0.90% | 1.72% |
 | Frozen CLIP ViT-L/14 | 14.85% | 19.12% | 3.87% | 4.44% |
+| DINOv2 + soccer projection head | 11.12% | 17.22% | 2.56% | 2.85% |
+| CLIP + soccer projection head | 22.03% | 26.87% | **8.77%** | 8.92% |
 | MuPNIT-trained GIF projection | 14.99% | 23.18% | 2.35% | 4.44% |
-| Soccer v8 | **23.07%** | **28.23%** | **7.80%** | **8.96%** |
+| Soccer v8 | **23.07%** | **28.23%** | 7.80% | **8.96%** |
+
+With identical soccer training batches and both backbones frozen, the CLIP projection
+head led DINOv2 by 10.91 percentage points in within-match Rank-1 (paired 95% CI
+6.59–15.50 points). The full v8 recipe includes augmentation, visual fine-tuning, and
+jersey-number supervision. See the [DINOv2 comparison](reports/soccernet_full_v2/dinov2_comparison.md).
 
 Fusion ranks one prototype per identity, combining reference embeddings with CLIP
 text embeddings for known roster numbers. The photo weight of 0.5 was selected on validation.

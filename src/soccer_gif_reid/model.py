@@ -8,12 +8,12 @@ from torch.nn import functional as F
 
 
 class ProjectionModel(nn.Module):
-    """Exact GIF ProjectionModel, including parameter names for upstream weights."""
+    """GIF projection head, with a 768-dimensional input for upstream weights."""
 
-    def __init__(self):
+    def __init__(self, input_dim=768):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Linear(768, 512), nn.BatchNorm1d(512), nn.ReLU(),
+            nn.Linear(input_dim, 512), nn.BatchNorm1d(512), nn.ReLU(),
             nn.Linear(512, 768), nn.BatchNorm1d(768),
         )
 
