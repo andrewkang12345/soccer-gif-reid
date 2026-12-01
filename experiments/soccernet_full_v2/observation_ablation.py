@@ -86,17 +86,23 @@ def build_prototypes(refs, ref_ids, adapted, numbers, alpha):
     return photo, proto
 
 
-def eval_groups(q, meta, proto, selections):
+def eval_groups(q, meta, proto, selections, roster_keys=None):
     """Rank each group's averaged selected crops against its match roster.
 
     ``selections``: {(pid, game): list of crop row indices}. Returns per-group ranks.
+    ``roster_keys``: keys that define each game's candidate roster; defaults to
+    ``selections``. Pass the full group set when scoring a subset of groups, so
+    the task does not get easier just because fewer groups are being scored.
     """
+    roster_by_game = defaultdict(set)
+    for key in (roster_keys if roster_keys is not None else selections):
+        roster_by_game[key[1]].add(key[0])
     by_game = defaultdict(list)
     for key in selections:
         by_game[key[1]].append(key)
     ranks = {}
     for game, keys in by_game.items():
-        roster = sorted({k[0] for k in keys if k[0] in proto})
+        roster = sorted({pid for pid in roster_by_game[game] if pid in proto})
         if len(roster) < 2:
             continue
         matrix = torch.stack([proto[pid] for pid in roster])
@@ -116,10 +122,11 @@ def metrics(ranks):
             'MRR': float(np.mean(1 / r)), 'units': len(r)}
 
 
-def k1_exhaustive(q, meta, proto, group_rows):
+def k1_exhaustive(q, meta, proto, group_rows, roster_keys=None):
     """Every crop predicted once, averaged within group then across groups."""
     singles = {(pid, game, i): [i] for (pid, game), idx in group_rows.items() for i in idx}
-    crop_ranks = eval_groups(q, meta_singles(meta, singles), proto, singles)
+    crop_ranks = eval_groups(q, meta_singles(meta, singles), proto, singles,
+                             roster_keys if roster_keys is not None else group_rows)
     per_group = defaultdict(list)
     for (pid, game, _i), rank in crop_ranks.items():
         per_group[(pid, game)].append(rank)
@@ -198,22 +205,23 @@ def main():
         for k in K_VALUES:
             rng = random.Random(SEED + k)
             sel = {key: rng.sample(v, k) for key, v in sorted(group_rows.items()) if len(v) >= k}
-            out['drop'][k] = metrics(eval_groups(q, test_q, proto, sel))
+            out['drop'][k] = metrics(eval_groups(q, test_q, proto, sel, group_rows))
 
         out['all'] = metrics(eval_groups(q, test_q, proto, dict(group_rows)))
 
         # Fixed cohort: only groups with >= COHORT_MIN crops, the same groups at
         # every k, so nothing but the observation count changes between settings.
         cohort = {key: v for key, v in group_rows.items() if len(v) >= COHORT_MIN}
-        ch = {'k1_exhaustive': k1_exhaustive(q, test_q, proto, cohort)}
+        ch = {'k1_exhaustive': k1_exhaustive(q, test_q, proto, cohort, group_rows)}
         rng = random.Random(SEED)
         ch['k1_random'] = metrics(eval_groups(q, test_q, proto,
-                                              {k: rng.sample(v, 1) for k, v in sorted(cohort.items())}))
+                                              {k: rng.sample(v, 1) for k, v in sorted(cohort.items())},
+                                              group_rows))
         for k in K_COHORT:
             rng = random.Random(SEED + k)
             sel = {key: rng.sample(v, k) for key, v in sorted(cohort.items())}
-            ch[f'k{k}'] = metrics(eval_groups(q, test_q, proto, sel))
-        ch['all'] = metrics(eval_groups(q, test_q, proto, cohort))
+            ch[f'k{k}'] = metrics(eval_groups(q, test_q, proto, sel, group_rows))
+        ch['all'] = metrics(eval_groups(q, test_q, proto, cohort, group_rows))
         out['cohort_min8'] = ch
         report['protocols'][tag] = out
 
