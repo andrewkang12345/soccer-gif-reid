@@ -37,7 +37,7 @@ everything else fixed and varies only the observation count k.
   per group; treat differences under ~3 points between adjacent settings as
   noise.
 - **Scoring**: identical to `score_split` in
-  [`number_channel.py`](../../experiments/soccernet_full_v2/number_channel.py) —
+  [`number_channel.py`](../soccernet_full_v2/number_channel.py) —
   per-match retrieval against one prototype per roster player,
   `normalize(α · photo_prototype + (1 − α) · number_anchor)`, with α = 0.5
   (the validation-chosen fusion weight) and α = 1.0 (photos only).
@@ -112,7 +112,7 @@ python -m experiments.soccernet_full_v2.observation_ablation --device cpu
 ```
 
 The script is
-[`experiments/soccernet_full_v2/observation_ablation.py`](../../experiments/soccernet_full_v2/observation_ablation.py)
+[`experiments/soccernet_full_v2/observation_ablation.py`](../soccernet_full_v2/observation_ablation.py)
 (it lives in the package because it imports the project's model, metadata and
 dataset helpers). It needs the prepared dataset, `runs/soccernet_full_v8/best.pt`,
 `weights/number_text.pt`, and the CLIP backbone (see [DATA.md](../../DATA.md)).
