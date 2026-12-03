@@ -92,3 +92,22 @@ def test_score_tracks_reports_ocr_reads_separately_from_name_ranking(tmp_path):
         "known_total": 1, "unknown_with_confirmed_number": 0,
     }
     assert report["tracks"][0]["ocr"]["reads"] == [7, 7]
+
+
+def test_score_tracks_keeps_photo_and_fused_rankings_separate(tmp_path):
+    crop = tmp_path / "crop.jpg"
+    Image.fromarray(np.zeros((12, 12, 3), dtype=np.uint8)).save(crop)
+    rows = [{"shot": "0", "track_id": "1", "sample_paths": str(crop),
+             "true_name_or_unknown": "Alex"}]
+
+    class Matcher:
+        identities = ["Alex", "Blair"]
+        photo_prototypes = torch.eye(2)
+        prototypes = torch.flip(torch.eye(2), dims=[0])
+
+        def encode_crops(self, crops):
+            return torch.tensor([[1.0, 0.0] for _ in crops])
+
+    report = score_tracks(rows, tmp_path / "labels.csv", Matcher(), Matcher.prototypes)
+    assert report["summary"]["photo"]["known_correct"] == 1
+    assert report["summary"]["photo_number"]["known_correct"] == 0

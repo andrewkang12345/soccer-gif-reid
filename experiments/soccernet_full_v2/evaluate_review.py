@@ -62,7 +62,7 @@ def rank(feature, prototypes, identities):
 
 def score_tracks(rows, review_csv, matcher, number_prototypes=None,
                  number_reader=None, roster_numbers=None, min_ocr_votes=2):
-    methods = {"photo": matcher.prototypes}
+    methods = {"photo": getattr(matcher, "photo_prototypes", matcher.prototypes)}
     if number_prototypes is not None:
         methods["photo_number"] = number_prototypes
     totals = {name: {"known_correct": 0, "known_total": 0,
@@ -157,9 +157,10 @@ def main():
     if not 0 <= args.jnr_min_score <= 1 or not 0 <= args.jnr_max_uncertainty <= 1:
         parser.error("JNR score and uncertainty gates must be in [0, 1]")
     rows = read_labels(args.review_csv, args.seed_labels)
-    matcher = RosterMatcher(args.checkpoint, args.roster, args.device)
-    numbers = (matcher.number_prototypes(args.roster_numbers, args.photo_weight)
-               if args.roster_numbers else None)
+    photo_weight = args.photo_weight if args.roster_numbers else 1.0
+    matcher = RosterMatcher(args.checkpoint, args.roster, args.device,
+                            args.roster_numbers, photo_weight)
+    numbers = matcher.prototypes if args.roster_numbers else None
     roster_numbers = (json.loads(args.roster_numbers.read_text(encoding="utf-8"))
                       if args.ocr_numbers else None)
     if args.ocr_numbers:
