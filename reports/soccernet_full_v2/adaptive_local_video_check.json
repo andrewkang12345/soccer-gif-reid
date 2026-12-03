@@ -1,0 +1,58 @@
+{
+  "protocol": {
+    "review_csv": "reports/local_baseline/review_yolo11s_botsort_1800/labels.csv",
+    "seed_labels": "reports/soccernet_full_v2/video_cue_ablation_1800_labels.csv",
+    "checkpoint": "runs/soccernet_full_v8/best.pt",
+    "roster": "demo_inputs/arsenal_city/roster_starters",
+    "known_player_tracks": 22,
+    "off_roster_tracks_excluded_from_top1": 12,
+    "samples_per_track": "up to three frozen review crops",
+    "prototype": "photo-only; no number fusion",
+    "aggregation": "global/full use normalized mean; adaptive uses identity score pooling at temperature 10"
+  },
+  "frozen_adaptive_config": {
+    "query_local_weight": 0.4,
+    "query_margin": 0.03,
+    "reference_similarity": 0.8,
+    "reference_local_weight": 0.5,
+    "reference_local_images": 25,
+    "reference_images": 42
+  },
+  "results": {
+    "global_photo_only": {
+      "correct": 6,
+      "total": 22,
+      "rank1": 0.2727272727272727,
+      "local_tracks": 0,
+      "local_query_frames": 0
+    },
+    "full_global_local": {
+      "correct": 5,
+      "total": 22,
+      "rank1": 0.22727272727272727,
+      "local_tracks": 22,
+      "local_query_frames": 65
+    },
+    "adaptive_global_local": {
+      "correct": 5,
+      "total": 22,
+      "rank1": 0.22727272727272727,
+      "local_tracks": 4,
+      "local_query_frames": 12
+    },
+    "robust_adaptive_global_local": {
+      "correct": 5,
+      "total": 22,
+      "rank1": 0.22727272727272727,
+      "local_tracks": 4,
+      "local_query_frames": 12
+    }
+  },
+  "decision": "Do not transfer the complete-tracklet adaptive local policy to streaming photo-only video. Keep it scoped to infer.py with the validated number-fused score-pooling recipe.",
+  "caveats": [
+    "This is a frozen-parameter transfer check, not a threshold-selection set.",
+    "The check scores selected crops rather than every displayed video frame.",
+    "Only 22 clear known-player tracks are scored, so the result is directional rather than a full-match estimate.",
+    "Unknown rejection is outside this Top-1 comparison and remains handled by the selected JNR video path."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "question": "Can the selected YOLO11s detector run faster through Core ML on Apple Silicon?",
+  "environment": {
+    "device": "Apple MPS / ONNX Runtime CoreMLExecutionProvider",
+    "ultralytics_version": "8.4.224",
+    "coremltools_version": "9.0",
+    "onnxruntime_version": "1.32.0",
+    "torch_version": "2.15.0",
+    "detector": "yolo11s.pt",
+    "image_size": 640,
+    "confidence": 0.15,
+    "tracker": "configs/botsort_no_gmc.yaml"
+  },
+  "direct_coreml_export": {
+    "status": "failed",
+    "reason": "coremltools 9.0 could not lower YOLO11 attention's dynamic TorchScript shape operations under torch 2.15.0. Scalarizing the first length-one constant exposed a second unsupported dynamic view, so no third-party converter patch was retained."
+  },
+  "onnx_coreml_execution_provider": {
+    "export": {
+      "format": "Static ONNX, batch 1, 640x640, FP32, opset 18",
+      "runtime_provider_observed": "CoreMLExecutionProvider"
+    },
+    "600_frames": {
+      "pytorch_mps": {
+        "wall_seconds": 17.1,
+        "detected_tracks": 57,
+        "exported_tracks": 41,
+        "person_frames": 9912,
+        "mean_track_continuity": 0.991856
+      },
+      "onnx_coreml": {
+        "wall_seconds": 19.02,
+        "detected_tracks": 62,
+        "exported_tracks": 43,
+        "person_frames": 10023,
+        "mean_track_continuity": 0.954813
+      },
+      "wall_time_change_percent": 11.23
+    },
+    "1800_frames": {
+      "pytorch_mps": {
+        "wall_seconds": 51.8,
+        "detected_tracks": 191,
+        "exported_tracks": 157,
+        "person_frames": 20612,
+        "mean_track_continuity": 0.953964,
+        "tracks_at_least_300_frames": 22
+      },
+      "onnx_coreml": {
+        "wall_seconds": 54.19,
+        "detected_tracks": 196,
+        "exported_tracks": 163,
+        "person_frames": 21162,
+        "mean_track_continuity": 0.949,
+        "tracks_at_least_300_frames": 21
+      },
+      "wall_time_change_percent": 4.61
+    },
+    "static_batch_4_followup": {
+      "format": "Static ONNX, batch 4, 640x640, FP32, opset 18",
+      "runtime_provider_observed": "CoreMLExecutionProvider",
+      "frames": 120,
+      "pytorch_mps_fps": 86.94653548826051,
+      "onnx_coreml_fps": 78.52195506629046,
+      "onnx_throughput_change_percent": -9.69,
+      "pytorch_person_detections": 2402,
+      "onnx_person_detections": 2424,
+      "integer_box_difference_frames": 120,
+      "decision": "Reject before end-to-end tracking: static batch 4 remained slower than native PyTorch/MPS and changed detections on every screened frame."
+    }
+  },
+  "decision": "Reject the detector backend replacement. ONNX Runtime did select CoreMLExecutionProvider, but batch 1 remained 4.6% slower after amortizing startup over 1,800 frames and changed downstream track association. A static batch-4 follow-up was 9.7% slower than the accepted PyTorch/MPS batch-4 path and changed all screened integer boxes. Retain native PyTorch/MPS YOLO11s."
+}

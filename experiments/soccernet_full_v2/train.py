@@ -61,20 +61,25 @@ class Images(Dataset):
 def paired_forward(model, q, g, microbatch=8):
     # Encode in chunks, but run the head jointly so batch normalization sees both domains.
     # Fine-tuning retains the final-block graphs across chunks, not a full CLIP graph.
-    with torch.autocast('cuda', dtype=torch.bfloat16):
-        base = torch.cat([model.encode_base(x) for x in torch.cat([q, g]).cuda().split(microbatch)])
-    with torch.autocast('cuda', enabled=False):
+    device = next(model.parameters()).device
+    amp = device.type == 'cuda'
+    with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=amp):
+        batches = torch.cat([q, g]).to(device, non_blocking=amp).split(microbatch)
+        base = torch.cat([model.encode_base(x) for x in batches])
+    with torch.autocast(device_type=device.type, enabled=False):
         return F.normalize(model.projection(base.float()), dim=-1).chunk(2)
 
 
 @torch.inference_mode()
 def evaluate(model, q, g, workers=4, base=False, artifact=None):
-    model.eval(); features = []
+    model.eval(); features = []; device = next(model.parameters()).device
+    amp = device.type == 'cuda'
     for rows in [q, g]:
         out = []
-        for x in DataLoader(Images(rows), batch_size=16, num_workers=workers, pin_memory=True):
-            with torch.autocast('cuda', dtype=torch.bfloat16):
-                out.append((model.encode_base(x.cuda()) if base else model(x.cuda())).float().cpu())
+        for x in DataLoader(Images(rows), batch_size=16, num_workers=workers, pin_memory=amp):
+            x = x.to(device, non_blocking=amp)
+            with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=amp):
+                out.append((model.encode_base(x) if base else model(x)).float().cpu())
         features.append(torch.cat(out))
     result = retrieval_metrics(*features, [r['pid'] for r in q], [r['pid'] for r in g])
     if artifact:

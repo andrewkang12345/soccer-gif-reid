@@ -1,0 +1,83 @@
+{
+  "selection": "The existing manual-kit score 0.15 and dominance ratio 1.5 were reused; two consecutive opposing observations were required before reviewing any event.",
+  "video_sha256": "da39d46fd58bbc22f59cc9a6c757e3e204dbf71a3bddf0ec707f48b8e0e98486",
+  "tracking": {
+    "detector": "YOLO11s",
+    "detector_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+    "tracker": "botsort.yaml",
+    "ultralytics_version": "8.4.224",
+    "confidence": 0.15,
+    "image_size": 640,
+    "sample_every": 10
+  },
+  "guard": {
+    "minimum_shirt_color_score": 0.15,
+    "minimum_top_vs_runner_up_ratio": 1.5,
+    "consecutive_opposing_observations": 2
+  },
+  "full_1800_frame_screen": {
+    "events": 2,
+    "manually_confirmed_identity_switches": 2,
+    "manually_confirmed_false_resets": 0,
+    "details": [
+      {
+        "shot": 1,
+        "track_id": 115,
+        "frame": 420,
+        "previous_team": "Manchester City",
+        "new_team": "Arsenal",
+        "score": 0.3345070422535211,
+        "runner_up_score": 0.0,
+        "manual_review": "Tracker ID changed from a Manchester City player to an Arsenal player."
+      },
+      {
+        "shot": 2,
+        "track_id": 1,
+        "frame": 930,
+        "previous_team": "Manchester City",
+        "new_team": "Arsenal",
+        "score": 0.97511025836,
+        "runner_up_score": 0.0,
+        "manual_review": "Tracker ID changed from Manchester City number 9 Erling Haaland to a red/orange sideline worker."
+      }
+    ]
+  },
+  "integrated_600_frame_run": {
+    "team_switch_resets": 1,
+    "event": {
+      "shot": 1,
+      "track_id": 115,
+      "frame": 420
+    },
+    "affected_track_frames": 62,
+    "affected_track_display": {
+      "Unknown": 62
+    },
+    "processing_fps": 6.138122244134219,
+    "appearance_resets": 0
+  },
+  "optimized_cadence_regression": {
+    "configuration": "named-sample-every 30, min-crop-side 60, named-min-crop-side 80, MPS FP16, ReID batch size 32, and JNR early stop",
+    "failure_before_decoupling": "An 1800-frame run performed no team-switch resets because named-track ReID cadence and crop gates also suppressed kit checks.",
+    "fix": "Run the lightweight kit check at the base sample cadence independently of ReID gates and force one fresh ReID observation after a detected switch.",
+    "post_fix_1000_frame_run": {
+      "team_switch_checks": 1385,
+      "team_switch_resets": 1,
+      "event": {
+        "shot": 1,
+        "track_id": 115,
+        "frame": 420
+      },
+      "event_matches_original_screen": true,
+      "false_resets_observed": 0,
+      "note": "The frame-930 screen event belongs to a track that remains Unknown throughout the integrated run, so it has no confirmed identity evidence to reset."
+    }
+  },
+  "decision": "Keep --team-switch-reset as an opt-in immediate-stream safety guard. It precisely located two true switches, but the integrated scored output did not change, so this is not claimed as an accuracy gain and remains disabled by default. Keep kit checks independent of ReID sampling so crop-saving optimizations cannot disable the guard.",
+  "caveats": [
+    "The thresholds and event review use the same development clip.",
+    "The guard requires a manual two-team lineup with supported kit colors.",
+    "Delayed and finalized rendering are rejected until one tracker ID can be represented as multiple logical identity segments.",
+    "This detects cross-team changes only; within-team identity switches remain possible."
+  ]
+}

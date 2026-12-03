@@ -1,0 +1,17 @@
+# BoT-SORT with camera-motion compensation disabled.
+#
+# This retains the Ultralytics 8.4.224 BoT-SORT association defaults. It is an
+# opt-in throughput profile for continuous broadcast shots; use botsort.yaml
+# when footage has strong camera motion until this profile is validated there.
+tracker_type: botsort
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 30
+match_thresh: 0.8
+fuse_score: true
+gmc_method: none
+proximity_thresh: 0.5
+appearance_thresh: 0.8
+with_reid: false
+model: auto

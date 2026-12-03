@@ -1,0 +1,168 @@
+{
+  "selection": "Crop fraction and separate query/reference fusion weights selected on validation MRR; only the selected crop was encoded for test.",
+  "checkpoint": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/best.pt",
+  "fractions": [
+    0.55,
+    0.62,
+    0.72,
+    0.82,
+    0.9
+  ],
+  "weights": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "chosen": {
+    "fraction": 0.55,
+    "query_weight": 0.2,
+    "reference_weight": 0.3,
+    "rank1": 0.9655172413793104,
+    "top3": 1.0,
+    "MRR": 0.9827586206896551,
+    "median_rank": 1,
+    "units": 116,
+    "assignment_rank1": 0.9655172413793104
+  },
+  "top_validation_candidates": [
+    {
+      "fraction": 0.55,
+      "query_weight": 0.2,
+      "reference_weight": 0.3,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    {
+      "fraction": 0.55,
+      "query_weight": 0.3,
+      "reference_weight": 0.2,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    {
+      "fraction": 0.55,
+      "query_weight": 0.4,
+      "reference_weight": 0.1,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    {
+      "fraction": 0.55,
+      "query_weight": 0.3,
+      "reference_weight": 0.3,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    {
+      "fraction": 0.55,
+      "query_weight": 0.5,
+      "reference_weight": 0.1,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    {
+      "fraction": 0.55,
+      "query_weight": 0.2,
+      "reference_weight": 0.4,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    {
+      "fraction": 0.55,
+      "query_weight": 0.4,
+      "reference_weight": 0.2,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    {
+      "fraction": 0.55,
+      "query_weight": 0.3,
+      "reference_weight": 0.4,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    {
+      "fraction": 0.55,
+      "query_weight": 0.4,
+      "reference_weight": 0.3,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    {
+      "fraction": 0.55,
+      "query_weight": 0.5,
+      "reference_weight": 0.2,
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    }
+  ],
+  "test": {
+    "global_only": {
+      "rank1": 0.9344262295081968,
+      "top3": 0.9836065573770492,
+      "MRR": 0.9605646630236796,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9398907103825137
+    },
+    "selected": {
+      "rank1": 0.9453551912568307,
+      "top3": 0.9836065573770492,
+      "MRR": 0.9671220400728598,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9508196721311475
+    }
+  },
+  "caveats": [
+    "This doubles CLIP encoding for the selected deployment view.",
+    "The test split was reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

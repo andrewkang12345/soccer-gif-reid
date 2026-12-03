@@ -1,0 +1,15 @@
+# BoT-SORT baseline with detector-feature ReID enabled.
+# Keep every association setting identical to the Ultralytics 8.4.224 default
+# so the paired review isolates the effect of appearance embeddings.
+tracker_type: botsort
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 30
+match_thresh: 0.8
+fuse_score: true
+gmc_method: sparseOptFlow
+proximity_thresh: 0.5
+appearance_thresh: 0.8
+with_reid: true
+model: auto

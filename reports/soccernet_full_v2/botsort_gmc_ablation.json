@@ -1,0 +1,158 @@
+{
+  "question": "Can BoT-SORT camera-motion compensation be removed to reduce video latency without degrading the reviewed identity output?",
+  "video": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+  "environment": {
+    "device": "Apple MPS",
+    "ultralytics_version": "8.4.224",
+    "detector": "yolo11s.pt",
+    "detector_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+    "image_size": 640,
+    "confidence": 0.15
+  },
+  "tracker_only": {
+    "600_frames": {
+      "botsort_sparse_optical_flow": {
+        "wall_seconds": 25.26,
+        "detected_tracks": 58,
+        "exported_tracks": 41,
+        "person_frames": 9917,
+        "tracks_at_least_100_frames": 25,
+        "tracks_at_least_300_frames": 17
+      },
+      "botsort_no_gmc": {
+        "wall_seconds": 17.1,
+        "detected_tracks": 57,
+        "exported_tracks": 41,
+        "person_frames": 9912,
+        "tracks_at_least_100_frames": 25,
+        "tracks_at_least_300_frames": 17
+      },
+      "wall_time_reduction_percent": 32.3
+    },
+    "1800_frames": {
+      "botsort_sparse_optical_flow": {
+        "wall_seconds": 76.0,
+        "detected_tracks": 191,
+        "exported_tracks": 160,
+        "person_frames": 20769,
+        "mean_track_continuity": 0.950728,
+        "tracks_at_least_100_frames": 59,
+        "tracks_at_least_300_frames": 22,
+        "tracks_at_least_600_frames": 7
+      },
+      "botsort_no_gmc": {
+        "wall_seconds": 51.8,
+        "detected_tracks": 191,
+        "exported_tracks": 157,
+        "person_frames": 20612,
+        "mean_track_continuity": 0.953964,
+        "tracks_at_least_100_frames": 59,
+        "tracks_at_least_300_frames": 22,
+        "tracks_at_least_600_frames": 7
+      },
+      "wall_time_reduction_percent": 31.84
+    },
+    "orb_rejected_600_frames": {
+      "wall_seconds": 47.83,
+      "detected_tracks": 59,
+      "exported_tracks": 42,
+      "person_frames": 9945,
+      "reason": "ORB was 89.4% slower than the matched sparse-optical-flow baseline without a structural tracking gain."
+    }
+  },
+  "full_pipeline": {
+    "shared_options": [
+      "--reid-mps-fp16",
+      "--reid-batch-size 32",
+      "--sample-every 10",
+      "--named-sample-every 30",
+      "--min-crop-side 60",
+      "--named-min-crop-side 80",
+      "--stop-number-reader-after-confirmation",
+      "--video-writer ffmpeg-x264"
+    ],
+    "600_frames": {
+      "botsort_sparse_optical_flow": {
+        "loop_seconds": 71.1,
+        "wall_seconds": 76.27,
+        "processing_fps": 8.43989,
+        "tracked_ids": 58,
+        "named_ids": 11,
+        "ocr_confirmed_ids": 12
+      },
+      "botsort_no_gmc": {
+        "loop_seconds": 63.2,
+        "wall_seconds": 68.42,
+        "processing_fps": 9.49746,
+        "tracked_ids": 57,
+        "named_ids": 12,
+        "ocr_confirmed_ids": 13
+      },
+      "wall_time_reduction_percent": 10.29,
+      "throughput_increase_percent": 12.53
+    },
+    "1800_frames": {
+      "botsort_sparse_optical_flow": {
+        "loop_seconds": 178.6,
+        "wall_seconds": 183.81,
+        "processing_fps": 10.08102,
+        "tracked_ids": 191,
+        "named_ids": 28,
+        "ocr_confirmed_ids": 30,
+        "reid_crops": 1715,
+        "number_reader_crops": 1535
+      },
+      "botsort_no_gmc": {
+        "loop_seconds": 152.7,
+        "wall_seconds": 157.88,
+        "processing_fps": 11.78844,
+        "tracked_ids": 191,
+        "named_ids": 30,
+        "ocr_confirmed_ids": 32,
+        "reid_crops": 1671,
+        "number_reader_crops": 1486
+      },
+      "wall_time_reduction_percent": 14.11,
+      "throughput_increase_percent": 16.94
+    },
+    "safety_counters": {
+      "botsort_sparse_optical_flow": {
+        "name_switches": 0,
+        "raw_duplicate_name_frames": 0,
+        "displayed_duplicate_name_frames": 0
+      },
+      "botsort_no_gmc": {
+        "name_switches": 0,
+        "raw_duplicate_name_frames": 0,
+        "displayed_duplicate_name_frames": 0
+      }
+    }
+  },
+  "reviewed_1800_frame_subset": {
+    "protocol": "Transfer the frozen 34 clear-track labels by exact shot, first frame, last frame, and observed-frame count. Thirty-two tracks matched exactly. Haaland lost three early Unknown detections; Raya split into two Unknown fragments whose counts sum to the original track.",
+    "known_player_tracks": 22,
+    "off_roster_tracks": 12,
+    "botsort_sparse_optical_flow": {
+      "correct_frames": 2928,
+      "unknown_player_frames": 3131,
+      "wrong_player_frames": 0,
+      "correct_frame_percent": 48.32,
+      "majority_correct_tracks": 8,
+      "off_roster_false_named_frames": 0
+    },
+    "botsort_no_gmc": {
+      "correct_frames": 3342,
+      "unknown_player_frames": 2714,
+      "wrong_player_frames": 0,
+      "correct_frame_percent": 55.18,
+      "majority_correct_tracks": 9,
+      "off_roster_false_named_frames": 0
+    },
+    "correct_frame_change_points": 6.86,
+    "observed_gains": [
+      "Correctly confirmed Haaland for 163 additional frames.",
+      "Correctly confirmed Arsenal number 15 Ezri Konsa for 251 additional frames; the shirt number and frozen manual label agree."
+    ]
+  },
+  "decision": "Add configs/botsort_no_gmc.yaml as an opt-in fast profile. It reduced tracker-only wall time by about 32% and improved full-pipeline throughput by 12.5-16.9% on the tested continuous broadcast footage, with no reviewed wrong-name or off-roster regression. Keep the ordinary Ultralytics botsort.yaml default because one reviewed Raya track fragmented and this single match does not cover strong pans, zooms, or camera shake."
+}

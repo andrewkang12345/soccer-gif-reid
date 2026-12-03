@@ -1,0 +1,212 @@
+{
+  "protocol": "Train-only fitting; architecture/epoch/threshold selected on validation; test evaluated once after freezing all choices.",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "feature_cache": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/number_cache_mps",
+  "local_feature_cache": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/global_local_cache",
+  "feature_checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "device": "mps",
+  "seed": 42,
+  "selected": {
+    "feature_mode": "global_upper_concat",
+    "config": {
+      "hidden_dim": 256,
+      "dropout": 0.1,
+      "learning_rate": 0.001
+    },
+    "epoch": 8
+  },
+  "candidates": [
+    {
+      "feature_mode": "global",
+      "config": {
+        "hidden_dim": 0,
+        "dropout": 0.0,
+        "learning_rate": 0.003
+      },
+      "best_epoch": 34,
+      "validation": {
+        "tracklets": 116,
+        "raw_rank1": 0.4224137931034483,
+        "raw_mrr": 0.539186510265012,
+        "roster_rank1": 0.5775862068965517,
+        "roster_mrr": 0.717754515599343
+      }
+    },
+    {
+      "feature_mode": "global",
+      "config": {
+        "hidden_dim": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.001
+      },
+      "best_epoch": 19,
+      "validation": {
+        "tracklets": 116,
+        "raw_rank1": 0.49137931034482757,
+        "raw_mrr": 0.5938046461342915,
+        "roster_rank1": 0.6379310344827587,
+        "roster_mrr": 0.7485806339254616
+      }
+    },
+    {
+      "feature_mode": "global",
+      "config": {
+        "hidden_dim": 512,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      },
+      "best_epoch": 33,
+      "validation": {
+        "tracklets": 116,
+        "raw_rank1": 0.4482758620689655,
+        "raw_mrr": 0.5768099859306964,
+        "roster_rank1": 0.6551724137931034,
+        "roster_mrr": 0.7611042692939245
+      }
+    },
+    {
+      "feature_mode": "upper_body",
+      "config": {
+        "hidden_dim": 0,
+        "dropout": 0.0,
+        "learning_rate": 0.003
+      },
+      "best_epoch": 34,
+      "validation": {
+        "tracklets": 116,
+        "raw_rank1": 0.41379310344827586,
+        "raw_mrr": 0.5546784601405153,
+        "roster_rank1": 0.5948275862068966,
+        "roster_mrr": 0.7385775862068966
+      }
+    },
+    {
+      "feature_mode": "upper_body",
+      "config": {
+        "hidden_dim": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.001
+      },
+      "best_epoch": 24,
+      "validation": {
+        "tracklets": 116,
+        "raw_rank1": 0.4827586206896552,
+        "raw_mrr": 0.5987882860280757,
+        "roster_rank1": 0.6551724137931034,
+        "roster_mrr": 0.7666495621237
+      }
+    },
+    {
+      "feature_mode": "upper_body",
+      "config": {
+        "hidden_dim": 512,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      },
+      "best_epoch": 9,
+      "validation": {
+        "tracklets": 116,
+        "raw_rank1": 0.43103448275862066,
+        "raw_mrr": 0.57579457121446,
+        "roster_rank1": 0.6379310344827587,
+        "roster_mrr": 0.7627736726874659
+      }
+    },
+    {
+      "feature_mode": "global_upper_concat",
+      "config": {
+        "hidden_dim": 0,
+        "dropout": 0.0,
+        "learning_rate": 0.003
+      },
+      "best_epoch": 34,
+      "validation": {
+        "tracklets": 116,
+        "raw_rank1": 0.4396551724137931,
+        "raw_mrr": 0.5806258636312436,
+        "roster_rank1": 0.646551724137931,
+        "roster_mrr": 0.7695402298850573
+      }
+    },
+    {
+      "feature_mode": "global_upper_concat",
+      "config": {
+        "hidden_dim": 256,
+        "dropout": 0.1,
+        "learning_rate": 0.001
+      },
+      "best_epoch": 8,
+      "validation": {
+        "tracklets": 116,
+        "raw_rank1": 0.5086206896551724,
+        "raw_mrr": 0.6243287174247341,
+        "roster_rank1": 0.6724137931034483,
+        "roster_mrr": 0.7858682266009853
+      }
+    },
+    {
+      "feature_mode": "global_upper_concat",
+      "config": {
+        "hidden_dim": 512,
+        "dropout": 0.2,
+        "learning_rate": 0.001
+      },
+      "best_epoch": 11,
+      "validation": {
+        "tracklets": 116,
+        "raw_rank1": 0.47413793103448276,
+        "raw_mrr": 0.6004346952338582,
+        "roster_rank1": 0.6724137931034483,
+        "roster_mrr": 0.7775862068965517
+      }
+    }
+  ],
+  "validation": {
+    "metrics": {
+      "tracklets": 116,
+      "raw_rank1": 0.5086206896551724,
+      "raw_mrr": 0.6243287174247341,
+      "roster_rank1": 0.6724137931034483,
+      "roster_mrr": 0.7858682266009853
+    },
+    "confirmation": {
+      "threshold": 2.5397408008575444,
+      "confirmed": 8,
+      "coverage": 0.06896551724137931,
+      "precision": 1.0
+    }
+  },
+  "test": {
+    "metrics": {
+      "tracklets": 183,
+      "raw_rank1": 0.44808743169398907,
+      "raw_mrr": 0.5824593538638894,
+      "roster_rank1": 0.5628415300546448,
+      "roster_mrr": 0.6988551218059413
+    },
+    "confirmation": {
+      "confirmed": 8,
+      "coverage": 0.04371584699453552,
+      "precision": 0.875,
+      "errors": [
+        {
+          "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 PSV 2 - 1 Manchester United",
+          "pid": "tMs28wMD",
+          "truth": 29,
+          "prediction": 20,
+          "correct": false,
+          "margin": 3.2010347843170166,
+          "raw_rank": 16,
+          "roster_rank": 3,
+          "frames": 2
+        }
+      ]
+    },
+    "absent_train_numbers": [
+      36,
+      56,
+      88
+    ]
+  },
+  "checkpoint": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/clean_factorized_jnr.pt"
+}

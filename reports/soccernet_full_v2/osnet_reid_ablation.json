@@ -1,0 +1,59 @@
+{
+  "question": "Can an off-the-shelf person-ReID backbone replace or complement the soccer CLIP ReID model?",
+  "official_source": {
+    "repository": "https://github.com/KaiyangZhou/deep-person-reid",
+    "model_zoo": "https://github.com/KaiyangZhou/deep-person-reid/blob/master/docs/MODEL_ZOO.md",
+    "checkpoint": "kaiyangzhou/osnet_x1_0_msmt17",
+    "checkpoint_sha256": "48df972f72887b95cf3b43b3a07c3a7d2398381aea0f9cae64a7ef11d512b727"
+  },
+  "protocol": {
+    "backbone": "Official OSNet-x1.0 MSMT17 combine-all checkpoint",
+    "preprocessing": "256x128 bicubic resize and ImageNet normalization",
+    "projection_training": "Same audited manifest, deterministic match-balanced batches, 30 epochs, 500 steps per epoch, and validation-mAP checkpoint selection as the ResNet-50/DINOv2 comparisons",
+    "fusion": "Concatenated normalized CLIP-v8 and projected-OSNet features, equivalent to a weighted sum of cosine scores. OSNet weights 0.00 through 0.50 in 0.05 increments were selected on validation mAP, then Rank-1, then lower OSNet weight.",
+    "device": "Apple MPS"
+  },
+  "results": {
+    "frozen_osnet": {
+      "validation": {
+        "rank1": 0.01725790987535954,
+        "mAP": 0.03827007126364062
+      },
+      "test": {
+        "rank1": 0.020027624309392266,
+        "mAP": 0.02575082610211708
+      }
+    },
+    "osnet_soccer_projection": {
+      "selected_epoch": 6,
+      "validation": {
+        "rank1": 0.020134228187919462,
+        "mAP": 0.045931308107103455
+      },
+      "test": {
+        "rank1": 0.021408839779005526,
+        "mAP": 0.026699145819204864
+      }
+    },
+    "soccer_v8_reference": {
+      "test_rank1": 0.07803867403314917,
+      "test_mAP": 0.08959516075967319
+    },
+    "fusion_selection": {
+      "selected_osnet_weight": 0.0,
+      "validation_clip_only_rank1": 0.12751677852348994,
+      "validation_clip_only_mAP": 0.15981708235566938,
+      "validation_best_nonzero_weight": 0.1,
+      "validation_best_nonzero_rank1": 0.12751677852348994,
+      "validation_best_nonzero_mAP": 0.15954571125640682,
+      "interpretation": "Every nonzero OSNet weight reduced validation mAP, so test was evaluated with weight zero. Weight 0.05 changed one validation Rank-1 result in the positive direction but reduced mAP and was not selected."
+    }
+  },
+  "runtime_observation": {
+    "osnet_images": 14896,
+    "osnet_extraction_seconds": 110.64321970799938,
+    "osnet_images_per_second": 134.63093390912084,
+    "caveat": "This whole-run extraction rate includes uneven cold-start and tail-batch effects and used MPS FP16 for OSNet. It is evidence that OSNet is lightweight, not a matched end-to-end speed claim against CLIP."
+  },
+  "decision": "Reject OSNet-x1.0 MSMT17 as both a direct replacement and a score-level complement. The matched soccer projection head remained far below CLIP-v8 accuracy, and validation selected zero OSNet fusion weight. Keep the reproducible experiment entry point for future soccer-finetuned person-ReID checkpoints, but do not add OSNet to the inference pipeline."
+}

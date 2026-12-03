@@ -1,0 +1,171 @@
+{
+  "selection": "Measure sampled detector-box sizes first, then test a 60-pixel minimum because it removes only the smallest 6.4% of ten-frame candidates. Require every track's displayed-frame counts to match the 20-pixel baseline exactly.",
+  "video": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+  "frames_processed": 600,
+  "sampled_box_profile": {
+    "total": 1006,
+    "below_50_pixels": 15,
+    "below_60_pixels": 64,
+    "below_80_pixels": 413,
+    "minimum_side_quantiles": {
+      "10_percent": 62,
+      "25_percent": 70,
+      "50_percent": 84,
+      "75_percent": 104,
+      "90_percent": 120
+    }
+  },
+  "shared_configuration": {
+    "detector": "YOLO11s at 640 pixels and confidence 0.15",
+    "tracker": "botsort.yaml",
+    "sample_every": 10,
+    "named_sample_every": 20,
+    "stop_number_reader_after_confirmation": true,
+    "require_ocr_number": true,
+    "device": "MPS"
+  },
+  "hard_vote": {
+    "minimum_side_20": {
+      "processing_fps": 6.426869412795216,
+      "reid_crops": 886,
+      "jnr_crops": 752
+    },
+    "minimum_side_60": {
+      "processing_fps": 6.756335164257216,
+      "reid_crops": 823,
+      "jnr_crops": 690
+    },
+    "reid_crop_reduction": 0.07110609480812646,
+    "jnr_crop_reduction": 0.08244680851063829,
+    "fps_improvement": 0.0512638005069885,
+    "all_58_track_displays_exactly_equal": true,
+    "duplicate_name_diagnostics_equal": true
+  },
+  "distributional_confirmation": {
+    "jnr_soft_confirm_margin": 0.95,
+    "minimum_side_20": {
+      "processing_fps": 6.479480804734107,
+      "reid_crops": 876,
+      "jnr_crops": 735
+    },
+    "minimum_side_60": {
+      "processing_fps": 6.813035050829914,
+      "reid_crops": 813,
+      "jnr_crops": 673
+    },
+    "reid_crop_reduction": 0.07191780821917804,
+    "jnr_crop_reduction": 0.08435374149659869,
+    "fps_improvement": 0.0514785452951882,
+    "all_58_track_displays_exactly_equal": true,
+    "duplicate_name_diagnostics_equal": true
+  },
+  "stricter_gate_followup": {
+    "uniform_minimum_side_70": {
+      "processing_fps": 8.65686316426169,
+      "reid_crops": 640,
+      "jnr_crops": 510,
+      "changed_track_displays": 2,
+      "clear_known_correct_frames": 2186,
+      "minimum_side_60_clear_known_correct_frames": 2196,
+      "wrong_frames": 0,
+      "decision": "Reject: the large speed gain delays ten correct frames on the frozen clear-track subset."
+    },
+    "confirmed_track_minimum_side_70": {
+      "processing_fps": 7.5748316514816985,
+      "reid_crops": 807,
+      "all_58_track_displays_exactly_equal": true,
+      "decision": "Reject: only six extra ReID crops are skipped and the full-command gain is about 0.5%."
+    },
+    "confirmed_track_minimum_side_80": {
+      "policy": "Retain minimum side 60 before confirmation; require 80 only after a name and, when active, shirt number are confirmed.",
+      "hard_vote": {
+        "baseline_fps": 7.480623191133685,
+        "candidate_fps": 7.580439825361991,
+        "fps_improvement": 0.013343358123774074,
+        "baseline_reid_crops": 823,
+        "candidate_reid_crops": 805,
+        "reid_crop_reduction": 0.021871202916160404,
+        "all_58_track_displays_exactly_equal": true
+      },
+      "distributional_confirmation": {
+        "baseline_fps": 7.537226783093861,
+        "candidate_fps": 7.660241891075142,
+        "fps_improvement": 0.016321003934392175,
+        "baseline_reid_crops": 813,
+        "candidate_reid_crops": 790,
+        "reid_crop_reduction": 0.028290282902828978,
+        "all_58_track_displays_exactly_equal": true
+      },
+      "combined_fps_improvement_vs_unoptimized": {
+        "hard_vote": 0.29791803699648867,
+        "distributional_confirmation": 0.3103836867893328
+      },
+      "decision": "Recommend --named-min-crop-side 80 as an opt-in after --min-crop-side 60. It preserves initial confirmation evidence, then avoids low-resolution ReID checks on already-confirmed tracks."
+    }
+  },
+  "combined_against_unoptimized_video": {
+    "hard_vote_fps_improvement": 0.15681536635169002,
+    "distributional_fps_improvement": 0.16545797313959487,
+    "components": [
+      "stop number reader after confirmation",
+      "sample named tracks every twenty frames",
+      "skip crops with a side below sixty pixels"
+    ],
+    "display_outputs_equal": true
+  },
+  "detector_runtime_followups": {
+    "channels_last_on_mps": {
+      "result": "Ultralytics reported that channels_last is unsupported on MPS and ignored the option.",
+      "decision": "Unavailable; the run was stopped rather than recording an unchanged baseline as an ablation."
+    },
+    "yolo11s_608_with_all_accepted_video_optimizations": {
+      "processing_fps": 7.791843333795344,
+      "yolo11s_640_processing_fps": 7.762808992823467,
+      "fps_improvement": 0.0037401848993989795,
+      "tracks": 55,
+      "yolo11s_640_tracks": 58,
+      "common_track_ids": 34,
+      "common_tracks_with_different_display_counts": 28,
+      "decision": "Reject: only 0.37% faster, with materially different detector/tracker output."
+    },
+    "yolo11s_mps_fp16_with_all_accepted_video_optimizations": {
+      "processing_fps": 7.844900870656004,
+      "yolo11s_mps_fp32_processing_fps": 7.762808992823467,
+      "fps_improvement": 0.010575022251407828,
+      "tracks": 60,
+      "yolo11s_mps_fp32_tracks": 58,
+      "common_track_ids": 46,
+      "common_tracks_with_different_display_counts": 6,
+      "decision": "Reject: only 1.06% faster, while FP16 detector scores changed downstream tracking and displayed identity timing."
+    },
+    "yolo11s_512": {
+      "wall_seconds": 24.8,
+      "yolo11s_640_prior_wall_seconds": 26.09,
+      "person_frames": 9774,
+      "yolo11s_640_person_frames": 10016,
+      "person_frame_change": -0.0241613418529992,
+      "decision": "Reject: only about 5% faster while losing 2.4% person-frame coverage."
+    },
+    "torch_compile_default": {
+      "wall_seconds": 28.8,
+      "eager_wall_seconds": 22.32,
+      "tracks": 58,
+      "person_frames": 10022,
+      "outputs_equal_at_aggregate_level": true,
+      "decision": "Reject: 29.0% slower including a 1.2-second compile."
+    },
+    "coreml": {
+      "coremltools": "9.0",
+      "result": "Export failed at the YOLO11s attention int operation before a runnable model was produced.",
+      "decision": "Unavailable with the current exporter stack; no repository dependency was added."
+    }
+  },
+  "decision": "Recommend --min-crop-side 60 plus optional --named-min-crop-side 80. The base gate preserves initial coverage; the confirmed-track gate adds another 1.3-1.6% throughput without changing displayed output. A uniform 70-pixel gate is rejected because it delays correct labels.",
+  "caveats": [
+    "Each timing is one MPS run; crop counts and exact output comparisons are stronger evidence than wall-clock differences.",
+    "The 60-pixel threshold is resolution-dependent and should be scaled or revalidated for videos unlike this 1080p recording.",
+    "The confirmed-track 80-pixel gate reduces the frequency of appearance-switch checks on small distant boxes.",
+    "The same development clip has been reused for multiple ablations.",
+    "The reviewed tracks do not measure detector recall."
+  ]
+}

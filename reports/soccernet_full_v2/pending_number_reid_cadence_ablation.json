@@ -1,0 +1,91 @@
+{
+  "question": "Can required-number video inference keep every JNR observation while reducing repeated ReID work before a shirt number is confirmed?",
+  "implementation": {
+    "flag": "--number-pending-reid-sample-every",
+    "default": 0,
+    "selected": 30,
+    "behavior": "After the ordinary minimum number of appearance observations, retain two adjacent ReID checks in each coarse interval while continuing JNR at --sample-every. A number confirmed on a JNR-only frame promotes that crop into the current ReID batch immediately.",
+    "safety_reason": "The adjacent pair preserves the existing rule that requires two consecutive low-similarity observations before resetting identity evidence. A first version with only one ReID check per interval was faster but missed one internal appearance-reset event over 1800 frames and was rejected."
+  },
+  "shared_configuration": [
+    "demo_inputs/arsenal_city/clip_full_recording.mp4",
+    "YOLO11s at 640 pixels and confidence 0.15",
+    "configs/botsort_no_gmc.yaml with detector batch size 4",
+    "CLIP ViT-B/16, MPS FP16, ReID batch size 32",
+    "--sample-every 10 --named-sample-every 30",
+    "--min-crop-side 60 --named-min-crop-side 80",
+    "hard-vote JNR with --require-ocr-number and post-confirmation early stop",
+    "roster cache hit and asynchronous FFmpeg x264 output"
+  ],
+  "frames_600": {
+    "baseline": {
+      "processing_fps": 22.391426666058553,
+      "reid_crops": 760,
+      "reid_cadence_skipped_crops": 143
+    },
+    "pending_cadence_30": {
+      "processing_fps": 24.643147416433287,
+      "reid_crops": 567,
+      "reid_cadence_skipped_crops": 336
+    },
+    "reid_crop_reduction_percent": 25.39,
+    "throughput_increase_percent": 10.06,
+    "shared_counts": {
+      "number_reader_crops": 684,
+      "number_reader_skipped_crops": 75,
+      "quality_skipped_crops": 104,
+      "appearance_resets": 0,
+      "quarantined_appearance_observations": 1,
+      "named_tracks": 13
+    },
+    "track_payload_exactly_equal": true,
+    "mp4_sha256_equal": true
+  },
+  "frames_1800": {
+    "baseline": {
+      "processing_fps": 25.93433362610282,
+      "reid_crops": 1650,
+      "reid_cadence_skipped_crops": 281
+    },
+    "pending_cadence_30": {
+      "processing_fps": 27.842061036412094,
+      "reid_crops": 1291,
+      "reid_cadence_skipped_crops": 640
+    },
+    "reid_crop_reduction_percent": 21.76,
+    "throughput_increase_percent": 7.36,
+    "shared_counts": {
+      "number_reader_crops": 1483,
+      "number_reader_skipped_crops": 164,
+      "quality_skipped_crops": 149,
+      "appearance_resets": 2,
+      "quarantined_appearance_observations": 3,
+      "named_tracks": 31
+    },
+    "appearance_reset_frames_equal": true,
+    "track_payload_exactly_equal": true,
+    "mp4_sha256_equal": true,
+    "diagnostic_note": "One reset cosine value changed because the last retained embedding changed; reset count, track ID, and frame remained equal."
+  },
+  "post_optimization_profile_600_frames": {
+    "profiled_processing_fps": 24.29,
+    "reid_encode_cumulative_seconds": 8.18,
+    "detector_track_cumulative_seconds": 8.13,
+    "jnr_cumulative_seconds": 3.39,
+    "video_decode_seconds": 1.11,
+    "interpretation": "ReID and detector tracking are now balanced dominant stages; I/O is no longer a useful primary target. PyTorch CPU transfer totals include MPS synchronization waits and must not be read as pure copy overhead."
+  },
+  "detector_batch_8_recheck_600_frames": {
+    "batch_4_processing_fps": 24.643147416433287,
+    "batch_8_processing_fps": 23.90,
+    "change_percent": -3.02,
+    "mp4_sha256_equal": true,
+    "decision": "Retain detector batch size 4. Rechecking after the ReID reduction did not make batch 8 beneficial."
+  },
+  "decision": "Expose the paired pending-number ReID cadence as an opt-in fast-profile setting. It retained every number-reader call, the exact final per-track payload, and byte-identical annotated video while reducing ReID crops by 21.8-25.4% and improving measured throughput by 7.4-10.1%.",
+  "caveats": [
+    "The same development match has been reused for multiple ablations.",
+    "Coarser appearance checks can delay a tracker-switch reset outside the phases covered here; keep the flag optional until more matches are reviewed.",
+    "Timing is Apple-MPS and workload specific; crop counts and exact output comparisons are the stronger evidence."
+  ]
+}

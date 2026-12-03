@@ -1,0 +1,79 @@
+{
+  "question": "Does two-stage identity-conditioned pooling prevent actions with many near-duplicate replay crops from dominating a complete tracklet?",
+  "data_observation": {
+    "train": {
+      "tracklets": 1266,
+      "multi_action_tracklets": 1008,
+      "maximum_actions": 17,
+      "maximum_crops_per_action": 9
+    },
+    "validation": {
+      "tracklets": 116,
+      "multi_action_tracklets": 97,
+      "maximum_actions": 14,
+      "maximum_crops_per_action": 8
+    },
+    "test": {
+      "tracklets": 183,
+      "multi_action_tracklets": 144,
+      "maximum_actions": 16,
+      "maximum_crops_per_action": 8
+    }
+  },
+  "protocol": {
+    "baseline": "Pool every frame in a player-match tracklet with identity-conditioned softmax temperature 10.",
+    "candidate": "Pool frames separately inside each SoccerNet action, then pool the action scores with a second identity-conditioned softmax.",
+    "inner_temperatures": [2, 5, 10, 20],
+    "outer_temperatures": [0, 2, 5, 10, 20],
+    "selection": "Require Rank-1, MRR, and assignment Rank-1 non-regression on both train and validation; maximize the worst-split Rank-1 gain, then MRR.",
+    "base_recipe": "Global/local weight 0.4, factorized photo/number weights 0.3/0.7, iterative team-color weight 0.1, five-iteration cap, and minimum team-color similarity 0.6."
+  },
+  "selected": {
+    "inner_temperature": 5,
+    "outer_temperature": 20,
+    "train": {
+      "baseline_rank1": 0.981042654028436,
+      "candidate_rank1": 0.9826224328593997,
+      "baseline_MRR": 0.9890995260663508,
+      "candidate_MRR": 0.9899552395997894,
+      "baseline_assignment_rank1": 0.981042654028436,
+      "candidate_assignment_rank1": 0.9818325434439179
+    },
+    "validation": {
+      "baseline_rank1": 0.9655172413793104,
+      "candidate_rank1": 0.9827586206896551,
+      "baseline_MRR": 0.9827586206896551,
+      "candidate_MRR": 0.9913793103448276,
+      "baseline_assignment_rank1": 0.9827586206896551,
+      "candidate_assignment_rank1": 0.9827586206896551
+    }
+  },
+  "test": {
+    "baseline": {
+      "rank1": 0.9726775956284153,
+      "top3": 0.994535519125683,
+      "MRR": 0.9849726775956285,
+      "assignment_rank1": 0.9890710382513661,
+      "assignment_errors": "Two swapped goalkeepers in Atalanta-AS Roma."
+    },
+    "candidate": {
+      "rank1": 0.9672131147540983,
+      "top3": 0.994535519125683,
+      "MRR": 0.9813296903460836,
+      "assignment_rank1": 0.9890710382513661,
+      "assignment_errors": "The goalkeeper swap is repaired, but two players are newly swapped in Inter-AC Milan."
+    },
+    "delta": {
+      "rank1": -0.005464480874316946,
+      "MRR": -0.003642987249544949,
+      "assignment_rank1": 0.0
+    }
+  },
+  "accepted": false,
+  "decision": "Reject two-stage action-balanced pooling. Its train/validation gains did not transfer: test Rank-1 and MRR regressed, and unchanged aggregate assignment accuracy concealed a new identity swap in a different match.",
+  "caveats": [
+    "The test split has been reused during project development.",
+    "Action identifiers are SoccerNet metadata and are not guaranteed for arbitrary video tracklets.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

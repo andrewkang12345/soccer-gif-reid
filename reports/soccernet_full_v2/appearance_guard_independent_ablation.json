@@ -1,0 +1,57 @@
+{
+  "purpose": "Independent continuity check for the appearance-reset threshold; identity correctness is not evaluated because the roster is unrelated to the video.",
+  "video": {
+    "title": "Footballers.webm",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Footballers.webm",
+    "license": "CC BY-SA 3.0",
+    "converted_fps": 30,
+    "frames": 919,
+    "sha256": "60ea3c78aacc0192b88631e266533396ace91d2cba4f037f5b89c2001420e62b"
+  },
+  "tracking": {
+    "detector": "YOLO11s",
+    "tracker": "BoT-SORT",
+    "confidence": 0.15,
+    "image_size": 640,
+    "sample_every": 10
+  },
+  "control_0_35": {
+    "appearance_resets": 0,
+    "quarantined_observations": 0,
+    "total_track_frames": 10270,
+    "named_track_frames": 3806,
+    "unknown_track_frames": 6464
+  },
+  "candidate_0_65": {
+    "appearance_resets": 2,
+    "quarantined_observations": 7,
+    "total_track_frames": 10270,
+    "named_track_frames": 3334,
+    "unknown_track_frames": 6936,
+    "reset_events": [
+      {
+        "shot": 0,
+        "track_id": 355,
+        "frame": 410,
+        "similarity": 0.5193862915039062,
+        "threshold": 0.65,
+        "manual_review": "false_positive_same_person"
+      },
+      {
+        "shot": 0,
+        "track_id": 187,
+        "frame": 730,
+        "similarity": 0.569582998752594,
+        "threshold": 0.65,
+        "manual_review": "false_positive_same_person"
+      }
+    ]
+  },
+  "comparison": {
+    "named_track_frame_delta": -472,
+    "relative_named_track_frame_delta": -0.12401471361008933,
+    "manually_confirmed_true_resets": 0,
+    "manually_confirmed_false_resets": 2
+  },
+  "conclusion": "Reject 0.65 as a general recommendation. Retain the 0.35 default and inspect event-level diagnostics when testing a clip-specific threshold."
+}

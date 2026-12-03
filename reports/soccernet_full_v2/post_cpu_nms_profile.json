@@ -1,0 +1,70 @@
+{
+  "configuration": "ViT-B/32 fast profile, detector batch 4, CPU NMS, pending-number ReID cadence, 600 frames",
+  "profile": {
+    "total_profiled_seconds": 20.565,
+    "detector_tracking_seconds": 7.01,
+    "jnr_seconds": 3.39,
+    "reid_seconds": 2.96,
+    "video_decode_seconds": 1.10,
+    "interpretation": "MPS work is asynchronous, so 9.86 seconds attributed to Tensor.cpu includes accelerator work completed at synchronization points. Detector tracking remains the largest model stage after CPU NMS; JNR is second."
+  },
+  "cpu_nms_detector_batch_screen_120_frames": {
+    "batch_2_median_seconds": 2.1801192499988247,
+    "batch_4_median_seconds": 2.1282194999948842,
+    "batch_8_median_seconds": 2.1533091250021243,
+    "every_box_and_track_id_exact": true,
+    "decision": "Retain detector batch 4. CPU NMS does not make batch 8 faster."
+  },
+  "rejected_jnr_output_transfer_combination": {
+    "microbenchmark_128_crops": {
+      "four_transfers_median_seconds": 0.563072833501792,
+      "combined_transfer_median_seconds": 0.5588011880026897,
+      "jnr_stage_gain_percent": 0.76,
+      "predictions_exact": true
+    },
+    "complete_pipeline_result": "About 0.2% median throughput difference, below end-to-end timing noise.",
+    "decision": "Reject the extra concatenation because it did not establish a complete-pipeline gain."
+  },
+  "rejected_opencv_worker_override": {
+    "motivation": "Ultralytics limits OpenCV to one worker; restoring a small worker pool accelerates 4K detector resizing.",
+    "detector_tracker_120_frames": {
+      "single_worker_median_seconds": 2.1449038954960997,
+      "multi_worker_median_seconds": 2.105469542002538,
+      "approximate_gain_percent": 1.9,
+      "every_box_and_track_id_exact": true
+    },
+    "600_frames": {
+      "baseline_fps": 33.38919260299118,
+      "four_workers_fps": 33.70,
+      "mp4_sha256_exact": true,
+      "semantic_prediction_payload_exact": true
+    },
+    "1800_frames": {
+      "baseline_fps": 31.66,
+      "four_workers_fps": 31.47
+    },
+    "decision": "Reject. Faster isolated resize and detector timing did not survive the long complete pipeline, where CPU work also competes with asynchronous FFmpeg and accelerator-driver work."
+  },
+  "rejected_pending_jnr_cadence": {
+    "policy": "After repeated rejected reads, reduce JNR frequency while restoring checks when the player crop grows.",
+    "600_frames": {
+      "baseline_fps": 33.38919260299118,
+      "candidate_fps": 34.35,
+      "baseline_jnr_crops": 684,
+      "candidate_jnr_crops": 578,
+      "track_payload_exact": true,
+      "mp4_sha256_exact": true
+    },
+    "1800_frames": {
+      "baseline_fps": 31.66,
+      "candidate_fps": 32.15,
+      "baseline_jnr_crops": 1481,
+      "candidate_jnr_crops": 1284,
+      "baseline_confirmed_ids": 32,
+      "candidate_confirmed_ids": 30,
+      "baseline_named_tracks": 31,
+      "candidate_named_tracks": 29
+    },
+    "decision": "Reject. The longer run lost two number confirmations and two named tracks despite the speed gain."
+  }
+}

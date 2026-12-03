@@ -24,8 +24,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
-from soccer_gif_reid.common import atomic_json,digest_file
-from soccer_gif_reid.model import build_model
+from soccer_gif_reid.common import atomic_json,default_device,digest_file
+from experiments.ap3d_no_quality_v2.evaluate import load_model
 from .metadata import DATA,ROOT
 from .numbers import load as load_anchors,label
 from .train import Images
@@ -43,29 +43,37 @@ class NumberAdapter(nn.Module):
         return F.normalize(self.map(anchors), dim=-1)
 
 
-def encode(model, rows, workers=6, batch=16):
+def encode(model, rows, device=None, workers=6, batch=16):
+    device = device or default_device()
     model.eval(); out = []
     with torch.inference_mode():
-        for x in DataLoader(Images(rows), batch_size=batch, num_workers=workers, pin_memory=True):
-            with torch.autocast('cuda', dtype=torch.bfloat16):
-                out.append(model(x.cuda()).float().cpu())
+        for x in DataLoader(Images(rows), batch_size=batch, num_workers=workers,
+                            pin_memory=str(device).startswith('cuda')):
+            with torch.autocast(torch.device(device).type, dtype=torch.bfloat16,
+                                enabled=str(device).startswith('cuda')):
+                out.append(model(x.to(device, non_blocking=str(device).startswith('cuda'))).float().cpu())
     return torch.cat(out)
 
 
-def cached(model, rows, path, workers=6):
+def cached(model, rows, path, fingerprint, device=None, workers=6, batch=16):
+    device = device or default_device()
     if path.exists():
         saved = torch.load(path, map_location='cpu', weights_only=True)
-        if saved['paths'] == [r['path'] for r in rows]: return saved['features']
-    features = encode(model, rows, workers)
+        if (saved.get('fingerprint') == fingerprint and
+                saved['paths'] == [r['path'] for r in rows]):
+            return saved['features']
+    features = encode(model, rows, device, workers, batch)
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({'features': features, 'paths': [r['path'] for r in rows]}, path)
+    torch.save({'features': features, 'paths': [r['path'] for r in rows],
+                'fingerprint': fingerprint}, path)
     return features
 
 
-def fit(features, labels, anchors, steps=3000, batch=256, lr=1e-3, seed=42):
+def fit(features, labels, anchors, steps=3000, batch=256, lr=1e-3, seed=42,
+        device=None):
     """Train the adapter so a query embedding lands on its own number's anchor."""
+    device = device or default_device()
     torch.manual_seed(seed)
-    device = 'cuda:0'
     adapter = NumberAdapter(anchors.shape[1]).to(device)
     anchors = anchors.to(device)
     x = F.normalize(features, dim=-1).to(device); y = labels.to(device)
@@ -141,38 +149,50 @@ def number_accuracy(q, meta, adapted, restrict_roster=True):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--checkpoint', type=Path, default=ROOT/'runs/soccernet_full_v5/best.pt')
+    ap.add_argument('--device', default=default_device())
     ap.add_argument('--workers', type=int, default=6)
+    ap.add_argument('--batch', type=int, default=16)
     ap.add_argument('--steps', type=int, default=3000)
+    ap.add_argument('--cache-dir', type=Path,
+                    help='Feature cache directory; defaults beside the checkpoint')
+    ap.add_argument('--output', type=Path,
+                    help='Metrics JSON path; defaults to the canonical report location')
     args = ap.parse_args()
     rows = [json.loads(s) for s in (DATA/'manifest.jsonl').read_text().splitlines()]
     sets = {s: {d: [r for r in rows if r['split'] == s and r['domain'] == d]
                 for d in ('query', 'reference')} for s in ('train', 'val', 'test')}
-    payload = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
+    model, payload = load_model(args.checkpoint, args.device)
     trained_in = 'number_adapter.map.weight' in payload['model']
-    model = build_model('cuda:0', ROOT/'weights', numbers=trained_in)
-    model.load_state_dict(payload['model']); model.eval()
     # One cache per checkpoint: a run directory can hold more than one (best.pt, best_photo.pt),
     # and features cached for one must never be scored as the other's.
     stem = args.checkpoint.stem
-    cache = args.checkpoint.parent/('number_cache' if stem == 'best' else f'number_cache_{stem}')
-    anchors = load_anchors()
+    cache = args.cache_dir or args.checkpoint.parent/(
+        'number_cache' if stem == 'best' else f'number_cache_{stem}')
+    checkpoint_sha256 = digest_file(args.checkpoint)
+    fingerprint = {'checkpoint_sha256': checkpoint_sha256,
+                   'device_type': torch.device(args.device).type,
+                   'preprocess': 'letterbox_clip_224_v1'}
+    anchors = load_anchors(args.device)
 
     if trained_in:
         # The adapter trained jointly with the image head: take it as it is and only choose alpha.
         adapter, history = model.number_adapter.eval(), []
         print('using the adapter trained inside the checkpoint', flush=True)
     else:
-        train_q = cached(model, sets['train']['query'], cache/'train_query.pt', args.workers)
+        train_q = cached(model, sets['train']['query'], cache/'train_query.pt', fingerprint,
+                         args.device, args.workers, args.batch)
         labels = torch.tensor([label(r.get('number')) for r in sets['train']['query']])
         print(f"fitting the adapter on {int((labels>=0).sum())} labelled train crops "
               f"against a frozen model", flush=True)
-        adapter, history = fit(train_q, labels, anchors, steps=args.steps)
-    with torch.no_grad(): adapted = adapter(anchors.cuda()).cpu()
+        adapter, history = fit(train_q, labels, anchors, steps=args.steps, device=args.device)
+    with torch.no_grad(): adapted = adapter(anchors).cpu()
 
     out = {}
     for split in ('val', 'test'):
-        q = cached(model, sets[split]['query'], cache/f'{split}_query.pt', args.workers)
-        g = cached(model, sets[split]['reference'], cache/f'{split}_reference.pt', args.workers)
+        q = cached(model, sets[split]['query'], cache/f'{split}_query.pt', fingerprint,
+                   args.device, args.workers, args.batch)
+        g = cached(model, sets[split]['reference'], cache/f'{split}_reference.pt', fingerprint,
+                   args.device, args.workers, args.batch)
         q = F.normalize(q, dim=-1); g = F.normalize(g, dim=-1)
         meta = sets[split]['query']
         numbers = {}
@@ -186,7 +206,8 @@ def main():
             out[split]['tracklet_sweep'][float(alpha)] = score_split(q, g, meta, ref_ids, adapted, numbers, float(alpha), tracklet=True)
     best = max(out['val']['sweep'], key=lambda a: out['val']['sweep'][a]['MRR'])
     best_track = max(out['val']['tracklet_sweep'], key=lambda a: out['val']['tracklet_sweep'][a]['MRR'])
-    report = {'checkpoint': str(args.checkpoint), 'checkpoint_sha256': digest_file(args.checkpoint),
+    report = {'checkpoint': str(args.checkpoint), 'checkpoint_sha256': checkpoint_sha256,
+        'feature_device_type': torch.device(args.device).type,
         'adapter_parameters': sum(p.numel() for p in adapter.parameters()),
         'adapter_trained_jointly': trained_in,
         'training_history': history,
@@ -203,9 +224,10 @@ def main():
                    'model, so the image head is still actively discarding number information.')}
     name = 'number_channel.json' if args.checkpoint.parent.name == 'soccernet_full_v6' and stem == 'best' else \
         f'number_channel_{args.checkpoint.parent.name}_{stem}.json'
-    atomic_json(ROOT/'reports/soccernet_full_v2'/name, report)
+    atomic_json(args.output or ROOT/'reports/soccernet_full_v2'/name, report)
     cache.mkdir(parents=True, exist_ok=True)
-    torch.save({'adapter': adapter.state_dict(), 'adapted_anchors': adapted}, cache/'adapter.pt')
+    torch.save({'adapter': adapter.state_dict(), 'adapted_anchors': adapted,
+                'fingerprint': fingerprint}, cache/'adapter.pt')
     print(json.dumps({k: report[k] for k in ('alpha_chosen_on_validation', 'validation', 'test',
                                              'number_reading', 'number_reading_over_100')}, indent=2))
 

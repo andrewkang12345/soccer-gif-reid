@@ -1,0 +1,1831 @@
+{
+  "question": "Does retaining coarse saturation together with hue improve self-seeded complete-tracklet team-color evidence?",
+  "selection": "After an exploratory hue/HS/HSV descriptor screen, compare the winning 18x3 hue-saturation histogram against the accepted 18-bin hue baseline. Require train and validation non-regression, maximize worst-split Rank-1 then MRR and assignment, and prefer the strongest tied outlier gate; score test once.",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "baseline_descriptor": "hue18_v1",
+  "candidate_descriptor": "hs18x3_v1",
+  "thresholds": [
+    0.0,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "development_baseline": {
+    "train": {
+      "rank1": 0.981042654028436,
+      "top3": 0.9968404423380727,
+      "MRR": 0.9890995260663508,
+      "median_rank": 1,
+      "units": 1266,
+      "assignment_rank1": 0.981042654028436,
+      "gated_tracklets": 13,
+      "refinement_rounds": 287,
+      "converged_games": 286,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+          "truth": "2aRdUxmk",
+          "assigned": "ITfwOTMP",
+          "truth_team": "Crystal Palace",
+          "assigned_team": "Crystal Palace"
+        },
+        {
+          "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+          "truth": "ITfwOTMP",
+          "assigned": "2aRdUxmk",
+          "truth_team": "Crystal Palace",
+          "assigned_team": "Crystal Palace"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+          "truth": "8AkbVvN2",
+          "assigned": "YF1DNCEB",
+          "truth_team": "Chelsea",
+          "assigned_team": "Crystal Palace"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+          "truth": "YF1DNCEB",
+          "assigned": "8AkbVvN2",
+          "truth_team": "Crystal Palace",
+          "assigned_team": "Chelsea"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+          "truth": "Kty10JVG",
+          "assigned": "SlLxn4xl",
+          "truth_team": "Chelsea",
+          "assigned_team": "Manchester City"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+          "truth": "Qe3xUmHo",
+          "assigned": "Kty10JVG",
+          "truth_team": "Chelsea",
+          "assigned_team": "Chelsea"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+          "truth": "SlLxn4xl",
+          "assigned": "Qe3xUmHo",
+          "truth_team": "Manchester City",
+          "assigned_team": "Chelsea"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+          "truth": "8K4WA9Gh",
+          "assigned": "CU4pL3ue",
+          "truth_team": "Dortmund",
+          "assigned_team": "Barcelona"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+          "truth": "CU4pL3ue",
+          "assigned": "8K4WA9Gh",
+          "truth_team": "Barcelona",
+          "assigned_team": "Dortmund"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+          "truth": "ETHRe3LJ",
+          "assigned": "Q3asrkFf",
+          "truth_team": "Bayer Leverkusen",
+          "assigned_team": "Atl. Madrid"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+          "truth": "MV22As4p",
+          "assigned": "ETHRe3LJ",
+          "truth_team": "Juventus",
+          "assigned_team": "Bayer Leverkusen"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+          "truth": "Q3asrkFf",
+          "assigned": "MV22As4p",
+          "truth_team": "Atl. Madrid",
+          "assigned_team": "Juventus"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+          "truth": "2DWooYCC",
+          "assigned": "Qw0gHVLM",
+          "truth_team": "Juventus",
+          "assigned_team": "Juventus"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+          "truth": "GrS6Vr75",
+          "assigned": "2DWooYCC",
+          "truth_team": "Manchester United",
+          "assigned_team": "Juventus"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+          "truth": "Qw0gHVLM",
+          "assigned": "GrS6Vr75",
+          "truth_team": "Juventus",
+          "assigned_team": "Manchester United"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+          "truth": "2DWooYCC",
+          "assigned": "Qw0gHVLM",
+          "truth_team": "Juventus",
+          "assigned_team": "Juventus"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+          "truth": "Qw0gHVLM",
+          "assigned": "2DWooYCC",
+          "truth_team": "Juventus",
+          "assigned_team": "Juventus"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+          "truth": "MVC8zHZD",
+          "assigned": "hAcTWKKN",
+          "truth_team": "Bayern Munich",
+          "assigned_team": "Bayern Munich"
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+          "truth": "hAcTWKKN",
+          "assigned": "MVC8zHZD",
+          "truth_team": "Bayern Munich",
+          "assigned_team": "Bayern Munich"
+        },
+        {
+          "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+          "truth": "2DWooYCC",
+          "assigned": "xAsJbgXA",
+          "truth_team": "Juventus",
+          "assigned_team": "Paris SG"
+        },
+        {
+          "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+          "truth": "fmn5agXI",
+          "assigned": "2DWooYCC",
+          "truth_team": "Paris SG",
+          "assigned_team": "Juventus"
+        },
+        {
+          "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+          "truth": "xAsJbgXA",
+          "assigned": "fmn5agXI",
+          "truth_team": "Paris SG",
+          "assigned_team": "Paris SG"
+        },
+        {
+          "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+          "truth": "UFfev8HP",
+          "assigned": "fmn5agXI",
+          "truth_team": "Paris SG",
+          "assigned_team": "Paris SG"
+        },
+        {
+          "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+          "truth": "fmn5agXI",
+          "assigned": "UFfev8HP",
+          "truth_team": "Paris SG",
+          "assigned_team": "Paris SG"
+        }
+      ]
+    },
+    "val": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "gated_tracklets": 3,
+      "refinement_rounds": 14,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    }
+  },
+  "development_candidate_sweep": {
+    "train": {
+      "0.0": {
+        "rank1": 0.9818325434439179,
+        "top3": 0.9968404423380727,
+        "MRR": 0.9894944707740917,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.981042654028436,
+        "gated_tracklets": 0,
+        "refinement_rounds": 288,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "2aRdUxmk",
+            "assigned": "ITfwOTMP",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "ITfwOTMP",
+            "assigned": "2aRdUxmk",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "8AkbVvN2",
+            "assigned": "YF1DNCEB",
+            "truth_team": "Chelsea",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "YF1DNCEB",
+            "assigned": "8AkbVvN2",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Kty10JVG",
+            "assigned": "SlLxn4xl",
+            "truth_team": "Chelsea",
+            "assigned_team": "Manchester City"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Qe3xUmHo",
+            "assigned": "Kty10JVG",
+            "truth_team": "Chelsea",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "SlLxn4xl",
+            "assigned": "Qe3xUmHo",
+            "truth_team": "Manchester City",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "8K4WA9Gh",
+            "assigned": "CU4pL3ue",
+            "truth_team": "Dortmund",
+            "assigned_team": "Barcelona"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "CU4pL3ue",
+            "assigned": "8K4WA9Gh",
+            "truth_team": "Barcelona",
+            "assigned_team": "Dortmund"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "ETHRe3LJ",
+            "assigned": "Q3asrkFf",
+            "truth_team": "Bayer Leverkusen",
+            "assigned_team": "Atl. Madrid"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "MV22As4p",
+            "assigned": "ETHRe3LJ",
+            "truth_team": "Juventus",
+            "assigned_team": "Bayer Leverkusen"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "Q3asrkFf",
+            "assigned": "MV22As4p",
+            "truth_team": "Atl. Madrid",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "GrS6Vr75",
+            "assigned": "2DWooYCC",
+            "truth_team": "Manchester United",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "Qw0gHVLM",
+            "assigned": "GrS6Vr75",
+            "truth_team": "Juventus",
+            "assigned_team": "Manchester United"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "Qw0gHVLM",
+            "assigned": "2DWooYCC",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "MVC8zHZD",
+            "assigned": "hAcTWKKN",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "hAcTWKKN",
+            "assigned": "MVC8zHZD",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "2DWooYCC",
+            "assigned": "xAsJbgXA",
+            "truth_team": "Juventus",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "fmn5agXI",
+            "assigned": "2DWooYCC",
+            "truth_team": "Paris SG",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "xAsJbgXA",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "UFfev8HP",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "fmn5agXI",
+            "assigned": "UFfev8HP",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          }
+        ]
+      },
+      "0.3": {
+        "rank1": 0.9818325434439179,
+        "top3": 0.9968404423380727,
+        "MRR": 0.9894944707740917,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.981042654028436,
+        "gated_tracklets": 3,
+        "refinement_rounds": 288,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "2aRdUxmk",
+            "assigned": "ITfwOTMP",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "ITfwOTMP",
+            "assigned": "2aRdUxmk",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "8AkbVvN2",
+            "assigned": "YF1DNCEB",
+            "truth_team": "Chelsea",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "YF1DNCEB",
+            "assigned": "8AkbVvN2",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Kty10JVG",
+            "assigned": "SlLxn4xl",
+            "truth_team": "Chelsea",
+            "assigned_team": "Manchester City"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Qe3xUmHo",
+            "assigned": "Kty10JVG",
+            "truth_team": "Chelsea",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "SlLxn4xl",
+            "assigned": "Qe3xUmHo",
+            "truth_team": "Manchester City",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "8K4WA9Gh",
+            "assigned": "CU4pL3ue",
+            "truth_team": "Dortmund",
+            "assigned_team": "Barcelona"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "CU4pL3ue",
+            "assigned": "8K4WA9Gh",
+            "truth_team": "Barcelona",
+            "assigned_team": "Dortmund"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "ETHRe3LJ",
+            "assigned": "Q3asrkFf",
+            "truth_team": "Bayer Leverkusen",
+            "assigned_team": "Atl. Madrid"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "MV22As4p",
+            "assigned": "ETHRe3LJ",
+            "truth_team": "Juventus",
+            "assigned_team": "Bayer Leverkusen"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "Q3asrkFf",
+            "assigned": "MV22As4p",
+            "truth_team": "Atl. Madrid",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "GrS6Vr75",
+            "assigned": "2DWooYCC",
+            "truth_team": "Manchester United",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "Qw0gHVLM",
+            "assigned": "GrS6Vr75",
+            "truth_team": "Juventus",
+            "assigned_team": "Manchester United"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "Qw0gHVLM",
+            "assigned": "2DWooYCC",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "MVC8zHZD",
+            "assigned": "hAcTWKKN",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "hAcTWKKN",
+            "assigned": "MVC8zHZD",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "2DWooYCC",
+            "assigned": "xAsJbgXA",
+            "truth_team": "Juventus",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "fmn5agXI",
+            "assigned": "2DWooYCC",
+            "truth_team": "Paris SG",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "xAsJbgXA",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "UFfev8HP",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "fmn5agXI",
+            "assigned": "UFfev8HP",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          }
+        ]
+      },
+      "0.4": {
+        "rank1": 0.9818325434439179,
+        "top3": 0.9968404423380727,
+        "MRR": 0.9894944707740917,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.981042654028436,
+        "gated_tracklets": 5,
+        "refinement_rounds": 288,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "2aRdUxmk",
+            "assigned": "ITfwOTMP",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "ITfwOTMP",
+            "assigned": "2aRdUxmk",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "8AkbVvN2",
+            "assigned": "YF1DNCEB",
+            "truth_team": "Chelsea",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "YF1DNCEB",
+            "assigned": "8AkbVvN2",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Kty10JVG",
+            "assigned": "SlLxn4xl",
+            "truth_team": "Chelsea",
+            "assigned_team": "Manchester City"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Qe3xUmHo",
+            "assigned": "Kty10JVG",
+            "truth_team": "Chelsea",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "SlLxn4xl",
+            "assigned": "Qe3xUmHo",
+            "truth_team": "Manchester City",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "8K4WA9Gh",
+            "assigned": "CU4pL3ue",
+            "truth_team": "Dortmund",
+            "assigned_team": "Barcelona"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "CU4pL3ue",
+            "assigned": "8K4WA9Gh",
+            "truth_team": "Barcelona",
+            "assigned_team": "Dortmund"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "ETHRe3LJ",
+            "assigned": "Q3asrkFf",
+            "truth_team": "Bayer Leverkusen",
+            "assigned_team": "Atl. Madrid"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "MV22As4p",
+            "assigned": "ETHRe3LJ",
+            "truth_team": "Juventus",
+            "assigned_team": "Bayer Leverkusen"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "Q3asrkFf",
+            "assigned": "MV22As4p",
+            "truth_team": "Atl. Madrid",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "GrS6Vr75",
+            "assigned": "2DWooYCC",
+            "truth_team": "Manchester United",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "Qw0gHVLM",
+            "assigned": "GrS6Vr75",
+            "truth_team": "Juventus",
+            "assigned_team": "Manchester United"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "Qw0gHVLM",
+            "assigned": "2DWooYCC",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "MVC8zHZD",
+            "assigned": "hAcTWKKN",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "hAcTWKKN",
+            "assigned": "MVC8zHZD",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "2DWooYCC",
+            "assigned": "xAsJbgXA",
+            "truth_team": "Juventus",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "fmn5agXI",
+            "assigned": "2DWooYCC",
+            "truth_team": "Paris SG",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "xAsJbgXA",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "UFfev8HP",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "fmn5agXI",
+            "assigned": "UFfev8HP",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          }
+        ]
+      },
+      "0.5": {
+        "rank1": 0.9818325434439179,
+        "top3": 0.9968404423380727,
+        "MRR": 0.9894944707740917,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.981042654028436,
+        "gated_tracklets": 9,
+        "refinement_rounds": 288,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "2aRdUxmk",
+            "assigned": "ITfwOTMP",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "ITfwOTMP",
+            "assigned": "2aRdUxmk",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "8AkbVvN2",
+            "assigned": "YF1DNCEB",
+            "truth_team": "Chelsea",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "YF1DNCEB",
+            "assigned": "8AkbVvN2",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Kty10JVG",
+            "assigned": "SlLxn4xl",
+            "truth_team": "Chelsea",
+            "assigned_team": "Manchester City"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Qe3xUmHo",
+            "assigned": "Kty10JVG",
+            "truth_team": "Chelsea",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "SlLxn4xl",
+            "assigned": "Qe3xUmHo",
+            "truth_team": "Manchester City",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "8K4WA9Gh",
+            "assigned": "CU4pL3ue",
+            "truth_team": "Dortmund",
+            "assigned_team": "Barcelona"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "CU4pL3ue",
+            "assigned": "8K4WA9Gh",
+            "truth_team": "Barcelona",
+            "assigned_team": "Dortmund"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "ETHRe3LJ",
+            "assigned": "Q3asrkFf",
+            "truth_team": "Bayer Leverkusen",
+            "assigned_team": "Atl. Madrid"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "MV22As4p",
+            "assigned": "ETHRe3LJ",
+            "truth_team": "Juventus",
+            "assigned_team": "Bayer Leverkusen"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "Q3asrkFf",
+            "assigned": "MV22As4p",
+            "truth_team": "Atl. Madrid",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "GrS6Vr75",
+            "assigned": "2DWooYCC",
+            "truth_team": "Manchester United",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "Qw0gHVLM",
+            "assigned": "GrS6Vr75",
+            "truth_team": "Juventus",
+            "assigned_team": "Manchester United"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "Qw0gHVLM",
+            "assigned": "2DWooYCC",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "MVC8zHZD",
+            "assigned": "hAcTWKKN",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "hAcTWKKN",
+            "assigned": "MVC8zHZD",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "2DWooYCC",
+            "assigned": "xAsJbgXA",
+            "truth_team": "Juventus",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "fmn5agXI",
+            "assigned": "2DWooYCC",
+            "truth_team": "Paris SG",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "xAsJbgXA",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "UFfev8HP",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "fmn5agXI",
+            "assigned": "UFfev8HP",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          }
+        ]
+      },
+      "0.6": {
+        "rank1": 0.9818325434439179,
+        "top3": 0.9968404423380727,
+        "MRR": 0.9894944707740917,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.981042654028436,
+        "gated_tracklets": 21,
+        "refinement_rounds": 288,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "2aRdUxmk",
+            "assigned": "ITfwOTMP",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "ITfwOTMP",
+            "assigned": "2aRdUxmk",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "8AkbVvN2",
+            "assigned": "YF1DNCEB",
+            "truth_team": "Chelsea",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "YF1DNCEB",
+            "assigned": "8AkbVvN2",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Kty10JVG",
+            "assigned": "SlLxn4xl",
+            "truth_team": "Chelsea",
+            "assigned_team": "Manchester City"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Qe3xUmHo",
+            "assigned": "Kty10JVG",
+            "truth_team": "Chelsea",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "SlLxn4xl",
+            "assigned": "Qe3xUmHo",
+            "truth_team": "Manchester City",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "8K4WA9Gh",
+            "assigned": "CU4pL3ue",
+            "truth_team": "Dortmund",
+            "assigned_team": "Barcelona"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "CU4pL3ue",
+            "assigned": "8K4WA9Gh",
+            "truth_team": "Barcelona",
+            "assigned_team": "Dortmund"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "ETHRe3LJ",
+            "assigned": "Q3asrkFf",
+            "truth_team": "Bayer Leverkusen",
+            "assigned_team": "Atl. Madrid"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "MV22As4p",
+            "assigned": "ETHRe3LJ",
+            "truth_team": "Juventus",
+            "assigned_team": "Bayer Leverkusen"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "Q3asrkFf",
+            "assigned": "MV22As4p",
+            "truth_team": "Atl. Madrid",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "GrS6Vr75",
+            "assigned": "2DWooYCC",
+            "truth_team": "Manchester United",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "Qw0gHVLM",
+            "assigned": "GrS6Vr75",
+            "truth_team": "Juventus",
+            "assigned_team": "Manchester United"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "Qw0gHVLM",
+            "assigned": "2DWooYCC",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "MVC8zHZD",
+            "assigned": "hAcTWKKN",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "hAcTWKKN",
+            "assigned": "MVC8zHZD",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "2DWooYCC",
+            "assigned": "xAsJbgXA",
+            "truth_team": "Juventus",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "fmn5agXI",
+            "assigned": "2DWooYCC",
+            "truth_team": "Paris SG",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "xAsJbgXA",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "UFfev8HP",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "fmn5agXI",
+            "assigned": "UFfev8HP",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          }
+        ]
+      },
+      "0.7": {
+        "rank1": 0.9818325434439179,
+        "top3": 0.9968404423380727,
+        "MRR": 0.9894944707740917,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.9834123222748815,
+        "gated_tracklets": 33,
+        "refinement_rounds": 288,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "2aRdUxmk",
+            "assigned": "ITfwOTMP",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "ITfwOTMP",
+            "assigned": "2aRdUxmk",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "8AkbVvN2",
+            "assigned": "YF1DNCEB",
+            "truth_team": "Chelsea",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "YF1DNCEB",
+            "assigned": "8AkbVvN2",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Kty10JVG",
+            "assigned": "SlLxn4xl",
+            "truth_team": "Chelsea",
+            "assigned_team": "Manchester City"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Qe3xUmHo",
+            "assigned": "Kty10JVG",
+            "truth_team": "Chelsea",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "SlLxn4xl",
+            "assigned": "Qe3xUmHo",
+            "truth_team": "Manchester City",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "8K4WA9Gh",
+            "assigned": "CU4pL3ue",
+            "truth_team": "Dortmund",
+            "assigned_team": "Barcelona"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "CU4pL3ue",
+            "assigned": "8K4WA9Gh",
+            "truth_team": "Barcelona",
+            "assigned_team": "Dortmund"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "ETHRe3LJ",
+            "assigned": "Q3asrkFf",
+            "truth_team": "Bayer Leverkusen",
+            "assigned_team": "Atl. Madrid"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "MV22As4p",
+            "assigned": "ETHRe3LJ",
+            "truth_team": "Juventus",
+            "assigned_team": "Bayer Leverkusen"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "Q3asrkFf",
+            "assigned": "MV22As4p",
+            "truth_team": "Atl. Madrid",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "Qw0gHVLM",
+            "assigned": "2DWooYCC",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "MVC8zHZD",
+            "assigned": "hAcTWKKN",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "hAcTWKKN",
+            "assigned": "MVC8zHZD",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "2DWooYCC",
+            "assigned": "xAsJbgXA",
+            "truth_team": "Juventus",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "fmn5agXI",
+            "assigned": "2DWooYCC",
+            "truth_team": "Paris SG",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "xAsJbgXA",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "UFfev8HP",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "fmn5agXI",
+            "assigned": "UFfev8HP",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          }
+        ]
+      },
+      "0.8": {
+        "rank1": 0.9818325434439179,
+        "top3": 0.9968404423380727,
+        "MRR": 0.989362822538178,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.9818325434439179,
+        "gated_tracklets": 82,
+        "refinement_rounds": 289,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "2aRdUxmk",
+            "assigned": "ITfwOTMP",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal",
+            "truth": "ITfwOTMP",
+            "assigned": "2aRdUxmk",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "8AkbVvN2",
+            "assigned": "YF1DNCEB",
+            "truth_team": "Chelsea",
+            "assigned_team": "Crystal Palace"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-08-29 - 17-00 Chelsea 1 - 2 Crystal Palace",
+            "truth": "YF1DNCEB",
+            "assigned": "8AkbVvN2",
+            "truth_team": "Crystal Palace",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Kty10JVG",
+            "assigned": "SlLxn4xl",
+            "truth_team": "Chelsea",
+            "assigned_team": "Manchester City"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "Qe3xUmHo",
+            "assigned": "Kty10JVG",
+            "truth_team": "Chelsea",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-12 - 14-45 Everton 3 - 1 Chelsea",
+            "truth": "SlLxn4xl",
+            "assigned": "Qe3xUmHo",
+            "truth_team": "Manchester City",
+            "assigned_team": "Chelsea"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "8K4WA9Gh",
+            "assigned": "CU4pL3ue",
+            "truth_team": "Dortmund",
+            "assigned_team": "Barcelona"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona",
+            "truth": "CU4pL3ue",
+            "assigned": "8K4WA9Gh",
+            "truth_team": "Barcelona",
+            "assigned_team": "Dortmund"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "ETHRe3LJ",
+            "assigned": "Q3asrkFf",
+            "truth_team": "Bayer Leverkusen",
+            "assigned_team": "Atl. Madrid"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "MV22As4p",
+            "assigned": "ETHRe3LJ",
+            "truth_team": "Juventus",
+            "assigned_team": "Bayer Leverkusen"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid",
+            "truth": "Q3asrkFf",
+            "assigned": "MV22As4p",
+            "truth_team": "Atl. Madrid",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "2DWooYCC",
+            "assigned": "GrS6Vr75",
+            "truth_team": "Juventus",
+            "assigned_team": "Manchester United"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Juventus 1 - 0 Monaco",
+            "truth": "GrS6Vr75",
+            "assigned": "2DWooYCC",
+            "truth_team": "Manchester United",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "2DWooYCC",
+            "assigned": "Qw0gHVLM",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+            "truth": "Qw0gHVLM",
+            "assigned": "2DWooYCC",
+            "truth_team": "Juventus",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "MVC8zHZD",
+            "assigned": "hAcTWKKN",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "europe_uefa-champions-league/2014-2015/2015-05-06 - 21-45 Barcelona 3 - 0 Bayern Munich",
+            "truth": "hAcTWKKN",
+            "assigned": "MVC8zHZD",
+            "truth_team": "Bayern Munich",
+            "assigned_team": "Bayern Munich"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "2DWooYCC",
+            "assigned": "xAsJbgXA",
+            "truth_team": "Juventus",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "fmn5agXI",
+            "assigned": "2DWooYCC",
+            "truth_team": "Paris SG",
+            "assigned_team": "Juventus"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG",
+            "truth": "xAsJbgXA",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "UFfev8HP",
+            "assigned": "fmn5agXI",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          },
+          {
+            "game": "france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon",
+            "truth": "fmn5agXI",
+            "assigned": "UFfev8HP",
+            "truth_team": "Paris SG",
+            "assigned_team": "Paris SG"
+          }
+        ]
+      }
+    },
+    "val": {
+      "0.0": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "gated_tracklets": 0,
+        "refinement_rounds": 13,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "2wCEQg05",
+            "assigned": "KUrMsHso",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          },
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "KUrMsHso",
+            "assigned": "2wCEQg05",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          }
+        ]
+      },
+      "0.3": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "gated_tracklets": 2,
+        "refinement_rounds": 13,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "2wCEQg05",
+            "assigned": "KUrMsHso",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          },
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "KUrMsHso",
+            "assigned": "2wCEQg05",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          }
+        ]
+      },
+      "0.4": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "gated_tracklets": 3,
+        "refinement_rounds": 13,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "2wCEQg05",
+            "assigned": "KUrMsHso",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          },
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "KUrMsHso",
+            "assigned": "2wCEQg05",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          }
+        ]
+      },
+      "0.5": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "gated_tracklets": 3,
+        "refinement_rounds": 13,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "2wCEQg05",
+            "assigned": "KUrMsHso",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          },
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "KUrMsHso",
+            "assigned": "2wCEQg05",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          }
+        ]
+      },
+      "0.6": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "gated_tracklets": 3,
+        "refinement_rounds": 13,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "2wCEQg05",
+            "assigned": "KUrMsHso",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          },
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "KUrMsHso",
+            "assigned": "2wCEQg05",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          }
+        ]
+      },
+      "0.7": {
+        "rank1": 0.9568965517241379,
+        "top3": 1.0,
+        "MRR": 0.978448275862069,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104,
+        "gated_tracklets": 7,
+        "refinement_rounds": 12,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+            "truth": "dtoEGjd5",
+            "assigned": "phM8NElP",
+            "truth_team": "Sunderland",
+            "assigned_team": "Manchester United"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+            "truth": "phM8NElP",
+            "assigned": "dtoEGjd5",
+            "truth_team": "Manchester United",
+            "assigned_team": "Sunderland"
+          },
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "2wCEQg05",
+            "assigned": "KUrMsHso",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          },
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "KUrMsHso",
+            "assigned": "2wCEQg05",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          }
+        ]
+      },
+      "0.8": {
+        "rank1": 0.9482758620689655,
+        "top3": 1.0,
+        "MRR": 0.9741379310344828,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104,
+        "gated_tracklets": 16,
+        "refinement_rounds": 13,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "errors": [
+          {
+            "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+            "truth": "dtoEGjd5",
+            "assigned": "phM8NElP",
+            "truth_team": "Sunderland",
+            "assigned_team": "Manchester United"
+          },
+          {
+            "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+            "truth": "phM8NElP",
+            "assigned": "dtoEGjd5",
+            "truth_team": "Manchester United",
+            "assigned_team": "Sunderland"
+          },
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "2wCEQg05",
+            "assigned": "KUrMsHso",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          },
+          {
+            "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+            "truth": "KUrMsHso",
+            "assigned": "2wCEQg05",
+            "truth_team": "Malaga",
+            "assigned_team": "Malaga"
+          }
+        ]
+      }
+    }
+  },
+  "eligible_thresholds": [
+    0.0,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+  ],
+  "chosen_threshold": 0.6,
+  "test": {
+    "baseline": {
+      "rank1": 0.9726775956284153,
+      "top3": 0.994535519125683,
+      "MRR": 0.9849726775956285,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "gated_tracklets": 8,
+      "refinement_rounds": 18,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "assigned": "UVnq6dH9",
+          "truth_team": "AS Roma",
+          "assigned_team": "Atalanta"
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "UVnq6dH9",
+          "assigned": "6NtwHZ7F",
+          "truth_team": "Atalanta",
+          "assigned_team": "AS Roma"
+        }
+      ]
+    },
+    "candidate": {
+      "rank1": 0.9781420765027322,
+      "top3": 0.994535519125683,
+      "MRR": 0.9877049180327869,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "gated_tracklets": 12,
+      "refinement_rounds": 17,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "assigned": "UVnq6dH9",
+          "truth_team": "AS Roma",
+          "assigned_team": "Atalanta"
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "UVnq6dH9",
+          "assigned": "6NtwHZ7F",
+          "truth_team": "Atalanta",
+          "assigned_team": "AS Roma"
+        }
+      ]
+    },
+    "delta": {
+      "rank1": 0.005464480874316946,
+      "MRR": 0.002732240437158473,
+      "assignment_rank1": 0.0
+    }
+  },
+  "paired_player_bootstrap": {
+    "rank1": {
+      "delta": 0.005464480874316946,
+      "ci95": [
+        0.0,
+        0.016483516483516536
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "MRR": {
+      "delta": 0.002732240437158473,
+      "ci95": [
+        0.0,
+        0.008241758241758323
+      ]
+    }
+  },
+  "paired_match_bootstrap": {
+    "rank1": {
+      "delta": 0.005464480874316946,
+      "ci95": [
+        0.0,
+        0.017045454545454586
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "MRR": {
+      "delta": 0.002732240437158473,
+      "ci95": [
+        0.0,
+        0.008522727272727293
+      ]
+    }
+  },
+  "accepted": true,
+  "decision": "Use hs18x3_v1 for newly generated complete-tracklet rankings. It improves train, validation, and reused-test Rank-1/MRR without changing assignment accuracy; retain the 0.6 color-outlier gate.",
+  "caveats": [
+    "The measured test Rank-1 gain is one tracklet out of 183.",
+    "Final assignment remains 98.91%; the last two goalkeeper errors are unchanged.",
+    "Existing ranking JSON must be regenerated to contain the new 54-value descriptor.",
+    "The test split has been reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

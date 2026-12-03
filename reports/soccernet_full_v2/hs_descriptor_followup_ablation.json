@@ -1,0 +1,92 @@
+{
+  "question": "Can robust per-crop aggregation or a different torso sampling region improve the accepted hs18x3_v1 team-color descriptor?",
+  "baseline": {
+    "descriptor": "Mean of per-crop 18x3 hue-saturation histograms from height 20%-60% and width 25%-75%, with a 0.6 prototype-similarity gate.",
+    "train": {
+      "rank1": 0.9818325434439179,
+      "MRR": 0.9894944707740917,
+      "assignment_rank1": 0.981042654028436
+    },
+    "validation": {
+      "rank1": 0.9741379310344828,
+      "MRR": 0.9870689655172413,
+      "assignment_rank1": 0.9827586206896551
+    },
+    "test": {
+      "rank1": 0.9781420765027322,
+      "MRR": 0.9877049180327869,
+      "assignment_rank1": 0.9890710382513661
+    }
+  },
+  "aggregation_screen": {
+    "candidates": [
+      "coordinate-wise median",
+      "single medoid crop",
+      "mean of the 50% most centroid-similar crops",
+      "mean of the 75% most centroid-similar crops"
+    ],
+    "test_opened": false,
+    "decision": "Reject all candidates. Median slightly reduced train MRR and Top-3; medoid and both trimmed means reduced at least one train or validation Rank-1/MRR/assignment metric."
+  },
+  "region_screen": {
+    "baseline_region": [0.2, 0.6, 0.25, 0.75],
+    "candidate_regions": [
+      [0.15, 0.55, 0.25, 0.75],
+      [0.25, 0.65, 0.25, 0.75],
+      [0.15, 0.65, 0.25, 0.75],
+      [0.2, 0.6, 0.2, 0.8],
+      [0.2, 0.6, 0.3, 0.7],
+      [0.15, 0.6, 0.2, 0.8],
+      [0.25, 0.65, 0.2, 0.8]
+    ],
+    "development_selected_region": [0.25, 0.65, 0.25, 0.75],
+    "development_selected_result": {
+      "train_rank1": 0.9826224328593997,
+      "train_MRR": 0.9897577672459189,
+      "train_assignment_rank1": 0.9842022116903634,
+      "validation_rank1": 0.9741379310344828,
+      "validation_MRR": 0.9870689655172413,
+      "validation_assignment_rank1": 0.9827586206896551
+    },
+    "test_result": {
+      "rank1": 0.9781420765027322,
+      "MRR": 0.9877049180327869,
+      "assignment_rank1": 0.9890710382513661,
+      "delta": {
+        "rank1": 0.0,
+        "MRR": 0.0,
+        "assignment_rank1": 0.0
+      }
+    },
+    "decision": "Reject the lower torso region. It improved train and tied validation, but changed no reused-test metric or error. Retain the simpler existing region."
+  },
+  "hue_hs_fusion_screen": {
+    "hs_adjustment_weights": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "baseline_hs_adjustment_weight": 1.0,
+    "jointly_non_regressing_candidates": [1.0],
+    "test_opened": false,
+    "decision": "Retain HS-only evidence. Every mixture containing the old hue-only adjustment reduced validation Rank-1 and MRR."
+  },
+  "team_color_weight_screen": {
+    "weights": [0.0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.25, 0.3],
+    "baseline_weight": 0.1,
+    "jointly_non_regressing_candidates": [0.1],
+    "test_opened": false,
+    "decision": "Retain weight 0.1. Every lower or higher value reduced at least one train or validation Rank-1/MRR/assignment metric."
+  },
+  "sinkhorn_screen": {
+    "inverse_temperatures": [10, 20, 30, 40, 50, 60, 80],
+    "iterations": [10, 20, 40],
+    "baseline": "40x20",
+    "jointly_non_regressing_alternatives": ["40x40"],
+    "strictly_improving_alternatives": [],
+    "test_opened": false,
+    "decision": "Retain 40x20. Doubling iterations to 40 changed no train or validation metric; every other setting regressed at least one development metric."
+  },
+  "accepted": false,
+  "decision": "Retain mean aggregation, the 20%-60% by 25%-75% torso region, HS-only adjustment, team-color weight 0.1, and Sinkhorn 40x20 for hs18x3_v1.",
+  "caveats": [
+    "The test split has been reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

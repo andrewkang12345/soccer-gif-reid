@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 import torch
+from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from .common import atomic_json, digest_file, load_manifest
@@ -37,8 +38,10 @@ class FrozenValidation:
         model.eval()
         projected = {}
         for name, values in self.features.items():
-            projected[name] = torch.cat([model.projection(batch.to(self.device)).float().cpu()
-                                         for batch in values.split(512)])
+            projected[name] = torch.cat([
+                F.normalize(model.projection(batch.to(self.device)).float(), dim=-1).cpu()
+                for batch in values.split(512)
+            ])
         out = {name: retrieval_metrics(projected[name], projected["gallery"], [r["pid"] for r in self.q],
                                        [r["pid"] for r in self.g]) for name in ("clean", "degraded")}
         out.update({"selection_score": selection_score(out), "split": "val", "degradation_seed": self.seed,

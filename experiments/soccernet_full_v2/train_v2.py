@@ -36,7 +36,9 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 from pytorch_metric_learning.losses import CircleLoss
 
-from soccer_gif_reid.common import read_rgb, seed_everything, seed_for, digest_file, atomic_json, atomic_write
+from soccer_gif_reid.common import (
+    atomic_json, atomic_write, default_device, digest_file, read_rgb, seed_everything, seed_for,
+)
 from soccer_gif_reid.augment import load_masks, preprocess
 from soccer_gif_reid.model import build_model
 from soccer_gif_reid.train import cross_domain_circle
@@ -174,18 +176,19 @@ def run_epoch(model, loader, optimizer, criterion, schedule, progress, anchors=N
     same, so the number stops deciding anything exactly when it cannot be read -- no gate, no
     second head, the same loss on the same embedding.
     """
-    model.train(); total = 0.; number_total = 0.; read = 0; seen = 0; began = time.monotonic()
+    model.train(); device = next(model.parameters()).device
+    total = 0.; number_total = 0.; read = 0; seen = 0; began = time.monotonic()
     unknown_total = 0.; unknown_peak = 0.; unknown_seen = 0; number_steps = 0; unknown_steps = 0
     for step, (x, y, labels, numbers) in enumerate(loader):
         for group, lr in zip(optimizer.param_groups, schedule(step)): group['lr'] = lr
         optimizer.zero_grad(set_to_none=True)
         xf, yf = paired_forward(model, x, y)
-        loss = cross_domain_circle(criterion, xf, yf, labels.cuda())
+        loss = cross_domain_circle(criterion, xf, yf, labels.to(device))
         if number_weight and anchors is not None:
-            numbers = numbers.cuda(); valid = numbers >= 0
+            numbers = numbers.to(device); valid = numbers >= 0
             erased = (numbers == -2) if unknown == 'uniform' else torch.zeros_like(valid)
             if bool(valid.any()) or bool(erased.any()):
-                with torch.autocast('cuda', enabled=False):
+                with torch.autocast(device_type=device.type, enabled=False):
                     placed = model.number_adapter(anchors)
                     scale = model.number_adapter.logit_scale.exp().clamp(max=200.)
                     terms, count = [], 0
@@ -258,6 +261,7 @@ def main():
     ap.add_argument('--finetune-epochs', type=int, default=15)
     ap.add_argument('--batch', type=int, default=16)
     ap.add_argument('--workers', type=int, default=6)
+    ap.add_argument('--device', default=default_device())
     ap.add_argument('--ssl-persons', type=int, default=40000)
     ap.add_argument('--number-weight', type=float, default=.5,
         help='weight on the shirt-number term; 0 reproduces the run before the number channel')
@@ -268,7 +272,11 @@ def main():
     ap.add_argument('--flat-kit', type=float, default=.2,
         help='probability that a training crop has its shirt number painted over')
     ap.add_argument('--resume', action='store_true')
-    args = ap.parse_args(); out = args.out
+    args = ap.parse_args(); out = args.out; device = torch.device(args.device)
+    if device.type == 'cuda' and not torch.cuda.is_available():
+        ap.error('CUDA was requested but is unavailable')
+    if device.type == 'mps' and not torch.backends.mps.is_available():
+        ap.error('MPS was requested but is unavailable')
     seed_everything(42); torch.set_num_threads(4)
     audit = json.loads((DATA/'final_audit.json').read_text())
     assert audit['review_passed'] is True
@@ -298,6 +306,7 @@ def main():
     config = {'experiment': out.name, 'steps': args.steps, 'batch': args.batch,
         'ssl_epochs': args.ssl_epochs, 'head_epochs': args.head_epochs, 'finetune_epochs': args.finetune_epochs,
         'ssl_persons': len(people), 'seed': 42,
+        'device_type': device.type,
         'ssl_identity_policy': 'exclude entire matches with held-out roster identities or unavailable rosters',
         'ssl_source_sha256': digest_file(DATA/'ssl_pairs.jsonl') if args.ssl_epochs else None,
         'ssl_selected_people_sha256': hashlib.sha256(json.dumps([p['person'] for p in people]).encode()).hexdigest(),
@@ -315,8 +324,8 @@ def main():
         for key in config: assert state['config'][key] == config[key], key
     atomic_json(out/'config.json', dict(config, manifest_sha256=manifest_hash))
 
-    model = build_model('cuda:0', ROOT/'weights', numbers=bool(args.number_weight))
-    anchors = load_anchors('cuda:0') if args.number_weight else None
+    model = build_model(device, ROOT/'weights', numbers=bool(args.number_weight))
+    anchors = load_anchors(device) if args.number_weight else None
     criterion = CircleLoss(m=.4, gamma=80)
     labelled = MatchPairs(sets['train']['query'], sets['train']['reference'], args.steps, args.batch,
                           flat_kit=args.flat_kit)
@@ -340,13 +349,16 @@ def main():
         if state and stage_index == state['stage_index']:
             model.load_state_dict(state['model']); optimizer.load_state_dict(state['optimizer'])
             start, stale = state['epoch'] + 1, state['stale']
-            torch.set_rng_state(state['torch_rng']); torch.cuda.set_rng_state_all(state['cuda_rng'])
+            torch.set_rng_state(state['torch_rng'])
+            if device.type == 'cuda' and state.get('cuda_rng'):
+                torch.cuda.set_rng_state_all(state['cuda_rng'])
         elif stage_index and (out/'best.pt').exists():
             model.load_state_dict(torch.load(out/'best.pt', map_location='cpu', weights_only=False)['model'])
         for epoch in range(start, epochs):
             if stale >= 8: break
             data.epoch = epoch + stage_index * 1000
-            loader = DataLoader(data, batch_size=None, num_workers=args.workers, pin_memory=True)
+            loader = DataLoader(data, batch_size=None, num_workers=args.workers,
+                                pin_memory=device.type == 'cuda')
             def schedule(step, epoch=epoch, epochs=epochs):
                 fraction = (epoch + (step + 1) / len(data)) / epochs
                 warmup = min(1., (epoch * len(data) + step + 1) / (2 * len(data)))
@@ -384,7 +396,8 @@ def main():
                                                                    'selected_on': args.select, 'fused': fused, **metrics})
             ckpt.update(optimizer=optimizer.state_dict(), stage_index=stage_index, best=best, stale=stale,
                 best_photo=best_photo,
-                torch_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state_all())
+                torch_rng=torch.get_rng_state(),
+                cuda_rng=torch.cuda.get_rng_state_all() if device.type == 'cuda' else [])
             atomic_write(out/'last.pt', lambda p: torch.save(ckpt, p))
             with (out/'history.jsonl').open('a') as f:
                 f.write(json.dumps({'stage': stage, 'epoch': epoch + 1, 'loss': loss, 'validation': metrics,
@@ -401,7 +414,7 @@ def main():
     atomic_json(out/'test_metrics.json', test)
     baselines = {}
     # The baselines are image-only by definition, so they are built without the number adapter.
-    fresh = build_model('cuda:0', ROOT/'weights')
+    fresh = build_model(device, ROOT/'weights')
     baselines['frozen_clip'] = evaluate(fresh, sets['test']['query'], sets['test']['reference'], workers=args.workers, base=True, artifact=out/'frozen_clip_test_features.pt')
     nba = torch.load(ROOT/'runs/ap3d_no_quality_v2/clip/best.pt', map_location='cpu', weights_only=False)
     fresh.load_state_dict(nba['model'])

@@ -1,0 +1,212 @@
+{
+  "selection": "JNR gates and the supplied soft cue weights (team color=0.05, number=0.05) were frozen before scoring test.",
+  "prediction_fingerprint": {
+    "checkpoint_sha256": "536ec612136ec522f23bcf3ebf88b4d794c6fc02ea0f7e301cd22eeb259df4e6",
+    "source_model_sha256": "05123bfdcd7c9d9157b9eed95df0eb29dab1dfff1550da626045dbc1b7dda1b1",
+    "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+    "preprocess": "upper_body_sixth_to_two_thirds_resize_224_full_probabilities_v2"
+  },
+  "feature_cache": "runs/soccernet_full_v8/number_cache_mps",
+  "gates": {
+    "min_score": 0.5,
+    "max_uncertainty": 0.5,
+    "min_votes": 2,
+    "single_vote_min_score": 0.97,
+    "single_vote_max_uncertainty": 0.05,
+    "capacity_aware_single_votes": true,
+    "team_color_weight": 0.05,
+    "soft_number_weight": 0.05
+  },
+  "splits": {
+    "val": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 94,
+      "confirmed_coverage": 0.8103448275862069,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 82,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "test": {
+      "baseline": {
+        "rank1": 0.9890710382513661,
+        "top3": 1.0,
+        "MRR": 0.994535519125683,
+        "median_rank": 1,
+        "units": 183
+      },
+      "number_constrained": {
+        "rank1": 0.994535519125683,
+        "top3": 1.0,
+        "MRR": 0.9972677595628415,
+        "median_rank": 1,
+        "units": 183
+      },
+      "baseline_assignment_rank1": 0.9781420765027322,
+      "number_constrained_assignment_rank1": 0.9890710382513661,
+      "confirmed_tracklets": 146,
+      "confirmed_coverage": 0.7978142076502732,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 24,
+        "seeded_tracklets": 110,
+        "described_tracklets": 177
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 183
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.016483516483516536
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008241758241758212
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.017243870839146896
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008621935419573502
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.027472527472527486
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.0344877416782938
+        ]
+      }
+    }
+  },
+  "caveats": [
+    "Ground-truth player-by-match pools are not tracker-generated tracklets.",
+    "The test split was reused during project development.",
+    "The public JNR checkpoint config trains on upstream SoccerNet ReID train, valid, test, and challenge partitions, so this is not strict unseen-dataset evaluation of that external model.",
+    "uncertainty-JNR is an external CC-BY-SA-4.0 dependency.",
+    "Team color is an 18-bin upper-shirt HSV hue histogram and is only a soft score.",
+    "Soft number evidence uses the full external JNR probability vector and is only a soft score."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "question": "What are the end-to-end speed and reviewed identity results when compatible performance and finalized-video accuracy improvements are enabled together in one configuration?",
+  "date": "2026-12-03",
+  "source": {
+    "video": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+    "frames": 1800,
+    "device": "Apple MPS",
+    "detector": "YOLO11s, 640 pixels, confidence 0.15",
+    "reviewed_labels": "reports/soccernet_full_v2/video_cue_ablation_1800_labels.csv"
+  },
+  "measurement_protocol": {
+    "shared_options": [
+      "ViT-L/14 soccer checkpoint",
+      "hard/soft ViT-S JNR with --require-ocr-number",
+      "three observations before naming",
+      "appearance threshold 0.35",
+      "asynchronous ultrafast x264 encoding"
+    ],
+    "writer_note": "Both runs fully encoded all 1,800 annotated frames through libx264, but the benchmark-only null muxer discarded encoded bytes because the host had insufficient free disk for MP4 artifacts.",
+    "accuracy_scope": "Frozen 34-track manually reviewed subset: 22 known-player tracks and 12 off-roster tracks. This measures correct displayed-frame coverage on detected tracks, not detector recall or full-video identity accuracy.",
+    "label_transfer": "The baseline matched all 34 labels exactly. For no-GMC, 32 labels transferred by exact shot/boundaries/frame count. The documented structural transfer maps the shortened 77-frame Haaland fragment and the two Raya fragments totaling 39 frames to their frozen labels. The selected profile named all 77 Haaland frames and 29 of the 39 Raya frames correctly."
+  },
+  "baseline": {
+    "configuration": "ViT-L/14, ordinary BoT-SORT with GMC, ReID/JNR every 10 frames, required-number streaming labels, no finalized-track adaptation",
+    "processing_fps": 8.316478060620362,
+    "elapsed_seconds": 216.43777412499182,
+    "tracked_ids": 191,
+    "named_ids": 28,
+    "reid_crops": 2091,
+    "number_reader_crops": 2091,
+    "reviewed_known_frames": {
+      "correct": 2928,
+      "unnamed": 3131,
+      "wrong": 0,
+      "total": 6059,
+      "correct_percent": 48.3248
+    },
+    "majority_correct_known_tracks": 8,
+    "off_roster_false_named_frames": 0,
+    "displayed_duplicate_name_frames": 0
+  },
+  "selected_balanced_profile": {
+    "performance_configuration": [
+      "MPS FP16 ReID with batch size 32",
+      "BoT-SORT without GMC",
+      "detector batch size 4 with CPU NMS",
+      "fast linear shot-cut preview",
+      "fingerprinted roster cache",
+      "asynchronous ultrafast x264 encoding"
+    ],
+    "accuracy_configuration": [
+      "conservative distributional JNR confirmation at margin 0.95",
+      "manual lineup team colors",
+      "finalized second-pass labels with unique visible names",
+      "cross-shot video-prototype adaptation",
+      "long-track photo/team fallback",
+      "cross-shot goalkeeper-kit linkage",
+      "strict YuNet/SFace close-up cue",
+      "independently anchored number-text cue",
+      "corroborated overlap-only face alias"
+    ],
+    "processing_fps": 10.281216481158967,
+    "elapsed_seconds": 175.07655862500542,
+    "tracked_ids": 191,
+    "named_ids": 48,
+    "reid_crops": 2080,
+    "number_reader_crops": 2080,
+    "adapted_ids": {
+      "video_prototype": 9,
+      "long_photo": 1,
+      "goalkeeper_kit": 2,
+      "face": 1,
+      "number_anchor": 1,
+      "face_alias": 1
+    },
+    "reviewed_known_frames": {
+      "correct": 5871,
+      "unnamed": 185,
+      "wrong": 0,
+      "total": 6056,
+      "correct_percent": 96.9452
+    },
+    "majority_correct_known_tracks": 19,
+    "off_roster_false_named_frames": 0,
+    "displayed_duplicate_name_frames": 0
+  },
+  "improvement": {
+    "throughput_speedup": 1.2362,
+    "throughput_increase_percent": 23.62,
+    "elapsed_time_reduction_percent": 19.11,
+    "correct_frame_change_points": 48.62,
+    "correct_frame_relative_increase_percent": 100.63,
+    "additional_majority_correct_known_tracks": 11
+  },
+  "rejected_aggressive_combination": {
+    "description": "Adding 30-frame named/pending cadences, 60/80-pixel crop gates, and post-confirmation JNR stopping suppressed evidence needed by several finalized-track adapters.",
+    "processing_fps": 14.369094161977705,
+    "reviewed_correct_percent": 83.9491,
+    "reviewed_wrong_percent": 0.0,
+    "decision": "Reject as the final profile because the additional 39.8% throughput over the balanced profile costs about 13.0 accuracy points."
+  },
+  "decision": "Use the selected balanced ViT-L/14 profile as the single consolidated speed/accuracy result. It combines only performance changes that preserve the evidence needed by the finalized-video accuracy stages. Do not combine separate ViT-B/32 speed or complete-tracklet Rank-1 figures with this claim."
+}

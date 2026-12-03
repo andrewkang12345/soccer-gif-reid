@@ -1,0 +1,466 @@
+{
+  "selection": "Head epoch selected on validation MRR; test scored once.",
+  "checkpoint": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/best.pt",
+  "head": "runs/soccernet_full_v8/score_quality_head_global_local.pt",
+  "config": {
+    "epochs": 30,
+    "lr": 0.0003,
+    "regularization": 0.001,
+    "seed": 42,
+    "score_pool_temperature": 10,
+    "sinkhorn": "40x20",
+    "photo_weight": 0.4,
+    "quality_scales": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "local_feature_weight": 0.4,
+    "best_epoch": 3,
+    "quality_scale": 1.25
+  },
+  "data": {
+    "train": {
+      "matches": 222,
+      "tracklets": 1202
+    },
+    "val": {
+      "matches": 12,
+      "tracklets": 116
+    },
+    "test": {
+      "matches": 12,
+      "tracklets": 183
+    }
+  },
+  "validation": {
+    "baseline": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "learned": {
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    }
+  },
+  "test": {
+    "baseline": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.9890710382513661,
+      "MRR": 0.9766848816029144,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9672131147540983
+    },
+    "learned": {
+      "rank1": 0.9398907103825137,
+      "top3": 0.9890710382513661,
+      "MRR": 0.9660291438979963,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9289617486338798
+    },
+    "clustered_intervals": {
+      "players": {
+        "rank1": {
+          "difference": -0.021857923497267673,
+          "ci95": [
+            -0.04371584699453546,
+            -0.005464480874316946
+          ],
+          "clusters": 182
+        },
+        "MRR": {
+          "difference": -0.010655737704918122,
+          "ci95": [
+            -0.023679417122040136,
+            0.0
+          ],
+          "clusters": 182
+        },
+        "assignment_rank1": {
+          "difference": -0.03825136612021851,
+          "ci95": [
+            -0.07103825136612019,
+            -0.010928961748633781
+          ],
+          "clusters": 182
+        }
+      },
+      "games": {
+        "rank1": {
+          "difference": -0.021857923497267673,
+          "ci95": [
+            -0.04761904761904767,
+            0.0
+          ],
+          "clusters": 12
+        },
+        "MRR": {
+          "difference": -0.010655737704918122,
+          "ci95": [
+            -0.021547760977028253,
+            -0.000930969377198292
+          ],
+          "clusters": 12
+        },
+        "assignment_rank1": {
+          "difference": -0.03825136612021851,
+          "ci95": [
+            -0.07999999999999996,
+            0.0
+          ],
+          "clusters": 12
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.2084528812750658,
+      "quality_scale": 1.0,
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2018916499737633,
+      "quality_scale": 0.75,
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 3,
+      "loss": 0.1921602119292322,
+      "quality_scale": 1.25,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 4,
+      "loss": 0.18617107410749553,
+      "quality_scale": 1.0,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 5,
+      "loss": 0.18288800420033022,
+      "quality_scale": 1.0,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 6,
+      "loss": 0.18066056800931243,
+      "quality_scale": 1.0,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 7,
+      "loss": 0.17917197047807365,
+      "quality_scale": 1.0,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 8,
+      "loss": 0.17758573674071665,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 9,
+      "loss": 0.17667353219118784,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 10,
+      "loss": 0.17582072960414719,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 11,
+      "loss": 0.1749075203856059,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 12,
+      "loss": 0.17449241150304284,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 13,
+      "loss": 0.17385361781359548,
+      "quality_scale": 0.75,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 14,
+      "loss": 0.17313700152596728,
+      "quality_scale": 0.75,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 15,
+      "loss": 0.17258488179196557,
+      "quality_scale": 0.75,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 16,
+      "loss": 0.17196399826574274,
+      "quality_scale": 0.75,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 17,
+      "loss": 0.17167064006784344,
+      "quality_scale": 0.75,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 18,
+      "loss": 0.17118131369181913,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 19,
+      "loss": 0.17084582774928217,
+      "quality_scale": 0.75,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 20,
+      "loss": 0.1703790491116485,
+      "quality_scale": 0.75,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 21,
+      "loss": 0.17010836551652336,
+      "quality_scale": 0.75,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 22,
+      "loss": 0.1697876336703786,
+      "quality_scale": 0.75,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 23,
+      "loss": 0.16920674324927376,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 24,
+      "loss": 0.16892000792788234,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 25,
+      "loss": 0.16860875199573283,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 26,
+      "loss": 0.16811344756183438,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.9770114942528736,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 27,
+      "loss": 0.16777397554838686,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 28,
+      "loss": 0.1675516483480785,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 29,
+      "loss": 0.16701533399863946,
+      "quality_scale": 0.5,
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    {
+      "epoch": 30,
+      "loss": 0.1664874081008649,
+      "quality_scale": 0.5,
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    }
+  ],
+  "caveats": [
+    "The test split was reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets.",
+    "A learned bias is optional unless its gain transfers to a new labelled match."
+  ]
+}

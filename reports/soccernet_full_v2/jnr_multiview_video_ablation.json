@@ -1,0 +1,70 @@
+{
+  "selection": "The three-view crop policy was selected on the cached validation split before this video run; no video threshold was changed.",
+  "video_sha256": "da39d46fd58bbc22f59cc9a6c757e3e204dbf71a3bddf0ec707f48b8e0e98486",
+  "frames_processed": 1800,
+  "shared_configuration": {
+    "detector": "YOLO11s at 640 pixels",
+    "tracker": "botsort.yaml",
+    "jnr_soft_confirm_margin": 0.95,
+    "require_ocr_number": true,
+    "finalize_track_labels": true,
+    "unique_visible_names": true,
+    "manual_lineup": true,
+    "adapt_video_prototypes": true,
+    "adapt_long_photo_tracks": true,
+    "adapt_goalkeeper_kits": true
+  },
+  "reviewed_subset": {
+    "roster_tracks": 22,
+    "roster_frames": 6059,
+    "off_roster_tracks": 12,
+    "off_roster_frames": 2717
+  },
+  "single_view": {
+    "processing_fps": 7.394757160090202,
+    "confirmed_tracks_all_191": 36,
+    "reviewed_roster_correct_frames": 5719,
+    "reviewed_roster_wrong_frames": 0,
+    "reviewed_roster_unknown_frames": 340,
+    "reviewed_roster_correct_rate": 0.9438847994718601,
+    "reviewed_off_roster_false_named_frames": 0,
+    "raw_duplicate_name_frames": 0,
+    "displayed_duplicate_name_frames": 0
+  },
+  "multiview": {
+    "crop_views": [
+      "one-sixth-to-two-thirds",
+      "top-50-percent",
+      "10-to-55-percent"
+    ],
+    "processing_fps": 6.858626973668965,
+    "relative_fps_change": -0.07250139183944437,
+    "confirmed_tracks_all_191": 35,
+    "reviewed_roster_correct_frames": 5719,
+    "reviewed_roster_wrong_frames": 0,
+    "reviewed_roster_unknown_frames": 340,
+    "reviewed_roster_correct_rate": 0.9438847994718601,
+    "reviewed_off_roster_false_named_frames": 0,
+    "raw_duplicate_name_frames": 0,
+    "displayed_duplicate_name_frames": 0
+  },
+  "changed_outputs": {
+    "reviewed_tracks": 0,
+    "all_tracks_with_different_display_counts": 1,
+    "unreviewed_track": {
+      "shot": 1,
+      "track_id": 223,
+      "frames": 61,
+      "single_view_display": "Josko Gvardiol",
+      "multiview_display": "Unknown",
+      "manual_review": "The three saved crops are too blurred to establish identity reliably."
+    }
+  },
+  "decision": "Do not enable JNR multiview by default in the video path: it produced no measurable gain on the frozen reviewed subset, confirmed one fewer track overall, and reduced throughput by 7.25%.",
+  "caveats": [
+    "The same development video has been reused for many project ablations.",
+    "The frozen review scores detected tracks only and does not measure detector recall.",
+    "The external JNR model has a SoccerNet training-overlap caveat.",
+    "The single-view baseline predates the explicit jnr_multiview=false payload field; absence means the default single view."
+  ]
+}

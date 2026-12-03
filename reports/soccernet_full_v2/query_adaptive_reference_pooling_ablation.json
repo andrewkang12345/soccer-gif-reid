@@ -1,0 +1,53 @@
+{
+  "question": "Can query-conditioned softmax pooling over each identity's reference photos improve the accepted complete-tracklet recipe over a fixed normalized reference centroid?",
+  "protocol": {
+    "base_recipe": "Global/local weight 0.4, factorized photo/number weights 0.3/0.7, query score-pool temperature 10, iterative self-seeded team color weight 0.1, five-iteration cap, and minimum team-color similarity 0.6.",
+    "candidate": "For every query frame and candidate identity, softmax-pool cosine scores across that identity's individual reference photos, then blend the result with the existing normalized-centroid score.",
+    "reference_temperatures": [1.0, 2.0, 5.0, 10.0, 20.0],
+    "adaptive_blends": [0.25, 0.5, 0.75, 1.0],
+    "selection_gate": "A candidate must not reduce Rank-1, MRR, or assignment Rank-1 on either train or validation. Test remains closed unless development data select a candidate with a strict metric gain."
+  },
+  "development_baseline": {
+    "train": {
+      "rank1": 0.981042654028436,
+      "top3": 0.9968404423380727,
+      "MRR": 0.9890995260663508,
+      "units": 1266,
+      "assignment_rank1": 0.981042654028436
+    },
+    "validation": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551
+    }
+  },
+  "screen": {
+    "candidates": 20,
+    "jointly_non_regressing_candidates": [
+      {
+        "reference_temperature": 1.0,
+        "adaptive_blend": 0.25,
+        "train_delta": {
+          "rank1": 0.0,
+          "MRR": 0.0,
+          "assignment_rank1": 0.0
+        },
+        "validation_delta": {
+          "rank1": 0.0,
+          "MRR": 0.0,
+          "assignment_rank1": 0.0
+        }
+      }
+    ],
+    "strictly_improving_joint_candidates": 0,
+    "test_opened": false
+  },
+  "decision": "Reject query-adaptive reference pooling. The only candidate that passed all train and validation non-regression gates changed no metric; every stronger candidate regressed at least one development metric. Retain normalized mean reference prototypes and do not inspect test for this screen.",
+  "caveats": [
+    "This screen evaluates cached global/local v8 embeddings rather than retraining the encoder.",
+    "Reference images have unequal ages, teams, viewpoints, and counts, but more aggressive query-conditioned selection did not generalize across both development splits.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

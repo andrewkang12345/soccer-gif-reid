@@ -1,0 +1,110 @@
+{
+  "protocol": "ImageNet initialization; train-split fitting only; epoch and zero-observed-error threshold selected on validation; test images loaded once after freezing choices.",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "backbone": "vit_small_patch16_224.augreg_in21k",
+  "device": "mps",
+  "seed": 42,
+  "frames_per_train_tracklet": 4,
+  "initial_checkpoint": "runs/soccernet_full_v8/clean_image_jnr.pt",
+  "selected_epoch": 6,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": null,
+      "tracklets": 116,
+      "raw_rank1": 0.16379310344827586,
+      "raw_mrr": 0.3192549207589111,
+      "roster_rank1": 0.3706896551724138,
+      "roster_mrr": 0.5597701149425288
+    },
+    {
+      "epoch": 1,
+      "loss": 2.5912559642610957,
+      "tracklets": 116,
+      "raw_rank1": 0.16379310344827586,
+      "raw_mrr": 0.33927190846774347,
+      "roster_rank1": 0.4396551724137931,
+      "roster_mrr": 0.6285509031198686
+    },
+    {
+      "epoch": 2,
+      "loss": 2.1376515082650087,
+      "tracklets": 116,
+      "raw_rank1": 0.25862068965517243,
+      "raw_mrr": 0.4318154238116083,
+      "roster_rank1": 0.5517241379310345,
+      "roster_mrr": 0.6948378489326765
+    },
+    {
+      "epoch": 3,
+      "loss": 1.8946325622652003,
+      "tracklets": 116,
+      "raw_rank1": 0.29310344827586204,
+      "raw_mrr": 0.45566912947772137,
+      "roster_rank1": 0.5775862068965517,
+      "roster_mrr": 0.7330425561029009
+    },
+    {
+      "epoch": 4,
+      "loss": 1.6534527778437165,
+      "tracklets": 116,
+      "raw_rank1": 0.3275862068965517,
+      "raw_mrr": 0.48163234095347496,
+      "roster_rank1": 0.6379310344827587,
+      "roster_mrr": 0.7837472632731253
+    },
+    {
+      "epoch": 5,
+      "loss": 1.4798575468349608,
+      "tracklets": 116,
+      "raw_rank1": 0.28448275862068967,
+      "raw_mrr": 0.4789667720265723,
+      "roster_rank1": 0.6120689655172413,
+      "roster_mrr": 0.7573686371100163
+    },
+    {
+      "epoch": 6,
+      "loss": 1.3010195408952179,
+      "tracklets": 116,
+      "raw_rank1": 0.31896551724137934,
+      "raw_mrr": 0.5029850942741942,
+      "roster_rank1": 0.6896551724137931,
+      "roster_mrr": 0.8113711001642036
+    },
+    {
+      "epoch": 7,
+      "loss": 1.2661669324218379,
+      "tracklets": 116,
+      "raw_rank1": 0.3275862068965517,
+      "raw_mrr": 0.5048958088701817,
+      "roster_rank1": 0.6379310344827587,
+      "roster_mrr": 0.7818589217296114
+    },
+    {
+      "epoch": 8,
+      "loss": 1.2290922668872852,
+      "tracklets": 116,
+      "raw_rank1": 0.3448275862068966,
+      "raw_mrr": 0.523001850855982,
+      "roster_rank1": 0.6896551724137931,
+      "roster_mrr": 0.8103892993979199
+    }
+  ],
+  "validation": {
+    "metrics": {
+      "tracklets": 116,
+      "raw_rank1": 0.31896551724137934,
+      "raw_mrr": 0.5029850942741942,
+      "roster_rank1": 0.6896551724137931,
+      "roster_mrr": 0.8113711001642036
+    },
+    "confirmation": {
+      "threshold": 3.6635150909423833,
+      "confirmed": 13,
+      "coverage": 0.11206896551724138,
+      "precision": 1.0
+    }
+  },
+  "test": null,
+  "checkpoint": "runs/soccernet_full_v8/clean_image_jnr_continued.pt"
+}

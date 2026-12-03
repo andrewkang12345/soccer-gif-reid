@@ -1,0 +1,2625 @@
+{
+  "selection": "On validation, first match full multiview confirmed precision, constrained assignment/ranking, coverage, and labelled-frame top-1; then minimize JNR view evaluations, maximize uncertainty-weighted evidence, and prefer the stricter uncertainty gate.",
+  "policy": "Encode the default torso view first. Encode top50 and mid10_55 only when its score is below the selected score gate or uncertainty exceeds the selected gate; keep one highest-score view per source frame.",
+  "score_gates": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.97,
+    0.99
+  ],
+  "uncertainty_gates": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "chosen": {
+    "key": "0.6/0.4",
+    "default_min_score": 0.6,
+    "default_max_uncertainty": 0.4
+  },
+  "jnr_settings": {
+    "min_score": 0.5,
+    "max_uncertainty": 0.5,
+    "min_votes": 2,
+    "single_vote_min_score": 0.97,
+    "single_vote_max_uncertainty": 0.05,
+    "capacity_aware_single_votes": true,
+    "team_color_weight": 0.05,
+    "soft_number_weight": 0.05
+  },
+  "full_multiview_validation": {
+    "baseline": {
+      "rank1": 1.0,
+      "top3": 1.0,
+      "MRR": 1.0,
+      "median_rank": 1,
+      "units": 116
+    },
+    "number_constrained": {
+      "rank1": 1.0,
+      "top3": 1.0,
+      "MRR": 1.0,
+      "median_rank": 1,
+      "units": 116
+    },
+    "baseline_assignment_rank1": 1.0,
+    "number_constrained_assignment_rank1": 1.0,
+    "confirmed_tracklets": 93,
+    "confirmed_coverage": 0.8017241379310345,
+    "confirmed_precision": 1.0,
+    "team_color": {
+      "weight": 0.05,
+      "seeded_teams": 21,
+      "seeded_tracklets": 81,
+      "described_tracklets": 113
+    },
+    "soft_number": {
+      "weight": 0.05,
+      "described_tracklets": 116
+    },
+    "labelled_frame_evidence": {
+      "frame_top1_accuracy": 0.5522531160115053,
+      "mean_true_number_probability": 0.4332177803414911,
+      "mean_uncertainty_weighted_true_excess": 0.40796688864763214,
+      "frames": 1043
+    },
+    "compute": {
+      "frames": 1043,
+      "triggered_frames": 1043,
+      "trigger_rate": 1.0,
+      "view_evaluations": 3129,
+      "average_views_per_frame": 3.0,
+      "view_evaluations_saved_vs_full": 0,
+      "fraction_saved_vs_full": 0.0
+    }
+  },
+  "validation": {
+    "0.5/0.05": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.551294343240652,
+        "mean_true_number_probability": 0.4309957230122414,
+        "mean_uncertainty_weighted_true_excess": 0.4058295840787839,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 651,
+        "trigger_rate": 0.6241610738255033,
+        "view_evaluations": 2345,
+        "average_views_per_frame": 2.248322147651007,
+        "view_evaluations_saved_vs_full": 784,
+        "fraction_saved_vs_full": 0.2505592841163311
+      }
+    },
+    "0.5/0.1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.551294343240652,
+        "mean_true_number_probability": 0.43068923912905577,
+        "mean_uncertainty_weighted_true_excess": 0.40547488619191063,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 625,
+        "trigger_rate": 0.5992329817833174,
+        "view_evaluations": 2293,
+        "average_views_per_frame": 2.1984659635666346,
+        "view_evaluations_saved_vs_full": 836,
+        "fraction_saved_vs_full": 0.26717801214445513
+      }
+    },
+    "0.5/0.2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.551294343240652,
+        "mean_true_number_probability": 0.4300660923980458,
+        "mean_uncertainty_weighted_true_excess": 0.4045268633365123,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 606,
+        "trigger_rate": 0.5810162991371045,
+        "view_evaluations": 2255,
+        "average_views_per_frame": 2.162032598274209,
+        "view_evaluations_saved_vs_full": 874,
+        "fraction_saved_vs_full": 0.27932246724193033
+      }
+    },
+    "0.5/0.3": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.551294343240652,
+        "mean_true_number_probability": 0.42958535516449525,
+        "mean_uncertainty_weighted_true_excess": 0.40381097952496436,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 594,
+        "trigger_rate": 0.5695110258868649,
+        "view_evaluations": 2231,
+        "average_views_per_frame": 2.1390220517737295,
+        "view_evaluations_saved_vs_full": 898,
+        "fraction_saved_vs_full": 0.2869926494087568
+      }
+    },
+    "0.5/0.4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.551294343240652,
+        "mean_true_number_probability": 0.4289069825870767,
+        "mean_uncertainty_weighted_true_excess": 0.402749565618324,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 585,
+        "trigger_rate": 0.5608820709491851,
+        "view_evaluations": 2213,
+        "average_views_per_frame": 2.12176414189837,
+        "view_evaluations_saved_vs_full": 916,
+        "fraction_saved_vs_full": 0.2927452860338766
+      }
+    },
+    "0.5/0.5": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5503355704697986,
+        "mean_true_number_probability": 0.4283009796170183,
+        "mean_uncertainty_weighted_true_excess": 0.4023144580970739,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 580,
+        "trigger_rate": 0.5560882070949185,
+        "view_evaluations": 2203,
+        "average_views_per_frame": 2.112176414189837,
+        "view_evaluations_saved_vs_full": 926,
+        "fraction_saved_vs_full": 0.29594119527005436
+      }
+    },
+    "0.6/0.05": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43173828030562955,
+        "mean_uncertainty_weighted_true_excess": 0.4064143384909093,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 653,
+        "trigger_rate": 0.62607861936721,
+        "view_evaluations": 2349,
+        "average_views_per_frame": 2.2521572387344198,
+        "view_evaluations_saved_vs_full": 780,
+        "fraction_saved_vs_full": 0.24928092042186
+      }
+    },
+    "0.6/0.1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4314712550973163,
+        "mean_uncertainty_weighted_true_excess": 0.4059948590731693,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 628,
+        "trigger_rate": 0.6021093000958773,
+        "view_evaluations": 2299,
+        "average_views_per_frame": 2.2042186001917545,
+        "view_evaluations_saved_vs_full": 830,
+        "fraction_saved_vs_full": 0.2652604666027485
+      }
+    },
+    "0.6/0.2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4310002657090946,
+        "mean_uncertainty_weighted_true_excess": 0.4052307388077946,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 610,
+        "trigger_rate": 0.5848513902205177,
+        "view_evaluations": 2263,
+        "average_views_per_frame": 2.1697027804410354,
+        "view_evaluations_saved_vs_full": 866,
+        "fraction_saved_vs_full": 0.27676573985298814
+      }
+    },
+    "0.6/0.3": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4305195284755441,
+        "mean_uncertainty_weighted_true_excess": 0.4045148549962468,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 602,
+        "trigger_rate": 0.5771812080536913,
+        "view_evaluations": 2247,
+        "average_views_per_frame": 2.1543624161073827,
+        "view_evaluations_saved_vs_full": 882,
+        "fraction_saved_vs_full": 0.2818791946308725
+      }
+    },
+    "0.6/0.4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43018922256456493,
+        "mean_uncertainty_weighted_true_excess": 0.40398840717452883,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 598,
+        "trigger_rate": 0.573346116970278,
+        "view_evaluations": 2239,
+        "average_views_per_frame": 2.146692233940556,
+        "view_evaluations_saved_vs_full": 890,
+        "fraction_saved_vs_full": 0.2844359220198146
+      }
+    },
+    "0.6/0.5": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43018922256456493,
+        "mean_uncertainty_weighted_true_excess": 0.40398840717452883,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 598,
+        "trigger_rate": 0.573346116970278,
+        "view_evaluations": 2239,
+        "average_views_per_frame": 2.146692233940556,
+        "view_evaluations_saved_vs_full": 890,
+        "fraction_saved_vs_full": 0.2844359220198146
+      }
+    },
+    "0.7/0.05": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4321304567522425,
+        "mean_uncertainty_weighted_true_excess": 0.4067108786647103,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 655,
+        "trigger_rate": 0.6279961649089166,
+        "view_evaluations": 2353,
+        "average_views_per_frame": 2.255992329817833,
+        "view_evaluations_saved_vs_full": 776,
+        "fraction_saved_vs_full": 0.2480025567273889
+      }
+    },
+    "0.7/0.1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43186343154392925,
+        "mean_uncertainty_weighted_true_excess": 0.4062913992469703,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 631,
+        "trigger_rate": 0.6049856184084372,
+        "view_evaluations": 2305,
+        "average_views_per_frame": 2.2099712368168745,
+        "view_evaluations_saved_vs_full": 824,
+        "fraction_saved_vs_full": 0.26334292106104185
+      }
+    },
+    "0.7/0.2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43139244215570755,
+        "mean_uncertainty_weighted_true_excess": 0.4055272789815957,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 616,
+        "trigger_rate": 0.5906040268456376,
+        "view_evaluations": 2275,
+        "average_views_per_frame": 2.1812080536912752,
+        "view_evaluations_saved_vs_full": 854,
+        "fraction_saved_vs_full": 0.27293064876957496
+      }
+    },
+    "0.7/0.3": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.431051625768542,
+        "mean_uncertainty_weighted_true_excess": 0.4049875284619468,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 611,
+        "trigger_rate": 0.585810162991371,
+        "view_evaluations": 2265,
+        "average_views_per_frame": 2.171620325982742,
+        "view_evaluations_saved_vs_full": 864,
+        "fraction_saved_vs_full": 0.2761265580057526
+      }
+    },
+    "0.7/0.4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.431051625768542,
+        "mean_uncertainty_weighted_true_excess": 0.4049875284619468,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 611,
+        "trigger_rate": 0.585810162991371,
+        "view_evaluations": 2265,
+        "average_views_per_frame": 2.171620325982742,
+        "view_evaluations_saved_vs_full": 864,
+        "fraction_saved_vs_full": 0.2761265580057526
+      }
+    },
+    "0.7/0.5": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.431051625768542,
+        "mean_uncertainty_weighted_true_excess": 0.4049875284619468,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 611,
+        "trigger_rate": 0.585810162991371,
+        "view_evaluations": 2265,
+        "average_views_per_frame": 2.171620325982742,
+        "view_evaluations_saved_vs_full": 864,
+        "fraction_saved_vs_full": 0.2761265580057526
+      }
+    },
+    "0.8/0.05": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.432559787809359,
+        "mean_uncertainty_weighted_true_excess": 0.4071296684181792,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 662,
+        "trigger_rate": 0.6347075743048898,
+        "view_evaluations": 2367,
+        "average_views_per_frame": 2.2694151486097796,
+        "view_evaluations_saved_vs_full": 762,
+        "fraction_saved_vs_full": 0.24352828379674019
+      }
+    },
+    "0.8/0.1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4322927626010458,
+        "mean_uncertainty_weighted_true_excess": 0.4067101890004392,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 639,
+        "trigger_rate": 0.6126558005752637,
+        "view_evaluations": 2321,
+        "average_views_per_frame": 2.225311601150527,
+        "view_evaluations_saved_vs_full": 808,
+        "fraction_saved_vs_full": 0.25822946628315757
+      }
+    },
+    "0.8/0.2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4320095016132511,
+        "mean_uncertainty_weighted_true_excess": 0.40622425956599595,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 630,
+        "trigger_rate": 0.6040268456375839,
+        "view_evaluations": 2303,
+        "average_views_per_frame": 2.208053691275168,
+        "view_evaluations_saved_vs_full": 826,
+        "fraction_saved_vs_full": 0.2639821029082774
+      }
+    },
+    "0.8/0.3": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4320095016132511,
+        "mean_uncertainty_weighted_true_excess": 0.40622425956599595,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 630,
+        "trigger_rate": 0.6040268456375839,
+        "view_evaluations": 2303,
+        "average_views_per_frame": 2.208053691275168,
+        "view_evaluations_saved_vs_full": 826,
+        "fraction_saved_vs_full": 0.2639821029082774
+      }
+    },
+    "0.8/0.4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4320095016132511,
+        "mean_uncertainty_weighted_true_excess": 0.40622425956599595,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 630,
+        "trigger_rate": 0.6040268456375839,
+        "view_evaluations": 2303,
+        "average_views_per_frame": 2.208053691275168,
+        "view_evaluations_saved_vs_full": 826,
+        "fraction_saved_vs_full": 0.2639821029082774
+      }
+    },
+    "0.8/0.5": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4320095016132511,
+        "mean_uncertainty_weighted_true_excess": 0.40622425956599595,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 630,
+        "trigger_rate": 0.6040268456375839,
+        "view_evaluations": 2303,
+        "average_views_per_frame": 2.208053691275168,
+        "view_evaluations_saved_vs_full": 826,
+        "fraction_saved_vs_full": 0.2639821029082774
+      }
+    },
+    "0.9/0.05": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43273143232785555,
+        "mean_uncertainty_weighted_true_excess": 0.4073261598168233,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 669,
+        "trigger_rate": 0.6414189837008629,
+        "view_evaluations": 2381,
+        "average_views_per_frame": 2.2828379674017256,
+        "view_evaluations_saved_vs_full": 748,
+        "fraction_saved_vs_full": 0.23905401086609135
+      }
+    },
+    "0.9/0.1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43257108314670684,
+        "mean_uncertainty_weighted_true_excess": 0.4070216079816288,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 653,
+        "trigger_rate": 0.62607861936721,
+        "view_evaluations": 2349,
+        "average_views_per_frame": 2.2521572387344198,
+        "view_evaluations_saved_vs_full": 780,
+        "fraction_saved_vs_full": 0.24928092042186
+      }
+    },
+    "0.9/0.2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43257108314670684,
+        "mean_uncertainty_weighted_true_excess": 0.4070216079816288,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 653,
+        "trigger_rate": 0.62607861936721,
+        "view_evaluations": 2349,
+        "average_views_per_frame": 2.2521572387344198,
+        "view_evaluations_saved_vs_full": 780,
+        "fraction_saved_vs_full": 0.24928092042186
+      }
+    },
+    "0.9/0.3": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43257108314670684,
+        "mean_uncertainty_weighted_true_excess": 0.4070216079816288,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 653,
+        "trigger_rate": 0.62607861936721,
+        "view_evaluations": 2349,
+        "average_views_per_frame": 2.2521572387344198,
+        "view_evaluations_saved_vs_full": 780,
+        "fraction_saved_vs_full": 0.24928092042186
+      }
+    },
+    "0.9/0.4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43257108314670684,
+        "mean_uncertainty_weighted_true_excess": 0.4070216079816288,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 653,
+        "trigger_rate": 0.62607861936721,
+        "view_evaluations": 2349,
+        "average_views_per_frame": 2.2521572387344198,
+        "view_evaluations_saved_vs_full": 780,
+        "fraction_saved_vs_full": 0.24928092042186
+      }
+    },
+    "0.9/0.5": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43257108314670684,
+        "mean_uncertainty_weighted_true_excess": 0.4070216079816288,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 653,
+        "trigger_rate": 0.62607861936721,
+        "view_evaluations": 2349,
+        "average_views_per_frame": 2.2521572387344198,
+        "view_evaluations_saved_vs_full": 780,
+        "fraction_saved_vs_full": 0.24928092042186
+      }
+    },
+    "0.95/0.05": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4329272273568859,
+        "mean_uncertainty_weighted_true_excess": 0.40756492628387236,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 681,
+        "trigger_rate": 0.6529242569511026,
+        "view_evaluations": 2405,
+        "average_views_per_frame": 2.3058485139022054,
+        "view_evaluations_saved_vs_full": 724,
+        "fraction_saved_vs_full": 0.231383828699265
+      }
+    },
+    "0.95/0.1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4329272273568859,
+        "mean_uncertainty_weighted_true_excess": 0.40756492628387236,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 681,
+        "trigger_rate": 0.6529242569511026,
+        "view_evaluations": 2405,
+        "average_views_per_frame": 2.3058485139022054,
+        "view_evaluations_saved_vs_full": 724,
+        "fraction_saved_vs_full": 0.231383828699265
+      }
+    },
+    "0.95/0.2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4329272273568859,
+        "mean_uncertainty_weighted_true_excess": 0.40756492628387236,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 681,
+        "trigger_rate": 0.6529242569511026,
+        "view_evaluations": 2405,
+        "average_views_per_frame": 2.3058485139022054,
+        "view_evaluations_saved_vs_full": 724,
+        "fraction_saved_vs_full": 0.231383828699265
+      }
+    },
+    "0.95/0.3": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4329272273568859,
+        "mean_uncertainty_weighted_true_excess": 0.40756492628387236,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 681,
+        "trigger_rate": 0.6529242569511026,
+        "view_evaluations": 2405,
+        "average_views_per_frame": 2.3058485139022054,
+        "view_evaluations_saved_vs_full": 724,
+        "fraction_saved_vs_full": 0.231383828699265
+      }
+    },
+    "0.95/0.4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4329272273568859,
+        "mean_uncertainty_weighted_true_excess": 0.40756492628387236,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 681,
+        "trigger_rate": 0.6529242569511026,
+        "view_evaluations": 2405,
+        "average_views_per_frame": 2.3058485139022054,
+        "view_evaluations_saved_vs_full": 724,
+        "fraction_saved_vs_full": 0.231383828699265
+      }
+    },
+    "0.95/0.5": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4329272273568859,
+        "mean_uncertainty_weighted_true_excess": 0.40756492628387236,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 681,
+        "trigger_rate": 0.6529242569511026,
+        "view_evaluations": 2405,
+        "average_views_per_frame": 2.3058485139022054,
+        "view_evaluations_saved_vs_full": 724,
+        "fraction_saved_vs_full": 0.231383828699265
+      }
+    },
+    "0.97/0.05": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43299572932356895,
+        "mean_uncertainty_weighted_true_excess": 0.4076960644782731,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 701,
+        "trigger_rate": 0.6720997123681688,
+        "view_evaluations": 2445,
+        "average_views_per_frame": 2.3441994247363374,
+        "view_evaluations_saved_vs_full": 684,
+        "fraction_saved_vs_full": 0.21860019175455414
+      }
+    },
+    "0.97/0.1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43299572932356895,
+        "mean_uncertainty_weighted_true_excess": 0.4076960644782731,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 701,
+        "trigger_rate": 0.6720997123681688,
+        "view_evaluations": 2445,
+        "average_views_per_frame": 2.3441994247363374,
+        "view_evaluations_saved_vs_full": 684,
+        "fraction_saved_vs_full": 0.21860019175455414
+      }
+    },
+    "0.97/0.2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43299572932356895,
+        "mean_uncertainty_weighted_true_excess": 0.4076960644782731,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 701,
+        "trigger_rate": 0.6720997123681688,
+        "view_evaluations": 2445,
+        "average_views_per_frame": 2.3441994247363374,
+        "view_evaluations_saved_vs_full": 684,
+        "fraction_saved_vs_full": 0.21860019175455414
+      }
+    },
+    "0.97/0.3": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43299572932356895,
+        "mean_uncertainty_weighted_true_excess": 0.4076960644782731,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 701,
+        "trigger_rate": 0.6720997123681688,
+        "view_evaluations": 2445,
+        "average_views_per_frame": 2.3441994247363374,
+        "view_evaluations_saved_vs_full": 684,
+        "fraction_saved_vs_full": 0.21860019175455414
+      }
+    },
+    "0.97/0.4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43299572932356895,
+        "mean_uncertainty_weighted_true_excess": 0.4076960644782731,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 701,
+        "trigger_rate": 0.6720997123681688,
+        "view_evaluations": 2445,
+        "average_views_per_frame": 2.3441994247363374,
+        "view_evaluations_saved_vs_full": 684,
+        "fraction_saved_vs_full": 0.21860019175455414
+      }
+    },
+    "0.97/0.5": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.43299572932356895,
+        "mean_uncertainty_weighted_true_excess": 0.4076960644782731,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 701,
+        "trigger_rate": 0.6720997123681688,
+        "view_evaluations": 2445,
+        "average_views_per_frame": 2.3441994247363374,
+        "view_evaluations_saved_vs_full": 684,
+        "fraction_saved_vs_full": 0.21860019175455414
+      }
+    },
+    "0.99/0.05": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4331318445019634,
+        "mean_uncertainty_weighted_true_excess": 0.40786644939326794,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 778,
+        "trigger_rate": 0.7459252157238735,
+        "view_evaluations": 2599,
+        "average_views_per_frame": 2.4918504314477468,
+        "view_evaluations_saved_vs_full": 530,
+        "fraction_saved_vs_full": 0.1693831895174177
+      }
+    },
+    "0.99/0.1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4331318445019634,
+        "mean_uncertainty_weighted_true_excess": 0.40786644939326794,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 778,
+        "trigger_rate": 0.7459252157238735,
+        "view_evaluations": 2599,
+        "average_views_per_frame": 2.4918504314477468,
+        "view_evaluations_saved_vs_full": 530,
+        "fraction_saved_vs_full": 0.1693831895174177
+      }
+    },
+    "0.99/0.2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4331318445019634,
+        "mean_uncertainty_weighted_true_excess": 0.40786644939326794,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 778,
+        "trigger_rate": 0.7459252157238735,
+        "view_evaluations": 2599,
+        "average_views_per_frame": 2.4918504314477468,
+        "view_evaluations_saved_vs_full": 530,
+        "fraction_saved_vs_full": 0.1693831895174177
+      }
+    },
+    "0.99/0.3": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4331318445019634,
+        "mean_uncertainty_weighted_true_excess": 0.40786644939326794,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 778,
+        "trigger_rate": 0.7459252157238735,
+        "view_evaluations": 2599,
+        "average_views_per_frame": 2.4918504314477468,
+        "view_evaluations_saved_vs_full": 530,
+        "fraction_saved_vs_full": 0.1693831895174177
+      }
+    },
+    "0.99/0.4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4331318445019634,
+        "mean_uncertainty_weighted_true_excess": 0.40786644939326794,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 778,
+        "trigger_rate": 0.7459252157238735,
+        "view_evaluations": 2599,
+        "average_views_per_frame": 2.4918504314477468,
+        "view_evaluations_saved_vs_full": 530,
+        "fraction_saved_vs_full": 0.1693831895174177
+      }
+    },
+    "0.99/0.5": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4331318445019634,
+        "mean_uncertainty_weighted_true_excess": 0.40786644939326794,
+        "frames": 1043
+      },
+      "compute": {
+        "frames": 1043,
+        "triggered_frames": 778,
+        "trigger_rate": 0.7459252157238735,
+        "view_evaluations": 2599,
+        "average_views_per_frame": 2.4918504314477468,
+        "view_evaluations_saved_vs_full": 530,
+        "fraction_saved_vs_full": 0.1693831895174177
+      }
+    }
+  },
+  "test": {
+    "default": {
+      "baseline": {
+        "rank1": 0.9890710382513661,
+        "top3": 1.0,
+        "MRR": 0.994535519125683,
+        "median_rank": 1,
+        "units": 183
+      },
+      "number_constrained": {
+        "rank1": 0.994535519125683,
+        "top3": 1.0,
+        "MRR": 0.9972677595628415,
+        "median_rank": 1,
+        "units": 183
+      },
+      "baseline_assignment_rank1": 0.9781420765027322,
+      "number_constrained_assignment_rank1": 0.9890710382513661,
+      "confirmed_tracklets": 145,
+      "confirmed_coverage": 0.7923497267759563,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 24,
+        "seeded_tracklets": 109,
+        "described_tracklets": 177
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 183
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.016483516483516536
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008241758241758212
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.017243870839146896
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008621935419573502
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.027472527472527486
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.0344877416782938
+        ]
+      }
+    },
+    "full_multiview": {
+      "baseline": {
+        "rank1": 0.994535519125683,
+        "top3": 1.0,
+        "MRR": 0.9972677595628415,
+        "median_rank": 1,
+        "units": 183
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 183
+      },
+      "baseline_assignment_rank1": 0.9890710382513661,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 149,
+      "confirmed_coverage": 0.8142076502732241,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 24,
+        "seeded_tracklets": 113,
+        "described_tracklets": 177
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 183
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.016483516483516536
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008241758241758212
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.0172438708391469
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008621935419573394
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.027472527472527486
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.03448774167829369
+        ]
+      }
+    },
+    "adaptive_multiview": {
+      "baseline": {
+        "rank1": 0.994535519125683,
+        "top3": 1.0,
+        "MRR": 0.9972677595628415,
+        "median_rank": 1,
+        "units": 183
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 183
+      },
+      "baseline_assignment_rank1": 0.9890710382513661,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 148,
+      "confirmed_coverage": 0.8087431693989071,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 24,
+        "seeded_tracklets": 112,
+        "described_tracklets": 177
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 183
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.016483516483516536
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008241758241758212
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.0172438708391469
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008621935419573394
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.027472527472527486
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.03448774167829369
+        ]
+      }
+    },
+    "adaptive_labelled_frame_evidence": {
+      "frame_top1_accuracy": 0.5580110497237569,
+      "mean_true_number_probability": 0.459141071474009,
+      "mean_uncertainty_weighted_true_excess": 0.4346294602339281,
+      "frames": 1448
+    },
+    "adaptive_compute": {
+      "frames": 1448,
+      "triggered_frames": 788,
+      "trigger_rate": 0.5441988950276243,
+      "view_evaluations": 3024,
+      "average_views_per_frame": 2.088397790055249,
+      "view_evaluations_saved_vs_full": 1320,
+      "fraction_saved_vs_full": 0.30386740331491713
+    }
+  },
+  "runtime_benchmark": {
+    "device": "mps",
+    "batch_size": 32,
+    "warmup_frames": 16,
+    "measurement_order": [
+      "full_multiview",
+      "adaptive_multiview"
+    ],
+    "frames": 1448,
+    "full_seconds": 18.93180895799742,
+    "adaptive_seconds": 13.175300040995353,
+    "jnr_stage_speedup": 1.43691672288984,
+    "time_saved_fraction": 0.3040654450810062,
+    "full_view_evaluations": 4344,
+    "adaptive_view_evaluations": 3024,
+    "full_matches_cached_predictions": true,
+    "adaptive_matches_cached_predictions": true
+  },
+  "adaptive_vs_default_assignment_bootstrap": {
+    "players": {
+      "delta": 0.010928961748633892,
+      "ci95": [
+        0.0,
+        0.02717391304347827
+      ]
+    },
+    "games": {
+      "delta": 0.010928961748633892,
+      "ci95": [
+        0.0,
+        0.03409090909090906
+      ]
+    }
+  },
+  "decision": "Use adaptive multiview for accuracy-oriented complete-tracklet JNR: it preserves 100% test constrained Rank-1 and assignment while evaluating fewer crop views than full multiview. Keep multiview disabled in the live video default.",
+  "caveats": [
+    "The runtime benchmark is one warmed JNR-stage run, not end-to-end throughput.",
+    "Adaptive test confirmed one fewer tracklet than full multiview.",
+    "The external JNR model has a SoccerNet training-overlap caveat.",
+    "The test split was reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

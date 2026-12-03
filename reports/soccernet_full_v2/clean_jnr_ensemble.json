@@ -1,0 +1,1350 @@
+{
+  "protocol": "Both heads trained on train only; image/feature mixture and zero-observed-error threshold selected on validation; test scored after choices were frozen.",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "feature_checkpoint_sha256": "4a7964892fdac9067535201a680abf65decafc232b24b53b936eca24a5d538ec",
+  "image_checkpoint_sha256": "5c70120732107948202c98fef3463035ff6b737335ccabb8dd9ffc7e559cccf0",
+  "weights": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "chosen_image_weight": 0.5,
+  "minimum_confirmation_frames": 2,
+  "validation_sweep": {
+    "0.0": {
+      "tracklets": 116,
+      "raw_rank1": 0.5086206896551724,
+      "raw_mrr": 0.6243287174247341,
+      "roster_rank1": 0.6724137931034483,
+      "roster_mrr": 0.7858682266009853
+    },
+    "0.1": {
+      "tracklets": 116,
+      "raw_rank1": 0.5172413793103449,
+      "raw_mrr": 0.6403522141526901,
+      "roster_rank1": 0.6896551724137931,
+      "roster_mrr": 0.8033148604269293
+    },
+    "0.2": {
+      "tracklets": 116,
+      "raw_rank1": 0.5172413793103449,
+      "raw_mrr": 0.6501391207631838,
+      "roster_rank1": 0.7413793103448276,
+      "roster_mrr": 0.8406711822660098
+    },
+    "0.3": {
+      "tracklets": 116,
+      "raw_rank1": 0.5172413793103449,
+      "raw_mrr": 0.6541494153623264,
+      "roster_rank1": 0.7413793103448276,
+      "roster_mrr": 0.8439894636015325
+    },
+    "0.4": {
+      "tracklets": 116,
+      "raw_rank1": 0.5,
+      "raw_mrr": 0.64825647692027,
+      "roster_rank1": 0.7758620689655172,
+      "roster_mrr": 0.8626676245210728
+    },
+    "0.5": {
+      "tracklets": 116,
+      "raw_rank1": 0.5,
+      "raw_mrr": 0.6475751316222703,
+      "roster_rank1": 0.7844827586206896,
+      "roster_mrr": 0.8668206075533661
+    },
+    "0.6": {
+      "tracklets": 116,
+      "raw_rank1": 0.5172413793103449,
+      "raw_mrr": 0.6469236415367036,
+      "roster_rank1": 0.7844827586206896,
+      "roster_mrr": 0.8658764367816092
+    },
+    "0.7": {
+      "tracklets": 116,
+      "raw_rank1": 0.47413793103448276,
+      "raw_mrr": 0.620492917569256,
+      "roster_rank1": 0.7586206896551724,
+      "roster_mrr": 0.8558908045977012
+    },
+    "0.8": {
+      "tracklets": 116,
+      "raw_rank1": 0.4224137931034483,
+      "raw_mrr": 0.5813898096380453,
+      "roster_rank1": 0.7241379310344828,
+      "roster_mrr": 0.8337027914614121
+    },
+    "0.9": {
+      "tracklets": 116,
+      "raw_rank1": 0.3793103448275862,
+      "raw_mrr": 0.5481154928345806,
+      "roster_rank1": 0.7068965517241379,
+      "roster_mrr": 0.8259886425834702
+    },
+    "1.0": {
+      "tracklets": 116,
+      "raw_rank1": 0.31896551724137934,
+      "raw_mrr": 0.5029850942741942,
+      "roster_rank1": 0.6896551724137931,
+      "roster_mrr": 0.8113711001642036
+    }
+  },
+  "validation": {
+    "metrics": {
+      "tracklets": 116,
+      "raw_rank1": 0.5,
+      "raw_mrr": 0.6475751316222703,
+      "roster_rank1": 0.7844827586206896,
+      "roster_mrr": 0.8668206075533661
+    },
+    "confirmation": {
+      "threshold": 0.7633420974461876,
+      "confirmed": 29,
+      "coverage": 0.27884615384615385,
+      "precision": 1.0,
+      "eligible_tracklets": 104,
+      "overall_coverage": 0.25
+    },
+    "confirmed": [
+      {
+        "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+        "pid": "2wrNt1bc",
+        "truth": 17,
+        "prediction": 17,
+        "correct": true,
+        "margin": 1.6287415184420933,
+        "frames": 6
+      },
+      {
+        "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+        "pid": "GxbOZOLI",
+        "truth": 3,
+        "prediction": 3,
+        "correct": true,
+        "margin": 1.223655015445957,
+        "frames": 19
+      },
+      {
+        "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+        "pid": "p460ogNN",
+        "truth": 28,
+        "prediction": 28,
+        "correct": true,
+        "margin": 1.1663425108397136,
+        "frames": 7
+      },
+      {
+        "game": "england_epl/2015-2016/2016-02-14 - 19-15 Manchester City 1 - 2 Tottenham",
+        "pid": "Q5eERh3a",
+        "truth": 20,
+        "prediction": 20,
+        "correct": true,
+        "margin": 1.125172716811756,
+        "frames": 15
+      },
+      {
+        "game": "england_epl/2015-2016/2016-02-14 - 19-15 Manchester City 1 - 2 Tottenham",
+        "pid": "pEeLTSYT",
+        "truth": 4,
+        "prediction": 4,
+        "correct": true,
+        "margin": 1.095126714919271,
+        "frames": 10
+      },
+      {
+        "game": "england_epl/2015-2016/2016-02-14 - 19-15 Manchester City 1 - 2 Tottenham",
+        "pid": "v5HSlEAa",
+        "truth": 10,
+        "prediction": 10,
+        "correct": true,
+        "margin": 1.2194047030587165,
+        "frames": 9
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Dortmund 1 - 1 Anderlecht",
+        "pid": "KORzLWwT",
+        "truth": 3,
+        "prediction": 3,
+        "correct": true,
+        "margin": 0.786472748612093,
+        "frames": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Dortmund 1 - 1 Anderlecht",
+        "pid": "U5hu6oJh",
+        "truth": 22,
+        "prediction": 22,
+        "correct": true,
+        "margin": 0.9731494671593199,
+        "frames": 4
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Dortmund 1 - 1 Anderlecht",
+        "pid": "jBUcUoVh",
+        "truth": 22,
+        "prediction": 22,
+        "correct": true,
+        "margin": 1.219281246921064,
+        "frames": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 20-00 CSKA Moscow 0 - 2 Wolfsburg",
+        "pid": "CMjm9EQF",
+        "truth": 1,
+        "prediction": 1,
+        "correct": true,
+        "margin": 0.8167039696420182,
+        "frames": 5
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 20-00 CSKA Moscow 0 - 2 Wolfsburg",
+        "pid": "lKaliIC5",
+        "truth": 3,
+        "prediction": 3,
+        "correct": true,
+        "margin": 0.9540448970959376,
+        "frames": 6
+      },
+      {
+        "game": "france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG",
+        "pid": "YDmEnD4e",
+        "truth": 25,
+        "prediction": 25,
+        "correct": true,
+        "margin": 1.4602770841981918,
+        "frames": 6
+      },
+      {
+        "game": "france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG",
+        "pid": "hjsXb0Zj",
+        "truth": 7,
+        "prediction": 7,
+        "correct": true,
+        "margin": 1.2966043530856317,
+        "frames": 13
+      },
+      {
+        "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+        "pid": "d43TIAKE",
+        "truth": 7,
+        "prediction": 7,
+        "correct": true,
+        "margin": 0.9201790202966937,
+        "frames": 8
+      },
+      {
+        "game": "germany_bundesliga/2015-2016/2016-01-31 - 19-30 Bayern Munich 2 - 0 Hoffenheim",
+        "pid": "MwBrqRha",
+        "truth": 3,
+        "prediction": 3,
+        "correct": true,
+        "margin": 1.2281858952597635,
+        "frames": 17
+      },
+      {
+        "game": "germany_bundesliga/2015-2016/2016-01-31 - 19-30 Bayern Munich 2 - 0 Hoffenheim",
+        "pid": "UDwQLZ0F",
+        "truth": 11,
+        "prediction": 11,
+        "correct": true,
+        "margin": 1.9469296667771097,
+        "frames": 8
+      },
+      {
+        "game": "germany_bundesliga/2015-2016/2016-01-31 - 19-30 Bayern Munich 2 - 0 Hoffenheim",
+        "pid": "zPqz7CNT",
+        "truth": 9,
+        "prediction": 9,
+        "correct": true,
+        "margin": 1.0372776119499636,
+        "frames": 8
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-09-23 - 21-30 Dortmund 3 - 1 SC Freiburg",
+        "pid": "bLZ4JBQc",
+        "truth": 5,
+        "prediction": 5,
+        "correct": true,
+        "margin": 0.8958395444871106,
+        "frames": 7
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+        "pid": "Cl1g9vCl",
+        "truth": 19,
+        "prediction": 19,
+        "correct": true,
+        "margin": 1.3304998757461153,
+        "frames": 5
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+        "pid": "fonESekN",
+        "truth": 11,
+        "prediction": 11,
+        "correct": true,
+        "margin": 1.1003834635164864,
+        "frames": 2
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+        "pid": "v9huBzd3",
+        "truth": 20,
+        "prediction": 20,
+        "correct": true,
+        "margin": 0.9541113835291717,
+        "frames": 11
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli",
+        "pid": "8E92JyZC",
+        "truth": 10,
+        "prediction": 10,
+        "correct": true,
+        "margin": 1.4627281247892754,
+        "frames": 15
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli",
+        "pid": "hnFBS5hK",
+        "truth": 5,
+        "prediction": 5,
+        "correct": true,
+        "margin": 1.0344165478081913,
+        "frames": 12
+      },
+      {
+        "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+        "pid": "25fn69FG",
+        "truth": 18,
+        "prediction": 18,
+        "correct": true,
+        "margin": 1.169772848657734,
+        "frames": 7
+      },
+      {
+        "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+        "pid": "2y9qaipI",
+        "truth": 3,
+        "prediction": 3,
+        "correct": true,
+        "margin": 0.8165276429476478,
+        "frames": 12
+      },
+      {
+        "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+        "pid": "KpulmyE9",
+        "truth": 14,
+        "prediction": 14,
+        "correct": true,
+        "margin": 1.0087409036786537,
+        "frames": 9
+      },
+      {
+        "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+        "pid": "GQMMQo6m",
+        "truth": 20,
+        "prediction": 20,
+        "correct": true,
+        "margin": 0.9518040705329551,
+        "frames": 16
+      },
+      {
+        "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+        "pid": "YB5SkBb5",
+        "truth": 5,
+        "prediction": 5,
+        "correct": true,
+        "margin": 1.1119009322049203,
+        "frames": 24
+      },
+      {
+        "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+        "pid": "pEjBDsSH",
+        "truth": 17,
+        "prediction": 17,
+        "correct": true,
+        "margin": 1.123360058624778,
+        "frames": 37
+      }
+    ]
+  },
+  "test": {
+    "metrics": {
+      "tracklets": 183,
+      "raw_rank1": 0.5355191256830601,
+      "raw_mrr": 0.6680626328248983,
+      "roster_rank1": 0.6612021857923497,
+      "roster_mrr": 0.7783198889756268
+    },
+    "confirmation": {
+      "confirmed": 36,
+      "coverage": 0.20930232558139536,
+      "precision": 1.0,
+      "errors": [],
+      "eligible_tracklets": 172,
+      "overall_coverage": 0.19672131147540983
+    },
+    "confirmed": [
+      {
+        "game": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+        "pid": "QDQPXCES",
+        "truth": 5,
+        "prediction": 5,
+        "correct": true,
+        "margin": 0.8954543159141588,
+        "frames": 26
+      },
+      {
+        "game": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+        "pid": "fFavcxiR",
+        "truth": 2,
+        "prediction": 2,
+        "correct": true,
+        "margin": 0.7657394862148239,
+        "frames": 14
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "2Jwz26pn",
+        "truth": 2,
+        "prediction": 2,
+        "correct": true,
+        "margin": 1.1186525173726358,
+        "frames": 17
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "CCNtplZe",
+        "truth": 11,
+        "prediction": 11,
+        "correct": true,
+        "margin": 0.8910099707115795,
+        "frames": 9
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "Eo9X2cTu",
+        "truth": 2,
+        "prediction": 2,
+        "correct": true,
+        "margin": 0.7684050986953892,
+        "frames": 12
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "OW25Qv2E",
+        "truth": 22,
+        "prediction": 22,
+        "correct": true,
+        "margin": 1.0649706382274964,
+        "frames": 5
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "QLY3kAEt",
+        "truth": 7,
+        "prediction": 7,
+        "correct": true,
+        "margin": 0.9137992667908268,
+        "frames": 17
+      },
+      {
+        "game": "england_epl/2016-2017/2016-11-06 - 19-30 Leicester 1 - 2 West Brom",
+        "pid": "2e5jnkea",
+        "truth": 23,
+        "prediction": 23,
+        "correct": true,
+        "margin": 0.7915715074035652,
+        "frames": 4
+      },
+      {
+        "game": "england_epl/2016-2017/2016-11-06 - 19-30 Leicester 1 - 2 West Brom",
+        "pid": "2m1MxhW3",
+        "truth": 5,
+        "prediction": 5,
+        "correct": true,
+        "margin": 1.639569444748524,
+        "frames": 11
+      },
+      {
+        "game": "england_epl/2016-2017/2016-11-06 - 19-30 Leicester 1 - 2 West Brom",
+        "pid": "IHI1bGoM",
+        "truth": 17,
+        "prediction": 17,
+        "correct": true,
+        "margin": 0.7857310610490404,
+        "frames": 12
+      },
+      {
+        "game": "england_epl/2016-2017/2016-11-06 - 19-30 Leicester 1 - 2 West Brom",
+        "pid": "K4XlvQFq",
+        "truth": 10,
+        "prediction": 10,
+        "correct": true,
+        "margin": 0.9806962840431543,
+        "frames": 13
+      },
+      {
+        "game": "england_epl/2016-2017/2016-11-06 - 19-30 Leicester 1 - 2 West Brom",
+        "pid": "tAjlWAG1",
+        "truth": 7,
+        "prediction": 7,
+        "correct": true,
+        "margin": 0.770907604063602,
+        "frames": 4
+      },
+      {
+        "game": "england_epl/2016-2017/2016-11-06 - 19-30 Leicester 1 - 2 West Brom",
+        "pid": "tnCLpeMQ",
+        "truth": 7,
+        "prediction": 7,
+        "correct": true,
+        "margin": 0.8248382643697116,
+        "frames": 4
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "2HjNXxXm",
+        "truth": 24,
+        "prediction": 24,
+        "correct": true,
+        "margin": 1.0386584293981111,
+        "frames": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "ShXCQBDs",
+        "truth": 2,
+        "prediction": 2,
+        "correct": true,
+        "margin": 1.1804378819252221,
+        "frames": 6
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Galatasaray 0 - 2 Atl. Madrid",
+        "pid": "IgRLzKhM",
+        "truth": 24,
+        "prediction": 24,
+        "correct": true,
+        "margin": 0.8469963767121473,
+        "frames": 6
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Galatasaray 0 - 2 Atl. Madrid",
+        "pid": "zkwG1qoB",
+        "truth": 11,
+        "prediction": 11,
+        "correct": true,
+        "margin": 0.9900923322043833,
+        "frames": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 PSV 2 - 1 Manchester United",
+        "pid": "69o8nMM9",
+        "truth": 11,
+        "prediction": 11,
+        "correct": true,
+        "margin": 1.1224704415217497,
+        "frames": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 PSV 2 - 1 Manchester United",
+        "pid": "zo1h8MrD",
+        "truth": 7,
+        "prediction": 7,
+        "correct": true,
+        "margin": 1.1210151693489177,
+        "frames": 10
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF",
+        "pid": "4f5gPK1B",
+        "truth": 5,
+        "prediction": 5,
+        "correct": true,
+        "margin": 0.8982042943033894,
+        "frames": 11
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF",
+        "pid": "xzR1ipd5",
+        "truth": 17,
+        "prediction": 17,
+        "correct": true,
+        "margin": 0.7980777046491148,
+        "frames": 14
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 B. Monchengladbach 4 - 2 Sevilla",
+        "pid": "4zA5n1UG",
+        "truth": 1,
+        "prediction": 1,
+        "correct": true,
+        "margin": 1.0057555527313555,
+        "frames": 7
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 B. Monchengladbach 4 - 2 Sevilla",
+        "pid": "COipysWk",
+        "truth": 13,
+        "prediction": 13,
+        "correct": true,
+        "margin": 0.9495837363389077,
+        "frames": 13
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 B. Monchengladbach 4 - 2 Sevilla",
+        "pid": "QBHCDKff",
+        "truth": 34,
+        "prediction": 34,
+        "correct": true,
+        "margin": 1.1776381178473836,
+        "frames": 16
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 B. Monchengladbach 4 - 2 Sevilla",
+        "pid": "jcBD3Dyp",
+        "truth": 4,
+        "prediction": 4,
+        "correct": true,
+        "margin": 1.0342508812817641,
+        "frames": 12
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 B. Monchengladbach 4 - 2 Sevilla",
+        "pid": "vN7cIkFq",
+        "truth": 9,
+        "prediction": 9,
+        "correct": true,
+        "margin": 1.0019852372331854,
+        "frames": 14
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "SpDHxDFf",
+        "truth": 14,
+        "prediction": 14,
+        "correct": true,
+        "margin": 1.1462800721099082,
+        "frames": 10
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "ptzdhA4a",
+        "truth": 6,
+        "prediction": 6,
+        "correct": true,
+        "margin": 0.8433328798261823,
+        "frames": 20
+      },
+      {
+        "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+        "pid": "dIvO159A",
+        "truth": 20,
+        "prediction": 20,
+        "correct": true,
+        "margin": 0.8747101227843213,
+        "frames": 3
+      },
+      {
+        "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+        "pid": "t267rpH2",
+        "truth": 5,
+        "prediction": 5,
+        "correct": true,
+        "margin": 1.0179847689225923,
+        "frames": 5
+      },
+      {
+        "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+        "pid": "xKyjFkf6",
+        "truth": 9,
+        "prediction": 9,
+        "correct": true,
+        "margin": 0.8001557912239599,
+        "frames": 3
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "pid": "AuwJZqXT",
+        "truth": 7,
+        "prediction": 7,
+        "correct": true,
+        "margin": 0.9362973282864377,
+        "frames": 2
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "pid": "f1Ft78yl",
+        "truth": 4,
+        "prediction": 4,
+        "correct": true,
+        "margin": 1.1169478915977535,
+        "frames": 19
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "pid": "pETNY4Qt",
+        "truth": 11,
+        "prediction": 11,
+        "correct": true,
+        "margin": 1.0350129375840764,
+        "frames": 2
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "pid": "zilGmgZq",
+        "truth": 9,
+        "prediction": 9,
+        "correct": true,
+        "margin": 0.9760002697205628,
+        "frames": 8
+      },
+      {
+        "game": "spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad",
+        "pid": "hQHgHJ2l",
+        "truth": 11,
+        "prediction": 11,
+        "correct": true,
+        "margin": 1.0953200673980896,
+        "frames": 9
+      }
+    ],
+    "errors": [
+      {
+        "game": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+        "pid": "2JwK7ZfJ",
+        "truth": 25,
+        "prediction": 20,
+        "margin": 0.0259705439144442,
+        "frames": 3,
+        "raw_rank": 38,
+        "roster_rank": 12
+      },
+      {
+        "game": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+        "pid": "2XhnQxcG",
+        "truth": 11,
+        "prediction": 10,
+        "margin": 0.004116235146669034,
+        "frames": 4,
+        "raw_rank": 11,
+        "roster_rank": 4
+      },
+      {
+        "game": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+        "pid": "6ow40c7A",
+        "truth": 12,
+        "prediction": 11,
+        "margin": 0.09644262917193047,
+        "frames": 27,
+        "raw_rank": 3,
+        "roster_rank": 2
+      },
+      {
+        "game": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+        "pid": "8nuyj4TG",
+        "truth": 15,
+        "prediction": 30,
+        "margin": 0.14579023234858224,
+        "frames": 15,
+        "raw_rank": 16,
+        "roster_rank": 8
+      },
+      {
+        "game": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+        "pid": "MsPs6OI5",
+        "truth": 17,
+        "prediction": 10,
+        "margin": 0.029309282894938837,
+        "frames": 6,
+        "raw_rank": 3,
+        "roster_rank": 3
+      },
+      {
+        "game": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+        "pid": "hWt5ZIrn",
+        "truth": 15,
+        "prediction": 25,
+        "margin": 0.07305912560969352,
+        "frames": 3,
+        "raw_rank": 4,
+        "roster_rank": 2
+      },
+      {
+        "game": "england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham",
+        "pid": "v1SiJzyM",
+        "truth": 42,
+        "prediction": 30,
+        "margin": 0.08362682444603542,
+        "frames": 3,
+        "raw_rank": 25,
+        "roster_rank": 8
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "C2SeP04b",
+        "truth": 23,
+        "prediction": 22,
+        "margin": 0.05537902855347099,
+        "frames": 7,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "UNKNumiC",
+        "truth": 26,
+        "prediction": 22,
+        "margin": 0.4826581915313648,
+        "frames": 5,
+        "raw_rank": 4,
+        "roster_rank": 3
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "WhxKEDEE",
+        "truth": 15,
+        "prediction": 2,
+        "margin": 0.04880182179758141,
+        "frames": 4,
+        "raw_rank": 49,
+        "roster_rank": 12
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "l0Uhl5TF",
+        "truth": 56,
+        "prediction": 22,
+        "margin": 0.31269909861393685,
+        "frames": 2,
+        "raw_rank": 40,
+        "roster_rank": 6
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "pid": "tnl7ejng",
+        "truth": 24,
+        "prediction": 22,
+        "margin": 0.31569551034251075,
+        "frames": 22,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "england_epl/2016-2017/2016-11-06 - 19-30 Leicester 1 - 2 West Brom",
+        "pid": "C6EATqht",
+        "truth": 28,
+        "prediction": 23,
+        "margin": 0.02414762308287255,
+        "frames": 11,
+        "raw_rank": 4,
+        "roster_rank": 3
+      },
+      {
+        "game": "england_epl/2016-2017/2016-11-06 - 19-30 Leicester 1 - 2 West Brom",
+        "pid": "Who0H1fJ",
+        "truth": 25,
+        "prediction": 23,
+        "margin": 0.20789281518800462,
+        "frames": 15,
+        "raw_rank": 3,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "2JsUqijl",
+        "truth": 28,
+        "prediction": 2,
+        "margin": 0.23062331072308062,
+        "frames": 21,
+        "raw_rank": 16,
+        "roster_rank": 4
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "IRQeP5FJ",
+        "truth": 10,
+        "prediction": 9,
+        "margin": 0.03590914509287302,
+        "frames": 8,
+        "raw_rank": 3,
+        "roster_rank": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "QNNezg6A",
+        "truth": 21,
+        "prediction": 17,
+        "margin": 0.13525703996767358,
+        "frames": 6,
+        "raw_rank": 10,
+        "roster_rank": 4
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "W4MDHf6E",
+        "truth": 6,
+        "prediction": 10,
+        "margin": 0.6411352326794897,
+        "frames": 7,
+        "raw_rank": 25,
+        "roster_rank": 10
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "WjVDTkpK",
+        "truth": 17,
+        "prediction": 7,
+        "margin": 0.5717737569969898,
+        "frames": 2,
+        "raw_rank": 3,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "hdb8KoFd",
+        "truth": 8,
+        "prediction": 9,
+        "margin": 0.11535004007498095,
+        "frames": 3,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "jwRV63z0",
+        "truth": 1,
+        "prediction": 7,
+        "margin": 0.5445868376599492,
+        "frames": 2,
+        "raw_rank": 5,
+        "roster_rank": 4
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "p2FZf6PS",
+        "truth": 38,
+        "prediction": 9,
+        "margin": 0.04414148335342505,
+        "frames": 15,
+        "raw_rank": 7,
+        "roster_rank": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "pid": "zgD8UmB3",
+        "truth": 35,
+        "prediction": 24,
+        "margin": 0.02933348095569477,
+        "frames": 3,
+        "raw_rank": 11,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Galatasaray 0 - 2 Atl. Madrid",
+        "pid": "65srZ2Lb",
+        "truth": 9,
+        "prediction": 8,
+        "margin": 0.13219200430742806,
+        "frames": 2,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Galatasaray 0 - 2 Atl. Madrid",
+        "pid": "8vwY2xKA",
+        "truth": 26,
+        "prediction": 23,
+        "margin": 0.056965601962734924,
+        "frames": 4,
+        "raw_rank": 3,
+        "roster_rank": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Galatasaray 0 - 2 Atl. Madrid",
+        "pid": "hSbvVwW7",
+        "truth": 17,
+        "prediction": 9,
+        "margin": 0.2840176587068668,
+        "frames": 8,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Galatasaray 0 - 2 Atl. Madrid",
+        "pid": "lSHeP1Q0",
+        "truth": 22,
+        "prediction": 23,
+        "margin": 0.08575355521285388,
+        "frames": 6,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Galatasaray 0 - 2 Atl. Madrid",
+        "pid": "v9hLv1xJ",
+        "truth": 6,
+        "prediction": 8,
+        "margin": 0.1367385382083941,
+        "frames": 2,
+        "raw_rank": 7,
+        "roster_rank": 4
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 PSV 2 - 1 Manchester United",
+        "pid": "WbNknKk3",
+        "truth": 36,
+        "prediction": 18,
+        "margin": 0.13183645601421135,
+        "frames": 4,
+        "raw_rank": 40,
+        "roster_rank": 10
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 PSV 2 - 1 Manchester United",
+        "pid": "tMs28wMD",
+        "truth": 29,
+        "prediction": 20,
+        "margin": 0.5902437187374987,
+        "frames": 2,
+        "raw_rank": 13,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF",
+        "pid": "0WfF8Htr",
+        "truth": 13,
+        "prediction": 33,
+        "margin": 0.11771302436619191,
+        "frames": 8,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF",
+        "pid": "ATpBg6ym",
+        "truth": 21,
+        "prediction": 20,
+        "margin": 0.3418962924703681,
+        "frames": 13,
+        "raw_rank": 6,
+        "roster_rank": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF",
+        "pid": "McD8AS2O",
+        "truth": 1,
+        "prediction": 10,
+        "margin": 0.38672499474606603,
+        "frames": 7,
+        "raw_rank": 3,
+        "roster_rank": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF",
+        "pid": "OS6Qq9f3",
+        "truth": 29,
+        "prediction": 33,
+        "margin": 0.05076130663715461,
+        "frames": 7,
+        "raw_rank": 8,
+        "roster_rank": 3
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF",
+        "pid": "QXqb83Ba",
+        "truth": 20,
+        "prediction": 10,
+        "margin": 0.42994451681861756,
+        "frames": 3,
+        "raw_rank": 5,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF",
+        "pid": "pCEPykLa",
+        "truth": 6,
+        "prediction": 5,
+        "margin": 0.1095169543615393,
+        "frames": 1,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF",
+        "pid": "zeTD6aGH",
+        "truth": 10,
+        "prediction": 11,
+        "margin": 0.1803342481201864,
+        "frames": 5,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 B. Monchengladbach 4 - 2 Sevilla",
+        "pid": "fZO9OHIM",
+        "truth": 30,
+        "prediction": 20,
+        "margin": 0.05012149985156489,
+        "frames": 5,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "27fpNoQk",
+        "truth": 28,
+        "prediction": 22,
+        "margin": 0.21456986705483083,
+        "frames": 16,
+        "raw_rank": 3,
+        "roster_rank": 2
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "2wwMMwAa",
+        "truth": 33,
+        "prediction": 35,
+        "margin": 0.13126181415408622,
+        "frames": 2,
+        "raw_rank": 6,
+        "roster_rank": 3
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "8pfS82ag",
+        "truth": 20,
+        "prediction": 22,
+        "margin": 0.15693861391899322,
+        "frames": 1,
+        "raw_rank": 3,
+        "roster_rank": 3
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "Gl85V5x3",
+        "truth": 36,
+        "prediction": 23,
+        "margin": 0.0433823914327538,
+        "frames": 20,
+        "raw_rank": 23,
+        "roster_rank": 10
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "QFt86bm1",
+        "truth": 24,
+        "prediction": 22,
+        "margin": 0.024442476847225558,
+        "frames": 11,
+        "raw_rank": 3,
+        "roster_rank": 2
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "jDZdVBrL",
+        "truth": 35,
+        "prediction": 22,
+        "margin": 0.15434804490939946,
+        "frames": 18,
+        "raw_rank": 42,
+        "roster_rank": 14
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "jHU6p6gQ",
+        "truth": 21,
+        "prediction": 24,
+        "margin": 0.37924940934892737,
+        "frames": 17,
+        "raw_rank": 16,
+        "roster_rank": 9
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "n3VwNCjb",
+        "truth": 29,
+        "prediction": 22,
+        "margin": 0.37710219905162234,
+        "frames": 8,
+        "raw_rank": 10,
+        "roster_rank": 6
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "tMO4PbES",
+        "truth": 28,
+        "prediction": 22,
+        "margin": 0.09634780150842692,
+        "frames": 14,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "tWNcwyFS",
+        "truth": 27,
+        "prediction": 22,
+        "margin": 0.3729182142756864,
+        "frames": 1,
+        "raw_rank": 3,
+        "roster_rank": 2
+      },
+      {
+        "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+        "pid": "zcwd2hro",
+        "truth": 23,
+        "prediction": 22,
+        "margin": 0.23911162536414876,
+        "frames": 11,
+        "raw_rank": 5,
+        "roster_rank": 3
+      },
+      {
+        "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+        "pid": "06BSgd70",
+        "truth": 16,
+        "prediction": 20,
+        "margin": 0.2531608156608034,
+        "frames": 4,
+        "raw_rank": 30,
+        "roster_rank": 5
+      },
+      {
+        "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+        "pid": "0ABrmqye",
+        "truth": 29,
+        "prediction": 33,
+        "margin": 0.3075271282094598,
+        "frames": 2,
+        "raw_rank": 17,
+        "roster_rank": 6
+      },
+      {
+        "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+        "pid": "f1K6aZH4",
+        "truth": 88,
+        "prediction": 20,
+        "margin": 0.043790292266749686,
+        "frames": 10,
+        "raw_rank": 12,
+        "roster_rank": 2
+      },
+      {
+        "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+        "pid": "lxFZfQF4",
+        "truth": 28,
+        "prediction": 20,
+        "margin": 0.04653918127325696,
+        "frames": 4,
+        "raw_rank": 7,
+        "roster_rank": 3
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "pid": "2empGF74",
+        "truth": 5,
+        "prediction": 3,
+        "margin": 0.3258412847146297,
+        "frames": 5,
+        "raw_rank": 3,
+        "roster_rank": 3
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "pid": "MRq91oVQ",
+        "truth": 29,
+        "prediction": 20,
+        "margin": 0.5259243180345925,
+        "frames": 10,
+        "raw_rank": 15,
+        "roster_rank": 3
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "pid": "UVnq6dH9",
+        "truth": 1,
+        "prediction": 3,
+        "margin": 0.11700965469610569,
+        "frames": 3,
+        "raw_rank": 3,
+        "roster_rank": 3
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "pid": "Wx8pbtnB",
+        "truth": 8,
+        "prediction": 9,
+        "margin": 0.12569582806565238,
+        "frames": 8,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad",
+        "pid": "25zBQ1q4",
+        "truth": 13,
+        "prediction": 18,
+        "margin": 0.8166554721528843,
+        "frames": 1,
+        "raw_rank": 6,
+        "roster_rank": 4
+      },
+      {
+        "game": "spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad",
+        "pid": "dIFDILve",
+        "truth": 21,
+        "prediction": 11,
+        "margin": 0.09363226804996527,
+        "frames": 19,
+        "raw_rank": 11,
+        "roster_rank": 6
+      },
+      {
+        "game": "spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad",
+        "pid": "dQ1P695O",
+        "truth": 18,
+        "prediction": 19,
+        "margin": 0.3166591558464882,
+        "frames": 10,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad",
+        "pid": "jD7L6o7T",
+        "truth": 12,
+        "prediction": 22,
+        "margin": 0.07996937059030507,
+        "frames": 8,
+        "raw_rank": 2,
+        "roster_rank": 2
+      },
+      {
+        "game": "spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad",
+        "pid": "zsH7aMfI",
+        "truth": 23,
+        "prediction": 22,
+        "margin": 0.2316365277744008,
+        "frames": 28,
+        "raw_rank": 7,
+        "roster_rank": 3
+      }
+    ]
+  },
+  "decision": "Retain the ensemble for downstream constraint testing.",
+  "caveats": [
+    "The test split has been reused during project development.",
+    "Roster masking assumes match rosters are known."
+  ]
+}

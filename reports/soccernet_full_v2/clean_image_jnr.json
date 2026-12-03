@@ -1,0 +1,95 @@
+{
+  "protocol": "ImageNet initialization; train-split fitting only; epoch and zero-observed-error threshold selected on validation; test images loaded once after freezing choices.",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "backbone": "vit_small_patch16_224.augreg_in21k",
+  "device": "mps",
+  "seed": 42,
+  "frames_per_train_tracklet": 4,
+  "selected_epoch": 4,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 4.189345614793365,
+      "tracklets": 116,
+      "raw_rank1": 0.034482758620689655,
+      "raw_mrr": 0.16251529853737418,
+      "roster_rank1": 0.15517241379310345,
+      "roster_mrr": 0.3562646166094442
+    },
+    {
+      "epoch": 2,
+      "loss": 3.594855921716675,
+      "tracklets": 116,
+      "raw_rank1": 0.06896551724137931,
+      "raw_mrr": 0.21410722125044163,
+      "roster_rank1": 0.23275862068965517,
+      "roster_mrr": 0.4412496268099716
+    },
+    {
+      "epoch": 3,
+      "loss": 2.8964346924099313,
+      "tracklets": 116,
+      "raw_rank1": 0.14655172413793102,
+      "raw_mrr": 0.26531435172229095,
+      "roster_rank1": 0.3275862068965517,
+      "roster_mrr": 0.5223491068318654
+    },
+    {
+      "epoch": 4,
+      "loss": 2.5322351376592267,
+      "tracklets": 116,
+      "raw_rank1": 0.16379310344827586,
+      "raw_mrr": 0.3192549207589111,
+      "roster_rank1": 0.3706896551724138,
+      "roster_mrr": 0.5597701149425288
+    }
+  ],
+  "validation": {
+    "metrics": {
+      "tracklets": 116,
+      "raw_rank1": 0.16379310344827586,
+      "raw_mrr": 0.3192549207589111,
+      "roster_rank1": 0.3706896551724138,
+      "roster_mrr": 0.5597701149425288
+    },
+    "confirmation": {
+      "threshold": 2.615024566650391,
+      "confirmed": 5,
+      "coverage": 0.04310344827586207,
+      "precision": 1.0
+    }
+  },
+  "test": {
+    "metrics": {
+      "tracklets": 183,
+      "raw_rank1": 0.24043715846994534,
+      "raw_mrr": 0.40144396504468527,
+      "roster_rank1": 0.366120218579235,
+      "roster_mrr": 0.5513828005631285
+    },
+    "confirmation": {
+      "confirmed": 4,
+      "coverage": 0.02185792349726776,
+      "precision": 0.75,
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+          "pid": "8pfS82ag",
+          "truth": 20,
+          "prediction": 22,
+          "correct": false,
+          "margin": 2.6470189094543457,
+          "raw_rank": 13,
+          "roster_rank": 6,
+          "frames": 1
+        }
+      ]
+    },
+    "absent_train_numbers": [
+      36,
+      56,
+      88
+    ]
+  },
+  "checkpoint": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/clean_image_jnr.pt"
+}

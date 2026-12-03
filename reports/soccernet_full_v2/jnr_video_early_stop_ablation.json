@@ -1,0 +1,52 @@
+{
+  "selection": "Freeze the current 600-frame video configuration and accept the optimization only if the final track payload and duplicate-name diagnostics remain exactly unchanged.",
+  "video": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+  "frames_processed": 600,
+  "shared_configuration": {
+    "detector": "YOLO11s at 640 pixels and confidence 0.15",
+    "tracker": "botsort.yaml",
+    "number_reader": "uncertainty-JNR ViT-S",
+    "require_ocr_number": true,
+    "device": "MPS"
+  },
+  "hard_vote": {
+    "baseline": {
+      "processing_fps": 5.840461114866608,
+      "number_reader_crops": 1006,
+      "number_reader_skipped_crops": 0
+    },
+    "stop_after_confirmation": {
+      "processing_fps": 5.923875896737163,
+      "number_reader_crops": 752,
+      "number_reader_skipped_crops": 254
+    },
+    "crop_reduction": 0.2524850894632207,
+    "fps_improvement": 0.014282225372526302,
+    "tracks_exactly_equal": true,
+    "duplicate_name_diagnostics_equal": true
+  },
+  "distributional_confirmation": {
+    "jnr_soft_confirm_margin": 0.95,
+    "baseline": {
+      "processing_fps": 5.8458007134109415,
+      "number_reader_crops": 1006,
+      "number_reader_skipped_crops": 0
+    },
+    "stop_after_confirmation": {
+      "processing_fps": 5.912805029583401,
+      "number_reader_crops": 735,
+      "number_reader_skipped_crops": 271
+    },
+    "crop_reduction": 0.2693836978131213,
+    "fps_improvement": 0.011461950834954493,
+    "tracks_exactly_equal": true,
+    "duplicate_name_diagnostics_equal": true
+  },
+  "decision": "Expose --stop-number-reader-after-confirmation as an opt-in live-video efficiency setting. It preserved every final track output in both paired runs while avoiding 25-27% of JNR crop evaluations; the measured end-to-end gain was 1.1-1.4%.",
+  "caveats": [
+    "Each timing is one MPS run, so the crop count is stronger evidence than the small wall-clock difference.",
+    "The same development clip has been reused for multiple ablations.",
+    "Stopping freezes the first confirmed number for a tracker ID; leave the flag off when later evidence should be allowed to correct a confirmation or when IDs switch frequently.",
+    "The external JNR model has a SoccerNet training-overlap caveat."
+  ]
+}

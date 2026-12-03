@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments.ap3d_no_quality_v2 import augment as native
 from experiments.ap3d_no_quality_v2.data import ClipEvaluation, render_frames
 from experiments.ap3d_no_quality_v2.evaluate import selection_score
+from experiments.soccernet_full_v2.train import paired_forward
 
 
 def test_native_augmentation_never_blurs_rgb_or_encodes_jpeg(monkeypatch):
@@ -75,3 +76,23 @@ def test_evaluation_uses_native_augmentation_and_keeps_references_clean(tmp_path
 def test_selection_uses_new_validation_conditions():
     assert selection_score({'clean':{'mAP':.2},'augmented':{'mAP':.1}})==pytest.approx(2*.2*.1/.3)
     assert selection_score({'clean':{'mAP':0.},'augmented':{'mAP':0.}})==0.
+
+
+def test_soccer_paired_forward_uses_model_device_on_cpu():
+    class TinyModel(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.encoder = torch.nn.Linear(3, 4)
+            self.projection = torch.nn.Linear(4, 2)
+
+        def encode_base(self, value):
+            return self.encoder(value)
+
+    model = TinyModel()
+    query = torch.randn(3, 3)
+    gallery = torch.randn(3, 3)
+    qf, gf = paired_forward(model, query, gallery, microbatch=2)
+    (qf.sum() + gf.sum()).backward()
+
+    assert qf.device.type == 'cpu'
+    assert all(parameter.grad is not None for parameter in model.parameters())

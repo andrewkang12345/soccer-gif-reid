@@ -1,0 +1,260 @@
+{
+  "selection": "Accuracy-oriented detector candidate selected from one unlabelled external clip; no identity labels were used.",
+  "video": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+  "shared_settings": {
+    "tracker": "botsort.yaml",
+    "confidence": 0.15,
+    "person_class": 0,
+    "cut_detection": true,
+    "cut_threshold": 0.18,
+    "cut_min_gap": 8
+  },
+  "full_1800_frames": {
+    "yolo11n_640": {
+      "detected_tracks": 224,
+      "exported_tracks": 164,
+      "person_frames_in_exported_tracks": 19208,
+      "mean_track_length": 117.1219512195122,
+      "median_track_length": 62.0,
+      "tracks_at_least_100_frames": 55,
+      "mean_track_continuity": 0.9527249639573687,
+      "jnr_sample_crops": 411,
+      "jnr_accepted_crops": 27,
+      "jnr_accepted_tracks": 20,
+      "jnr_repeated_confirmations": 6,
+      "jnr_ultra_single_confirmations": 5,
+      "jnr_total_confirmed_tracks": 11,
+      "jnr_mean_top1_score": 0.08214997558870382,
+      "jnr_mean_uncertainty": 0.915451613318647
+    },
+    "yolo11s_640": {
+      "detected_tracks": 191,
+      "exported_tracks": 149,
+      "person_frames_in_exported_tracks": 20720,
+      "mean_track_length": 139.06040268456377,
+      "median_track_length": 75.0,
+      "tracks_at_least_100_frames": 59,
+      "mean_track_continuity": 0.9508187567281441,
+      "jnr_sample_crops": 362,
+      "jnr_accepted_crops": 35,
+      "jnr_accepted_tracks": 24,
+      "jnr_repeated_confirmations": 8,
+      "jnr_ultra_single_confirmations": 7,
+      "jnr_total_confirmed_tracks": 15,
+      "jnr_mean_top1_score": 0.10866979491840327,
+      "jnr_mean_uncertainty": 0.8904443642707254
+    },
+    "yolo11s_minus_yolo11n": {
+      "person_frames_relative": 0.07871720116618076,
+      "exported_tracks_relative": -0.09146341463414634,
+      "mean_track_length_relative": 0.18730595312796423,
+      "jnr_accepted_crops_relative": 0.2962962962962963,
+      "jnr_confirmed_tracks_relative": 0.36363636363636365
+    }
+  },
+  "controlled_600_frame_rerun": {
+    "yolo11n_640": {
+      "wall_seconds": 24.6,
+      "detected_tracks": 66,
+      "exported_tracks": 62,
+      "person_frames_in_exported_tracks": 9369,
+      "mean_track_length": 151.11290322580646,
+      "median_track_length": 55.0,
+      "mean_track_continuity": 0.9705
+    },
+    "yolo11s_640": {
+      "wall_seconds": 26.09,
+      "detected_tracks": 58,
+      "exported_tracks": 55,
+      "person_frames_in_exported_tracks": 10016,
+      "mean_track_length": 182.1090909090909,
+      "median_track_length": 64.0,
+      "mean_track_continuity": 0.9845
+    },
+    "yolo11s_960": {
+      "wall_seconds": 31.0,
+      "detected_tracks": 63,
+      "exported_tracks": 58,
+      "person_frames_in_exported_tracks": 10288,
+      "mean_track_length": 177.3793103448276,
+      "median_track_length": 18.5,
+      "mean_track_continuity": 0.9834
+    },
+    "yolo11m_640": {
+      "wall_seconds": 34.26,
+      "detected_tracks": 49,
+      "exported_tracks": 49,
+      "person_frames_in_exported_tracks": 9966,
+      "mean_track_length": 203.3877551020408,
+      "median_track_length": 77.0,
+      "tracks_at_least_100_frames": 22,
+      "mean_track_continuity": 0.9894026450114236,
+      "mean_sample_pair_similarity": 0.8941288341064842,
+      "tracks_with_minimum_sample_similarity_below_0.7": 6,
+      "manual_failures": [
+        "shot 1 track 9 switches from a Manchester City player to Arsenal players",
+        "shot 1 track 16 switches from an Arsenal player to a Manchester City player"
+      ]
+    }
+  },
+  "modern_detector_ablation": {
+    "selection_protocol": "YOLO12s confidence 0.10 was selected from the 600-frame proxy comparison, then frozen for the 1800-frame rerun. YOLO26s was rejected after the 600-frame check.",
+    "matched_600_frames": {
+      "yolo11s_conf_0.15": {
+        "wall_seconds": 26.22,
+        "detected_tracks": 58,
+        "exported_tracks": 55,
+        "person_frames_in_exported_tracks": 10016,
+        "mean_track_length": 182.1090909090909,
+        "median_track_length": 64.0,
+        "mean_track_continuity": 0.9845,
+        "mean_sample_pair_similarity": 0.8824,
+        "tracks_with_minimum_sample_similarity_below_0.7": 9,
+        "jnr_sample_crops": 120,
+        "jnr_accepted_crops": 17,
+        "jnr_total_confirmed_tracks": 4
+      },
+      "yolo12s_conf_0.15": {
+        "wall_seconds": 26.07,
+        "detected_tracks": 55,
+        "exported_tracks": 50,
+        "person_frames_in_exported_tracks": 9851,
+        "mean_track_length": 197.02,
+        "median_track_length": 85.0,
+        "mean_track_continuity": 0.9784644156274296,
+        "mean_sample_pair_similarity": 0.8916608107089996,
+        "tracks_with_minimum_sample_similarity_below_0.7": 4,
+        "jnr_sample_crops": 112,
+        "jnr_accepted_crops": 20,
+        "jnr_total_confirmed_tracks": 6
+      },
+      "yolo12s_conf_0.10": {
+        "wall_seconds": 27.03,
+        "detected_tracks": 56,
+        "exported_tracks": 51,
+        "person_frames_in_exported_tracks": 9916,
+        "mean_track_length": 194.4313725490196,
+        "median_track_length": 64.0,
+        "mean_track_continuity": 0.9875960259579826,
+        "mean_sample_pair_similarity": 0.9083161786490795,
+        "tracks_with_minimum_sample_similarity_below_0.7": 2,
+        "jnr_accepted_crops": 20,
+        "jnr_total_confirmed_tracks": 6
+      },
+      "yolo26s_conf_0.15": {
+        "wall_seconds": 25.32,
+        "detected_tracks": 54,
+        "exported_tracks": 48,
+        "person_frames_in_exported_tracks": 10051,
+        "mean_track_length": 209.39583333333334,
+        "median_track_length": 99.5,
+        "mean_track_continuity": 0.9794228428153123,
+        "mean_sample_pair_similarity": 0.8820823083321253,
+        "tracks_with_minimum_sample_similarity_below_0.7": 9,
+        "jnr_sample_crops": 103,
+        "jnr_accepted_crops": 11,
+        "jnr_total_confirmed_tracks": 3,
+        "manual_failures": [
+          "shot 1 track 6 switches from Manchester City to Arsenal",
+          "shot 1 track 7 switches from Arsenal to Manchester City",
+          "shot 1 track 17 switches from Arsenal to Manchester City"
+        ]
+      }
+    },
+    "frozen_1800_frames": {
+      "yolo11s_conf_0.15": {
+        "detected_tracks": 191,
+        "exported_tracks": 149,
+        "person_frames_in_exported_tracks": 20720,
+        "mean_track_length": 139.06040268456377,
+        "median_track_length": 75.0,
+        "tracks_at_least_100_frames": 59,
+        "mean_track_continuity": 0.9508187567281441,
+        "mean_sample_pair_similarity": 0.8470720624381846,
+        "tracks_with_minimum_sample_similarity_below_0.7": 18,
+        "jnr_sample_crops": 362,
+        "jnr_accepted_crops": 35,
+        "jnr_total_confirmed_tracks": 15
+      },
+      "yolo12s_conf_0.10": {
+        "detected_tracks": 174,
+        "exported_tracks": 152,
+        "person_frames_in_exported_tracks": 19953,
+        "mean_track_length": 131.26973684210526,
+        "median_track_length": 62.0,
+        "tracks_at_least_100_frames": 57,
+        "mean_track_continuity": 0.9696966884035773,
+        "mean_sample_pair_similarity": 0.8811233363261348,
+        "tracks_with_minimum_sample_similarity_below_0.7": 24,
+        "jnr_sample_crops": 345,
+        "jnr_accepted_crops": 33,
+        "jnr_total_confirmed_tracks": 11
+      },
+      "yolo12s_conf_0.15": {
+        "detected_tracks": 178,
+        "exported_tracks": 156,
+        "person_frames_in_exported_tracks": 19661,
+        "mean_track_length": 126.03205128205128,
+        "median_track_length": 61.0,
+        "tracks_at_least_100_frames": 56,
+        "mean_track_continuity": 0.9596849509049497,
+        "mean_sample_pair_similarity": 0.8782798749132034,
+        "tracks_with_minimum_sample_similarity_below_0.7": 25,
+        "jnr_sample_crops": 355,
+        "jnr_accepted_crops": 35,
+        "jnr_total_confirmed_tracks": 12
+      }
+    },
+    "decision": "Retain YOLO11s at confidence 0.15. The short YOLO12s confidence calibration improved proxy consistency, but the frozen 1800-frame rerun lost 3.70% person-frame coverage, confirmed 11 rather than 15 JNR tracks, and increased low-similarity tracks from 18 to 24. YOLO26s produced unsafe cross-team identity switches."
+  },
+  "tracker_association_ablation_1800_frames": {
+    "botsort_match_0.80_default": {
+      "detected_tracks": 191,
+      "exported_tracks": 149,
+      "person_frames_in_exported_tracks": 20720,
+      "mean_track_length": 139.06040268456377,
+      "mean_track_continuity": 0.9508187567281441,
+      "mean_sample_pair_similarity": 0.8470720624381846,
+      "tracks_with_minimum_sample_similarity_below_0.7": 18,
+      "jnr_confirmed_tracks": 15
+    },
+    "botsort_match_0.85": {
+      "detected_tracks": 160,
+      "exported_tracks": 142,
+      "person_frames_in_exported_tracks": 20918,
+      "mean_track_length": 147.30985915492957,
+      "mean_track_continuity": 0.9550779747755697,
+      "mean_sample_pair_similarity": 0.8269721367955207,
+      "tracks_with_minimum_sample_similarity_below_0.7": 25,
+      "jnr_confirmed_tracks": 10,
+      "manual_failure": "shot 2 track 51 switches from Arsenal number 5 to a Manchester City player"
+    },
+    "botsort_match_0.90": {
+      "detected_tracks": 147,
+      "exported_tracks": 130,
+      "person_frames_in_exported_tracks": 21015,
+      "mean_track_length": 161.65384615384616,
+      "mean_track_continuity": 0.9543931513102494,
+      "mean_sample_pair_similarity": 0.8166217189086111,
+      "tracks_with_minimum_sample_similarity_below_0.7": 28,
+      "jnr_confirmed_tracks": 10,
+      "manual_failure": "shot 2 track 38 crosses a purple goalkeeper and multiple red-shirt players"
+    }
+  },
+  "recommendation": "Use YOLO11s at image size 640 for accuracy-oriented local runs; retain YOLO11n as the lightweight option.",
+  "rejected": {
+    "yolo11s_960": "Only 2.7% more person-frames than YOLO11s-640, with more short tracklets and 18.8% higher wall time.",
+    "yolo11m_640": "Person-frame coverage was 0.5% below YOLO11s-640 and wall time was 31.3% higher. Fewer, longer tracks included two manually confirmed cross-team identity switches, so apparent continuity was unsafe association rather than a detector improvement.",
+    "yolo12s_640": "A confidence-0.10 setting looked cleaner over 600 frames, but its frozen 1800-frame rerun lost 3.70% person-frame coverage and four confirmed JNR tracks while increasing the count of low-similarity tracklets.",
+    "yolo26s_640": "Similar short-run coverage hid at least three manually confirmed cross-team identity switches and fewer readable-number tracks.",
+    "botsort_match_0.85": "Fewer raw tracks but worse appearance consistency, fewer readable-number tracks, and a manually confirmed cross-team ID switch.",
+    "botsort_match_0.90": "Longer tracks came from unsafe association; appearance consistency and readable-number coverage fell, with a manually confirmed multi-person track."
+  },
+  "caveats": [
+    "The review CSV has no manual identity labels, so these are proxy metrics rather than detector recall, IDF1, or HOTA.",
+    "More person-frames can include off-roster people or false positives.",
+    "The JNR comparison measures crop readability, not correctness, because true shirt numbers were not labelled.",
+    "Timing is one local Apple-MPS run and includes video decoding, tracking, crop export, and contact-sheet generation.",
+    "The same clip was used to choose the detector, so a new labelled match is needed for confirmation."
+  ]
+}

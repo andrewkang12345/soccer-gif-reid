@@ -1,0 +1,1141 @@
+{
+  "selection": "Keep only early-stop candidates that exactly match adaptive multiview validation precision, constrained ranking/assignment, and coverage. Select the vote count with the fewest view evaluations, then select its check batch by warmed validation runtime. Test is scored once.",
+  "adaptive_gates": {
+    "default_min_score": 0.6,
+    "default_max_uncertainty": 0.4
+  },
+  "stop_votes": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "check_batches": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "chosen": {
+    "stop_votes": 2,
+    "check_batch_size": 4
+  },
+  "jnr_settings": {
+    "min_score": 0.5,
+    "max_uncertainty": 0.5,
+    "min_votes": 2,
+    "single_vote_min_score": 0.97,
+    "single_vote_max_uncertainty": 0.05,
+    "capacity_aware_single_votes": true,
+    "team_color_weight": 0.05,
+    "soft_number_weight": 0.05
+  },
+  "adaptive_validation": {
+    "baseline": {
+      "rank1": 1.0,
+      "top3": 1.0,
+      "MRR": 1.0,
+      "median_rank": 1,
+      "units": 116
+    },
+    "number_constrained": {
+      "rank1": 1.0,
+      "top3": 1.0,
+      "MRR": 1.0,
+      "median_rank": 1,
+      "units": 116
+    },
+    "baseline_assignment_rank1": 1.0,
+    "number_constrained_assignment_rank1": 1.0,
+    "confirmed_tracklets": 93,
+    "confirmed_coverage": 0.8017241379310345,
+    "confirmed_precision": 1.0,
+    "team_color": {
+      "weight": 0.05,
+      "seeded_teams": 21,
+      "seeded_tracklets": 81,
+      "described_tracklets": 113
+    },
+    "soft_number": {
+      "weight": 0.05,
+      "described_tracklets": 116
+    }
+  },
+  "validation": {
+    "2/1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 498,
+        "skipped_frames": 545,
+        "stopped_tracklets": 84,
+        "tracklets": 116,
+        "view_evaluations": 1120,
+        "average_views_per_input_frame": 1.0738255033557047,
+        "fraction_saved_vs_full_multiview": 0.6420581655480984
+      }
+    },
+    "2/2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 529,
+        "skipped_frames": 514,
+        "stopped_tracklets": 84,
+        "tracklets": 116,
+        "view_evaluations": 1175,
+        "average_views_per_input_frame": 1.1265580057526365,
+        "fraction_saved_vs_full_multiview": 0.6244806647491211
+      }
+    },
+    "2/4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 599,
+        "skipped_frames": 444,
+        "stopped_tracklets": 84,
+        "tracklets": 116,
+        "view_evaluations": 1315,
+        "average_views_per_input_frame": 1.2607861936720997,
+        "fraction_saved_vs_full_multiview": 0.5797379354426334
+      }
+    },
+    "2/8": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 782,
+        "skipped_frames": 261,
+        "stopped_tracklets": 84,
+        "tracklets": 116,
+        "view_evaluations": 1700,
+        "average_views_per_input_frame": 1.6299137104506232,
+        "fraction_saved_vs_full_multiview": 0.4566954298497923
+      }
+    },
+    "2/16": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 974,
+        "skipped_frames": 69,
+        "stopped_tracklets": 84,
+        "tracklets": 116,
+        "view_evaluations": 2082,
+        "average_views_per_input_frame": 1.9961649089165867,
+        "fraction_saved_vs_full_multiview": 0.33461169702780436
+      }
+    },
+    "3/1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 644,
+        "skipped_frames": 399,
+        "stopped_tracklets": 71,
+        "tracklets": 116,
+        "view_evaluations": 1428,
+        "average_views_per_input_frame": 1.3691275167785235,
+        "fraction_saved_vs_full_multiview": 0.5436241610738255
+      }
+    },
+    "3/2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 668,
+        "skipped_frames": 375,
+        "stopped_tracklets": 71,
+        "tracklets": 116,
+        "view_evaluations": 1476,
+        "average_views_per_input_frame": 1.4151486097794823,
+        "fraction_saved_vs_full_multiview": 0.5282837967401726
+      }
+    },
+    "3/4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 718,
+        "skipped_frames": 325,
+        "stopped_tracklets": 71,
+        "tracklets": 116,
+        "view_evaluations": 1574,
+        "average_views_per_input_frame": 1.5091083413231063,
+        "fraction_saved_vs_full_multiview": 0.49696388622563115
+      }
+    },
+    "3/8": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 817,
+        "skipped_frames": 226,
+        "stopped_tracklets": 71,
+        "tracklets": 116,
+        "view_evaluations": 1775,
+        "average_views_per_input_frame": 1.7018216682646212,
+        "fraction_saved_vs_full_multiview": 0.43272611057845956
+      }
+    },
+    "3/16": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 974,
+        "skipped_frames": 69,
+        "stopped_tracklets": 71,
+        "tracklets": 116,
+        "view_evaluations": 2082,
+        "average_views_per_input_frame": 1.9961649089165867,
+        "fraction_saved_vs_full_multiview": 0.33461169702780436
+      }
+    },
+    "4/1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 748,
+        "skipped_frames": 295,
+        "stopped_tracklets": 56,
+        "tracklets": 116,
+        "view_evaluations": 1636,
+        "average_views_per_input_frame": 1.5685522531160114,
+        "fraction_saved_vs_full_multiview": 0.4771492489613295
+      }
+    },
+    "4/2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 780,
+        "skipped_frames": 263,
+        "stopped_tracklets": 56,
+        "tracklets": 116,
+        "view_evaluations": 1706,
+        "average_views_per_input_frame": 1.635666347075743,
+        "fraction_saved_vs_full_multiview": 0.45477788430808563
+      }
+    },
+    "4/4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 824,
+        "skipped_frames": 219,
+        "stopped_tracklets": 56,
+        "tracklets": 116,
+        "view_evaluations": 1786,
+        "average_views_per_input_frame": 1.7123681687440078,
+        "fraction_saved_vs_full_multiview": 0.42921061041866415
+      }
+    },
+    "4/8": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 862,
+        "skipped_frames": 181,
+        "stopped_tracklets": 56,
+        "tracklets": 116,
+        "view_evaluations": 1862,
+        "average_views_per_input_frame": 1.7852348993288591,
+        "fraction_saved_vs_full_multiview": 0.40492170022371365
+      }
+    },
+    "4/16": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 974,
+        "skipped_frames": 69,
+        "stopped_tracklets": 56,
+        "tracklets": 116,
+        "view_evaluations": 2082,
+        "average_views_per_input_frame": 1.9961649089165867,
+        "fraction_saved_vs_full_multiview": 0.33461169702780436
+      }
+    },
+    "5/1": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 840,
+        "skipped_frames": 203,
+        "stopped_tracklets": 39,
+        "tracklets": 116,
+        "view_evaluations": 1834,
+        "average_views_per_input_frame": 1.7583892617449663,
+        "fraction_saved_vs_full_multiview": 0.4138702460850112
+      }
+    },
+    "5/2": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 861,
+        "skipped_frames": 182,
+        "stopped_tracklets": 39,
+        "tracklets": 116,
+        "view_evaluations": 1869,
+        "average_views_per_input_frame": 1.7919463087248322,
+        "fraction_saved_vs_full_multiview": 0.40268456375838924
+      }
+    },
+    "5/4": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 894,
+        "skipped_frames": 149,
+        "stopped_tracklets": 39,
+        "tracklets": 116,
+        "view_evaluations": 1932,
+        "average_views_per_input_frame": 1.8523489932885906,
+        "fraction_saved_vs_full_multiview": 0.3825503355704698
+      }
+    },
+    "5/8": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 923,
+        "skipped_frames": 120,
+        "stopped_tracklets": 39,
+        "tracklets": 116,
+        "view_evaluations": 1995,
+        "average_views_per_input_frame": 1.912751677852349,
+        "fraction_saved_vs_full_multiview": 0.36241610738255037
+      }
+    },
+    "5/16": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "compute": {
+        "input_frames": 1043,
+        "processed_frames": 990,
+        "skipped_frames": 53,
+        "stopped_tracklets": 39,
+        "tracklets": 116,
+        "view_evaluations": 2126,
+        "average_views_per_input_frame": 2.0383509108341324,
+        "fraction_saved_vs_full_multiview": 0.3205496963886225
+      }
+    }
+  },
+  "validation_runtime": {
+    "1": {
+      "seconds": 8.4073119579989,
+      "processed_frames": 498,
+      "view_evaluations": 1120,
+      "stopped_tracklets": 75
+    },
+    "2": {
+      "seconds": 7.22747199999867,
+      "processed_frames": 529,
+      "view_evaluations": 1175,
+      "stopped_tracklets": 69
+    },
+    "4": {
+      "seconds": 6.919710832997225,
+      "processed_frames": 599,
+      "view_evaluations": 1315,
+      "stopped_tracklets": 60
+    },
+    "8": {
+      "seconds": 8.22027370899741,
+      "processed_frames": 782,
+      "view_evaluations": 1700,
+      "stopped_tracklets": 43
+    },
+    "16": {
+      "seconds": 9.799021499995433,
+      "processed_frames": 974,
+      "view_evaluations": 2082,
+      "stopped_tracklets": 11
+    }
+  },
+  "test": {
+    "adaptive_multiview": {
+      "baseline": {
+        "rank1": 0.994535519125683,
+        "top3": 1.0,
+        "MRR": 0.9972677595628415,
+        "median_rank": 1,
+        "units": 183
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 183
+      },
+      "baseline_assignment_rank1": 0.9890710382513661,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 148,
+      "confirmed_coverage": 0.8087431693989071,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 24,
+        "seeded_tracklets": 112,
+        "described_tracklets": 177
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 183
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.016483516483516536
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008241758241758212
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.0172438708391469
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008621935419573394
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.027472527472527486
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.03448774167829369
+        ]
+      }
+    },
+    "early_stop": {
+      "baseline": {
+        "rank1": 0.994535519125683,
+        "top3": 1.0,
+        "MRR": 0.9972677595628415,
+        "median_rank": 1,
+        "units": 183
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 183
+      },
+      "baseline_assignment_rank1": 0.9890710382513661,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 148,
+      "confirmed_coverage": 0.8087431693989071,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 24,
+        "seeded_tracklets": 112,
+        "described_tracklets": 177
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 183
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.016483516483516536
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008241758241758212
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.0172438708391469
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008621935419573394
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.027472527472527486
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.03448774167829369
+        ]
+      }
+    },
+    "early_stop_compute": {
+      "input_frames": 1448,
+      "processed_frames": 863,
+      "skipped_frames": 585,
+      "stopped_tracklets": 129,
+      "tracklets": 183,
+      "view_evaluations": 1861,
+      "average_views_per_input_frame": 1.285220994475138,
+      "fraction_saved_vs_full_multiview": 0.5715930018416207
+    }
+  },
+  "test_runtime": {
+    "device": "mps",
+    "model_batch_size": 32,
+    "warmup_frames": 16,
+    "measurement_order": [
+      "adaptive_multiview",
+      "early_stop"
+    ],
+    "adaptive_seconds": 13.155647333005618,
+    "early_stop_seconds": 9.922895584000798,
+    "early_stop_speedup_vs_adaptive": 1.3257871375989438,
+    "time_saved_fraction_vs_adaptive": 0.24573110445841095,
+    "adaptive_view_evaluations": 3024,
+    "early_stop_view_evaluations": 1861,
+    "early_stop_processed_frames": 863,
+    "early_stop_stopped_tracklets": 86,
+    "processed_number_mismatches_vs_cache": 0,
+    "max_score_difference_vs_cache": 1.1920928955078125e-07,
+    "max_uncertainty_difference_vs_cache": 1.862645149230957e-09
+  },
+  "decision": "Enable two-vote, four-frame-batch early stopping for accuracy-oriented complete tracklets: it preserves the adaptive JNR test metrics and materially reduces JNR-stage runtime.",
+  "caveats": [
+    "Runtime measurements are one warmed JNR-stage run, not end-to-end throughput.",
+    "Stopping assumes each input directory is one stable complete-player tracklet.",
+    "The external JNR model has a SoccerNet training-overlap caveat.",
+    "The test split was reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

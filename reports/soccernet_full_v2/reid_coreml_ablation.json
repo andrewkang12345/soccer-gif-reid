@@ -1,0 +1,144 @@
+{
+  "selection": "Export the complete soccer CLIP ViT-L/14 projection model through torch.export and Core ML Tools 9.0. Require stable embeddings, full test retrieval, and paired 600- and 1800-frame end-to-end video timings before considering a runtime replacement.",
+  "environment": {
+    "macOS": "26.1",
+    "torch": "2.15.0",
+    "coremltools": "9.0",
+    "checkpoint": "runs/soccernet_full_v8/best.pt",
+    "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+    "precision": "Core ML FLOAT16"
+  },
+  "conversion": {
+    "torchscript_result": "Failed in the first attention block at an int conversion of a non-scalar array.",
+    "torch_export_result": "Succeeded after run_decompositions({}).",
+    "fixed_batch_16_package_size_mib": 582,
+    "conversion_seconds": 18.15474274999724,
+    "precompiled_mlmodelc_tested": true
+  },
+  "runtime_microbenchmark": {
+    "images": 128,
+    "pytorch_mps_fp16_batch_32_seconds": 7.138910208996094,
+    "pytorch_crops_per_second": 17.92990754228858,
+    "coreml_fixed_batch_16_median_seconds": 0.5517002920023515,
+    "coreml_crops_per_second": 29.001253455801695,
+    "coreml_speedup": 1.617479252885203,
+    "embedding_cosine_mean": 0.9988864064216614,
+    "embedding_cosine_min": 0.9958746433258057,
+    "dynamic_batch_result": "Rejected: batch-1 latency rose from 0.0671 to 0.2847 seconds and batch 8 did not finish within two minutes."
+  },
+  "full_test_retrieval": {
+    "queries": 1448,
+    "gallery_images": 818,
+    "pytorch": {
+      "rank1": 0.07803867403314917,
+      "mAP": 0.08959516075967319
+    },
+    "coreml_fixed_batch_16": {
+      "rank1": 0.08149171270718232,
+      "mAP": 0.09069102019698273,
+      "rank1_change": 0.0034530386740331542,
+      "mAP_change": 0.0010958594373095404
+    }
+  },
+  "video_600_frames": {
+    "shared_configuration": "All accepted crop/sampling optimizations, hard-vote JNR, and FFmpeg x264 output",
+    "pytorch_mps_fp16_batch_32": {
+      "processing_fps": 8.439890274181892,
+      "full_command_seconds": 76.27
+    },
+    "coreml_mlpackage_batch_16": {
+      "processing_fps": 8.861236056180621,
+      "full_command_seconds": 83.29,
+      "semantic_track_outputs_equal": true
+    },
+    "coreml_precompiled_batch_16": {
+      "processing_fps": 8.88696163605739,
+      "full_command_seconds": 83.45,
+      "loop_fps_improvement": 0.05297122916907049,
+      "full_command_time_increase": 0.09413924216598923,
+      "semantic_track_outputs_equal": true
+    }
+  },
+  "video_1800_frames": {
+    "pytorch_mps_fp16_batch_32": {
+      "loop_seconds": 178.6,
+      "processing_fps": 10.081023703052951,
+      "full_command_seconds": 183.81
+    },
+    "coreml_precompiled_batch_16": {
+      "loop_seconds": 191.6,
+      "processing_fps": 9.395673252144178,
+      "full_command_seconds": 198.16,
+      "loop_time_increase": 0.07278835386338178,
+      "full_command_time_increase": 0.07806974593330063,
+      "tracks": 191,
+      "tracks_with_different_display_counts": 1,
+      "difference": "Shot 1 track 152 displayed Gabriel Magalhaes for 15 rather than 25 frames; all other track displays matched."
+    },
+    "shared_counts": {
+      "reid_crops": 1715,
+      "number_reader_crops": 1535,
+      "named_ids": 28
+    }
+  },
+  "vitb16_followup_2026_12_02": {
+    "checkpoint": "runs/soccernet_clip_vitb16/best.pt",
+    "exporter_change": "Accept the self-contained GIF-CLIP-ViT-B16-Proj architecture marker in addition to legacy kind=clip checkpoints.",
+    "artifacts": {
+      "fixed_batch_16_package_mib": 167,
+      "fixed_batch_8_package_mib": 167,
+      "fixed_batch_16_conversion_seconds": 11.85677487499197,
+      "fixed_batch_8_conversion_seconds": 9.770636207991629
+    },
+    "real_frame_batch_microbenchmark": {
+      "frames": 600,
+      "sample_frames": 59,
+      "crops": 923,
+      "mean_crops_per_sample_frame": 15.64406779661017,
+      "pytorch_mps_seconds": 12.642522957998153,
+      "pytorch_crops_per_second": 73.00757950501281,
+      "coreml_fixed_16_seconds": 8.023379187499813,
+      "coreml_crops_per_second": 115.03881075918818,
+      "coreml_speedup": 1.5757,
+      "embedding_cosine_mean": 0.9988698363304138,
+      "embedding_cosine_min": 0.9908328056335449
+    },
+    "fixed_batch_16_1800_frames": {
+      "pytorch_processing_fps": 26.01976086639856,
+      "coreml_processing_fps": 25.554388498318843,
+      "pytorch_full_command_seconds": 71.2,
+      "coreml_full_command_seconds": 73.07,
+      "decision": "Reject: later frames have smaller crop batches, so padding reverses the dense-prefix gain."
+    },
+    "fixed_batch_8_1800_frames": {
+      "pytorch_processing_fps": 26.01976086639856,
+      "coreml_processing_fps": 27.54499007539977,
+      "loop_throughput_increase_percent": 5.86,
+      "pytorch_full_command_seconds": 71.2,
+      "coreml_full_command_seconds": 73.02,
+      "full_command_time_increase_percent": 2.56,
+      "note": "The loop is faster, but precompiled Core ML startup makes the complete 1,800-frame command slower."
+    },
+    "fixed_batch_8_full_7255_frames": {
+      "pytorch_processing_fps": 29.10047011864653,
+      "coreml_processing_fps": 29.634752003192297,
+      "loop_throughput_increase_percent": 1.84,
+      "pytorch_full_command_seconds": 251.59,
+      "coreml_full_command_seconds": 247.5,
+      "full_command_time_reduction_percent": 1.63,
+      "tracks_each": 842,
+      "reid_crops_each": 4975,
+      "track_payloads_equal": true,
+      "mp4_sha256_equal": true,
+      "difference": "Appearance-reset similarity diagnostics differ numerically, although reset decisions, displayed names, and encoded video bytes match."
+    },
+    "decision": "Do not integrate the ViT-B/16 Core ML runtime. Batch 16 regresses the representative 1,800-frame command; batch 8 needs more than roughly 2,600 frames to amortize startup and saves only 1.63% on the complete 7,255-frame recording, despite a 167 MiB external package and another runtime dependency."
+  },
+  "decision": "Reject Core ML as the video ReID runtime. The original ViT-L/14 fixed-batch experiment regressed realistic 1,800-frame performance. A later ViT-B/16 batch-8 export produced byte-identical video and equal track payloads and became marginally faster only on a full 7,255-frame run, where complete-command time improved by 1.63%. That gain does not justify a 167 MiB model package, startup latency, a Core ML dependency, and numerical diagnostic drift. Keep the exporter for reproducibility and retain PyTorch MPS FP16 in the demo.",
+  "caveats": [
+    "Core ML model loading adds substantial process startup time even for a precompiled mlmodelc.",
+    "The fixed-batch runtimes pad every partial crop batch to their exported size; dynamic batch execution was unusably slow in this environment.",
+    "Core ML numerical differences slightly improved aggregate test retrieval but delayed one video label by ten frames on the longer run.",
+    "Generated ViT-L/14 artifacts are about 582 MiB and ViT-B/16 artifacts about 167 MiB; none are committed."
+  ]
+}

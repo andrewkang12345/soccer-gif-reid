@@ -1,0 +1,94 @@
+{
+  "selection": "Profile the fully optimized video pipeline, then replace only the output encoder. Require identical semantic prediction payloads and a complete decodable 600-frame output in both hard-vote and distributional-JNR runs.",
+  "video": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+  "frames_processed": 600,
+  "shared_configuration": {
+    "detector": "YOLO11s FP32 at 640 pixels",
+    "tracker": "botsort.yaml",
+    "sample_every": 10,
+    "named_sample_every": 30,
+    "min_crop_side": 60,
+    "named_min_crop_side": 80,
+    "reid": "MPS FP16, batch size 32",
+    "number_reader": "uncertainty-JNR ViT-S with post-confirmation early stop"
+  },
+  "200_frame_encoder_microbenchmark": {
+    "opencv_mp4v_write_seconds": 2.567466161970515,
+    "opencv_avc1_write_seconds": 2.7413425450140494,
+    "opencv_hevc_write_seconds": 2.786182003932481,
+    "ffmpeg_h264_videotoolbox_write_seconds": 2.728413546050433,
+    "ffmpeg_hevc_videotoolbox_write_seconds": 2.810512747091707,
+    "ffmpeg_libx264_ultrafast_write_seconds": 1.1237037440369022,
+    "note": "Write-call time only; the end-to-end runs below include encoder shutdown and MP4 finalization."
+  },
+  "hard_vote": {
+    "opencv_mp4v_processing_fps": 7.762808992823467,
+    "ffmpeg_x264_processing_fps": 8.439890274181892,
+    "fps_improvement": 0.08722116980906924,
+    "opencv_output_bytes": 59053011,
+    "ffmpeg_output_bytes": 45771834,
+    "semantic_predictions_exactly_equal": true,
+    "decoded_output_frames": 600,
+    "improvement_over_original_unoptimized_run": 0.44507259070667615
+  },
+  "distributional_confirmation": {
+    "jnr_soft_confirm_margin": 0.95,
+    "opencv_mp4v_processing_fps": 7.853258376925347,
+    "ffmpeg_x264_processing_fps": 8.524049499311847,
+    "fps_improvement": 0.08541564407933344,
+    "ffmpeg_output_bytes": 45749895,
+    "semantic_predictions_exactly_equal": true,
+    "decoded_output_frames": 600,
+    "improvement_over_original_unoptimized_run": 0.45776658505273504
+  },
+  "async_pipe_overlap_followup": {
+    "question": "Can a bounded background queue overlap raw-frame pipe writes with detector and ReID inference while preserving the exact FFmpeg output?",
+    "configuration": [
+      "CLIP ViT-B/16 MPS FP16 fast profile with a roster-cache hit",
+      "YOLO11s and BoT-SORT without GMC",
+      "detector batch size 4",
+      "hard-vote JNR with high abstention",
+      "libx264 ultrafast output in both runs"
+    ],
+    "600_frame_profile": {
+      "synchronous_loop_seconds": 28.9,
+      "asynchronous_loop_seconds": 26.9,
+      "synchronous_write_call_seconds": 2.262114791883505,
+      "asynchronous_enqueue_seconds": 0.11169148485350888,
+      "semantic_prediction_payload_equal": true,
+      "mp4_sha256_equal": true,
+      "decoded_frames_each": 600
+    },
+    "1800_frame_paired_run": {
+      "synchronous_processing_fps": 23.623263749174797,
+      "asynchronous_processing_fps": 25.858786831568423,
+      "throughput_increase_percent": 9.46,
+      "synchronous_full_command_seconds": 78.29,
+      "asynchronous_full_command_seconds": 71.62,
+      "wall_time_reduction_percent": 8.52,
+      "semantic_prediction_payload_equal": true,
+      "mp4_sha256_equal": true,
+      "decoded_frames_each": 1800,
+      "shared_tracks": 191,
+      "shared_reid_crops": 1650,
+      "shared_number_reader_crops": 1483,
+      "shared_appearance_resets": 2
+    },
+    "implementation": "--video-writer ffmpeg-x264-async uses a two-frame bounded queue, preserves frame order, propagates background failures, and waits for encoder finalization during release.",
+    "combined_fast_profile": {
+      "original_l14_default_gmc_processing_fps": 10.081023703052951,
+      "async_vitb16_no_gmc_processing_fps": 25.858786831568423,
+      "throughput_increase_percent": 156.51,
+      "original_full_command_seconds": 183.81,
+      "async_full_command_seconds": 71.62,
+      "wall_time_reduction_percent": 61.04
+    }
+  },
+  "decision": "Expose --video-writer ffmpeg-x264 as an opt-in output backend and ffmpeg-x264-async as the faster saved-video profile. The original FFmpeg replacement added 8.5-8.7% over OpenCV output. Bounded asynchronous pipe writes then added 9.46% throughput and reduced full-command time by 8.52% over synchronous FFmpeg in the 1,800-frame fast profile, while producing a byte-identical MP4 and identical semantic predictions. Keep OpenCV mp4v as the dependency-free default.",
+  "caveats": [
+    "FFmpeg with the libx264 encoder must be installed separately and available on PATH.",
+    "The two codecs are both lossy, so decoded output pixels are not bit-identical even though annotations and prediction payloads are identical.",
+    "The asynchronous backend may retain two additional uncompressed frames; at 3840x2160 BGR this is about 50 MB plus the frame currently being encoded.",
+    "Each end-to-end timing is one MPS run on one machine; exact prediction equality and decoded frame counts are stronger evidence than timing alone."
+  ]
+}

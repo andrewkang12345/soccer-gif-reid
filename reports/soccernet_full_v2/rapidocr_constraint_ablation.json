@@ -1,0 +1,202 @@
+{
+  "question": "Can repeated high-confidence general OCR reads provide clean jersey-number constraints without the external SoccerNet-trained JNR model?",
+  "selection": "Require 100% confirmed-number precision and non-regression on validation, then select assignment Rank-1, MRR, Rank-1, coverage, and the higher threshold. Test is opened only for a strictly improved validation candidate.",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "prediction_fingerprint": {
+    "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+    "rapidocr_version": "3.10.0",
+    "preprocess": "torso_10_75_width_10_90_scale3_cubic_v1",
+    "minimum_width": 60,
+    "minimum_height": 100
+  },
+  "thresholds": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "minimum_votes": 2,
+  "validation": {
+    "baseline": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "confirmed_tracklets": 0,
+      "confirmed_coverage": 0.0,
+      "confirmed_precision": null,
+      "constrained_top1_changes": 0,
+      "converged_games": 12,
+      "cycle_games": 0
+    },
+    "sweep": {
+      "0.5": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9827586206896551,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "confirmed_tracklets": 9,
+        "confirmed_coverage": 0.07758620689655173,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 0,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "0.6": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9827586206896551,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "confirmed_tracklets": 9,
+        "confirmed_coverage": 0.07758620689655173,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 0,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "0.7": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0,
+        "confirmed_tracklets": 10,
+        "confirmed_coverage": 0.08620689655172414,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 1,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "0.8": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0,
+        "confirmed_tracklets": 9,
+        "confirmed_coverage": 0.07758620689655173,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 1,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "0.9": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9827586206896551,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "confirmed_tracklets": 7,
+        "confirmed_coverage": 0.0603448275862069,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 0,
+        "converged_games": 12,
+        "cycle_games": 0
+      }
+    }
+  },
+  "eligible_thresholds": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "chosen_threshold": 0.7,
+  "validation_selected_strict_improvement": true,
+  "test_opened": true,
+  "test": {
+    "baseline": {
+      "rank1": 0.9672131147540983,
+      "top3": 0.994535519125683,
+      "MRR": 0.98224043715847,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "confirmed_tracklets": 0,
+      "confirmed_coverage": 0.0,
+      "confirmed_precision": null,
+      "constrained_top1_changes": 0,
+      "converged_games": 12,
+      "cycle_games": 0
+    },
+    "candidate": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.9890710382513661,
+      "MRR": 0.9773831208257437,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9781420765027322,
+      "confirmed_tracklets": 14,
+      "confirmed_coverage": 0.07650273224043716,
+      "confirmed_precision": 0.9285714285714286,
+      "constrained_top1_changes": 1,
+      "converged_games": 12,
+      "cycle_games": 0
+    },
+    "delta": {
+      "rank1": -0.005464480874316946,
+      "MRR": -0.004857316332726236,
+      "assignment_rank1": -0.010928961748633892
+    },
+    "baseline_errors": [
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "6NtwHZ7F",
+        "assigned": "UVnq6dH9",
+        "confirmed_number": null
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "UVnq6dH9",
+        "assigned": "6NtwHZ7F",
+        "confirmed_number": null
+      }
+    ],
+    "candidate_errors": [
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "truth": "MgWRUFHG",
+        "assigned": "QLY3kAEt",
+        "confirmed_number": null
+      },
+      {
+        "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+        "truth": "QLY3kAEt",
+        "assigned": "MgWRUFHG",
+        "confirmed_number": 1
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "6NtwHZ7F",
+        "assigned": "UVnq6dH9",
+        "confirmed_number": null
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "UVnq6dH9",
+        "assigned": "6NtwHZ7F",
+        "confirmed_number": null
+      }
+    ]
+  },
+  "accepted": false,
+  "decision": "Reject RapidOCR constraints: the validation-selected candidate failed the frozen test non-regression or precision gate.",
+  "caveats": [
+    "RapidOCR is a general OCR dependency rather than a soccer-specific number reader.",
+    "Coverage is expected to be low because two consistent reads are required.",
+    "The test split has been reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

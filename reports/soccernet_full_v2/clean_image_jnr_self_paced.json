@@ -1,0 +1,84 @@
+{
+  "protocol": "ImageNet initialization; train-split fitting only; epoch and zero-observed-error threshold selected on validation; test images loaded once after freezing choices.",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "backbone": "vit_small_patch16_224.augreg_in21k",
+  "device": "mps",
+  "seed": 42,
+  "frames_per_train_tracklet": 4,
+  "self_paced_frame_selection": true,
+  "initial_checkpoint": "runs/soccernet_full_v8/clean_image_jnr_final.pt",
+  "selected_epoch": 4,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": null,
+      "tracklets": 116,
+      "raw_rank1": 0.31896551724137934,
+      "raw_mrr": 0.5029850942741942,
+      "roster_rank1": 0.6896551724137931,
+      "roster_mrr": 0.8113711001642036
+    },
+    {
+      "epoch": 1,
+      "loss": 1.2258257933702514,
+      "tracklets": 116,
+      "raw_rank1": 0.35344827586206895,
+      "raw_mrr": 0.509342839144519,
+      "roster_rank1": 0.6293103448275862,
+      "roster_mrr": 0.7671216475095786
+    },
+    {
+      "epoch": 2,
+      "loss": 1.118251207127202,
+      "tracklets": 116,
+      "raw_rank1": 0.43103448275862066,
+      "raw_mrr": 0.5608638570554072,
+      "roster_rank1": 0.646551724137931,
+      "roster_mrr": 0.7776683087027915
+    },
+    {
+      "epoch": 3,
+      "loss": 0.9467673899155657,
+      "tracklets": 116,
+      "raw_rank1": 0.3879310344827586,
+      "raw_mrr": 0.5374230835830214,
+      "roster_rank1": 0.6810344827586207,
+      "roster_mrr": 0.8022577996715927
+    },
+    {
+      "epoch": 4,
+      "loss": 0.8158664655817252,
+      "tracklets": 116,
+      "raw_rank1": 0.3793103448275862,
+      "raw_mrr": 0.5539810071328272,
+      "roster_rank1": 0.7155172413793104,
+      "roster_mrr": 0.8279556650246306
+    },
+    {
+      "epoch": 5,
+      "loss": 0.7581665515899658,
+      "tracklets": 116,
+      "raw_rank1": 0.4224137931034483,
+      "raw_mrr": 0.5722673055152242,
+      "roster_rank1": 0.7068965517241379,
+      "roster_mrr": 0.8224343185550083
+    }
+  ],
+  "validation": {
+    "metrics": {
+      "tracklets": 116,
+      "raw_rank1": 0.3793103448275862,
+      "raw_mrr": 0.5539810071328272,
+      "roster_rank1": 0.7155172413793104,
+      "roster_mrr": 0.8279556650246306
+    },
+    "confirmation": {
+      "threshold": 3.46662712097168,
+      "confirmed": 31,
+      "coverage": 0.2672413793103448,
+      "precision": 1.0
+    }
+  },
+  "test": null,
+  "checkpoint": "runs/soccernet_full_v8/clean_image_jnr_self_paced.pt"
+}

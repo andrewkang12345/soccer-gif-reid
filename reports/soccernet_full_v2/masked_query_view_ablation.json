@@ -1,0 +1,602 @@
+{
+  "question": "Does a person-mask view with neutralized background complement the current global/local query embedding?",
+  "selection": "Select query blend weight on validation assignment Rank-1, MRR, Rank-1, then lower weight. Zero is a candidate; test remains unopened when it wins.",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "weights": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5
+  ],
+  "neutral_background": [
+    123,
+    117,
+    104
+  ],
+  "validation": {
+    "0.0": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 14,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.05": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 14,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.1": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 13,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.15": {
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 14,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.2": {
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 16,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.25": {
+      "rank1": 0.9655172413793104,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9806034482758621,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 15,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.3": {
+      "rank1": 0.9655172413793104,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9806034482758621,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 15,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.35": {
+      "rank1": 0.9482758620689655,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9719827586206896,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 14,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "dtoEGjd5",
+          "assigned": "phM8NElP",
+          "truth_team": "Sunderland",
+          "assigned_team": "Manchester United"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "phM8NElP",
+          "assigned": "dtoEGjd5",
+          "truth_team": "Manchester United",
+          "assigned_team": "Sunderland"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.4": {
+      "rank1": 0.9482758620689655,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9719827586206896,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 14,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "dtoEGjd5",
+          "assigned": "phM8NElP",
+          "truth_team": "Sunderland",
+          "assigned_team": "Manchester United"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "phM8NElP",
+          "assigned": "dtoEGjd5",
+          "truth_team": "Manchester United",
+          "assigned_team": "Sunderland"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.45": {
+      "rank1": 0.9310344827586207,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9633620689655172,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9310344827586207,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 14,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "dtoEGjd5",
+          "assigned": "phM8NElP",
+          "truth_team": "Sunderland",
+          "assigned_team": "Manchester United"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "phM8NElP",
+          "assigned": "dtoEGjd5",
+          "truth_team": "Manchester United",
+          "assigned_team": "Sunderland"
+        },
+        {
+          "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 20-00 CSKA Moscow 0 - 2 Wolfsburg",
+          "truth": "Cz8ZjrLB",
+          "assigned": "SnW4EbbC",
+          "truth_team": "Wolfsburg",
+          "assigned_team": "Wolfsburg"
+        },
+        {
+          "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 20-00 CSKA Moscow 0 - 2 Wolfsburg",
+          "truth": "SnW4EbbC",
+          "assigned": "Cz8ZjrLB",
+          "truth_team": "Wolfsburg",
+          "assigned_team": "Wolfsburg"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.5": {
+      "rank1": 0.9310344827586207,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9633620689655172,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9310344827586207,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 14,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "dtoEGjd5",
+          "assigned": "phM8NElP",
+          "truth_team": "Sunderland",
+          "assigned_team": "Manchester United"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "phM8NElP",
+          "assigned": "dtoEGjd5",
+          "truth_team": "Manchester United",
+          "assigned_team": "Sunderland"
+        },
+        {
+          "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 20-00 CSKA Moscow 0 - 2 Wolfsburg",
+          "truth": "Cz8ZjrLB",
+          "assigned": "SnW4EbbC",
+          "truth_team": "Wolfsburg",
+          "assigned_team": "Wolfsburg"
+        },
+        {
+          "game": "europe_uefa-champions-league/2015-2016/2015-11-25 - 20-00 CSKA Moscow 0 - 2 Wolfsburg",
+          "truth": "SnW4EbbC",
+          "assigned": "Cz8ZjrLB",
+          "truth_team": "Wolfsburg",
+          "assigned_team": "Wolfsburg"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "nBEIWHXE",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "nBEIWHXE",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    }
+  },
+  "chosen_weight": 0.0,
+  "validation_selected_nonzero_candidate": false,
+  "test_opened": false,
+  "test": null,
+  "accepted": false,
+  "decision": "Reject the masked query view: validation selected zero weight.",
+  "caveats": [
+    "This adds two CLIP query encodes and requires a person segmentation mask.",
+    "The test split has been reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}
