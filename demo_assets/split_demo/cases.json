@@ -1,0 +1,11 @@
+[
+  {"split": "train", "query": "data/soccernet_full_v2/queries/fPOJMEfo/02aa0000000bb7db0012.png", "truth": "Douglas Costa", "photo_prediction": "Douglas Costa", "known_number_prediction": "Douglas Costa"},
+  {"split": "train", "query": "data/soccernet_full_v2/queries/2yf8EcuE/028r013_007d39fb000f.png", "truth": "Jonathan Tah", "photo_prediction": "Jonathan Tah", "known_number_prediction": "Jonathan Tah"},
+  {"split": "train", "query": "data/soccernet_full_v2/queries/OKbPLxLj/028r013_007d39fb000e.png", "truth": "Christoph Kramer", "photo_prediction": "Christoph Kramer", "known_number_prediction": "Christoph Kramer"},
+  {"split": "val", "query": "data/soccernet_full_v2/queries/2wCEQg05/04cr028_1092c3cb0003.png", "truth": "Nordin Amrabat", "photo_prediction": "Fernando Tissone", "known_number_prediction": "Nordin Amrabat"},
+  {"split": "val", "query": "data/soccernet_full_v2/queries/WOv4FjeN/04ca0000714cd97b0017.png", "truth": "Marcos Angeleri", "photo_prediction": "Roberto Rosales", "known_number_prediction": "Marcos Angeleri"},
+  {"split": "val", "query": "data/soccernet_full_v2/queries/On7NYLWr/04ca0000714cd97b0013.png", "truth": "Sergi Darder", "photo_prediction": "Fernando Tissone", "known_number_prediction": "Samu Castillejo"},
+  {"split": "test", "query": "data/soccernet_full_v2/queries/xzR1ipd5/01cr019_101b531b0004.png", "truth": "Rasmus Bengtsson", "photo_prediction": "Rasmus Bengtsson", "known_number_prediction": "Rasmus Bengtsson"},
+  {"split": "test", "query": "data/soccernet_full_v2/queries/QXqb83Ba/01cr019_101b531b0002.png", "truth": "Vladimir Rodic", "photo_prediction": "Rasmus Bengtsson", "known_number_prediction": "Bernard"},
+  {"split": "test", "query": "data/soccernet_full_v2/queries/McD8AS2O/01cr019_101b531b0006.png", "truth": "Johan Wiland", "photo_prediction": "Oleksandr Kucher", "known_number_prediction": "Rasmus Bengtsson"}
+]
