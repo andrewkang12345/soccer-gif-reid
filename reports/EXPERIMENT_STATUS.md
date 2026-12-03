@@ -1,6 +1,6 @@
 # Soccer player re-identification — full experiment status
 
-_Updated 2026-12-01. Current model: `runs/soccernet_full_v8/best.pt` (completed and verified
+_Updated 2026-12-03. Current model: `runs/soccernet_full_v8/best.pt` (completed and verified
 2026-10-21, paired-data only). Previous run: `runs/soccernet_full_v7/` (historical, auxiliary
 identity leakage found). Frozen supervised manifest: `4f9de598127cd103…`._
 
@@ -118,6 +118,23 @@ was 10.91 percentage points (95% player-clustered bootstrap CI 6.59–15.50). Th
 recipe remains the strongest within-match photo retriever in this comparison.
 See the [DINOv2 comparison report](soccernet_full_v2/dinov2_comparison.md) for whole-split
 scores, uncertainty estimates, and reproduction instructions.
+
+### Larger backbone comparison
+
+The same frozen-encoder protocol was run on 2026-12-03 for SigLIP 2 ViT-gopt/16-384,
+PE-Core-G/14-448 and DINOv3 ViT-7B/16, each at its released input size. **PE-Core-G was the
+only encoder to clearly beat CLIP.** Frozen, it scored 23.62% within-match Rank-1, level with
+v8's 23.07%. With a soccer projection head it reached 30.73% Rank-1 and 34.90% mAP, against
+22.03% and 26.87% for the CLIP head. Its paired Rank-1 lead was 8.70 points over the CLIP head
+(95% CI 4.40–12.89) and 7.67 over v8 (2.97–12.16); whole-split Rank-1 rose to 16.71% from
+v8's 7.80%. An identical re-run of the CLIP arm scored 24.52% (+2.49 points; bf16 extraction
+and head training are not bit-reproducible on GPU). PE-Core-G still led it by 6.22 points
+(1.83–10.53). SigLIP 2 (22.58%) and DINOv3 (20.30%) heads were tied with both CLIP heads.
+DINOv3 beat DINOv2 by 9.19 points after head training but was below CLIP when frozen.
+PE-Core-G ran at 448 pixels against CLIP's 224, and each encoder has one trained head on a
+reused test split. Whether v8's augmentation, fine-tuning and number fusion improve a
+PE-Core-G model is untested.
+See the [backbone comparison report](soccernet_full_v2/backbone_comparison.md).
 
 ## 5. Argentina–France remains poor
 

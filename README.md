@@ -81,16 +81,28 @@ all 818 test reference photos.
 | Model | Within-match Rank-1 | Within-match mAP | Whole-split Rank-1 | Whole-split mAP |
 |---|---:|---:|---:|---:|
 | Frozen DINOv2 ViT-S/14 | 8.43% | 12.83% | 0.90% | 1.72% |
+| Frozen DINOv3 ViT-7B/16 | 9.53% | 14.47% | 0.97% | 1.97% |
 | Frozen CLIP ViT-L/14 | 14.85% | 19.12% | 3.87% | 4.44% |
+| Frozen SigLIP 2 ViT-gopt/16-384 | 16.92% | 19.50% | 5.52% | 5.35% |
+| Frozen PE-Core-G/14-448 | 23.62% | 24.19% | 15.06% | 11.22% |
 | DINOv2 + soccer projection head | 11.12% | 17.22% | 2.56% | 2.85% |
-| CLIP + soccer projection head | 22.03% | 26.87% | **8.77%** | 8.92% |
+| DINOv3 + soccer projection head | 20.30% | 25.23% | 4.56% | 5.89% |
+| CLIP + soccer projection head | 22.03% | 26.87% | 8.77% | 8.92% |
+| SigLIP 2 + soccer projection head | 22.58% | 27.34% | 9.25% | 9.63% |
+| PE-Core-G + soccer projection head | **30.73%** | **34.90%** | **16.71%** | **16.42%** |
 | MuPNIT-trained GIF projection | 14.99% | 23.18% | 2.35% | 4.44% |
-| Soccer v8 | **23.07%** | **28.23%** | 7.80% | **8.96%** |
+| Soccer v8 | 23.07% | 28.23% | 7.80% | 8.96% |
 
-With identical soccer training batches and both backbones frozen, the CLIP projection
-head led DINOv2 by 10.91 percentage points in within-match Rank-1 (paired 95% CI
-6.59–15.50 points). The full v8 recipe includes augmentation, visual fine-tuning, and
-jersey-number supervision. See the [DINOv2 comparison](reports/soccernet_full_v2/dinov2_comparison.md).
+With identical soccer training batches and frozen backbones, the PE-Core-G projection head
+led the CLIP head by 8.70 percentage points in within-match Rank-1 (paired 95% CI
+4.40–12.89 points) and v8 by 7.67 points (2.97–12.16). An identical re-run of the CLIP arm
+moved its head by 2.49 points, so smaller gaps are within run-to-run noise. SigLIP 2 Giant
+and DINOv3 ViT-7B heads were statistically tied with the CLIP head; CLIP led DINOv2 by
+10.91 points (6.59–15.50). Each encoder used its released input size: 448 for PE-Core-G,
+384 for SigLIP 2, and 224 for the others. Each encoder has one trained head. The full v8
+recipe also includes augmentation, visual fine-tuning, and jersey-number supervision. See the
+[backbone comparison](reports/soccernet_full_v2/backbone_comparison.md) and the
+[DINOv2 comparison](reports/soccernet_full_v2/dinov2_comparison.md).
 
 Fusion ranks one prototype per identity, combining reference embeddings with CLIP
 text embeddings for known roster numbers. The photo weight of 0.5 was selected on validation.

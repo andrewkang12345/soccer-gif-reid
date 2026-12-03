@@ -54,12 +54,12 @@ def dinov2_encoder(device):
 
 
 @torch.inference_mode()
-def extract(encode, split, device, workers):
+def extract(encode, split, device, workers, dataset=Images):
     result = {}
     for domain, key in (("query", "query"), ("reference", "gallery")):
         rows = split[domain]
         image_rows = [{"path": local_image_path(row["path"], ROOT)} for row in rows]
-        batches = DataLoader(Images(image_rows), batch_size=16, num_workers=workers, pin_memory=True)
+        batches = DataLoader(dataset(image_rows), batch_size=16, num_workers=workers, pin_memory=True)
         features = []
         for batch in batches:
             with torch.autocast("cuda", dtype=torch.bfloat16):
