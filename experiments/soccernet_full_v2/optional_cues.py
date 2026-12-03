@@ -138,6 +138,7 @@ class OptionalCues:
         self.identities = identities
         self.auto_team = getattr(args, "auto_team", False)
         self.read_numbers = getattr(args, "ocr_numbers", False)
+        self.read_surnames = getattr(args, "ocr_surnames", False)
         self.min_ocr_votes = getattr(args, "min_ocr_votes", 2)
         self.require_ocr_number = getattr(args, "require_ocr_number", False)
         self.kits, self.teams = (load_lineup(args.lineup, identities, use_colors=not self.auto_team)
@@ -169,8 +170,14 @@ class OptionalCues:
 
                     number_reader = JerseyNumberReader(self.roster_numbers.values())
         self.number_reader = number_reader
+        self.surname_reader = None
+        if self.read_surnames:
+            from .surname_ocr import JerseySurnameReader
+
+            self.surname_reader = JerseySurnameReader(identities)
         self.ocr_reads = 0
         self.ocr_confirmed = set()
+        self.surname_confirmed = set()
         self.evidence_revocations = 0
         self.reset()
 
@@ -208,6 +215,36 @@ class OptionalCues:
                 self.team_colors.observe(track_id, states[track_id].number, descriptor)
                 observe_team(states[track_id], self.team_colors.predict(descriptor))
 
+    def observe_surnames(self, states, sampled_ids, crops, shot_index):
+        for track_id, crop in zip(sampled_ids, crops):
+            reading = self.surname_reader(crop)
+            if reading is None:
+                continue
+            state = states[track_id]
+            if (state.number is not None and self.roster_numbers and
+                    self.roster_numbers[reading] != state.number):
+                continue
+            if state.team is not None and self.teams and self.teams[reading] != state.team:
+                continue
+            if state.surname_name is not None and state.surname_name != reading:
+                state.surname_votes[reading] += 1
+                if state.surname_votes[reading] < 2:
+                    continue
+                state.revoke_name()
+                state.surname_votes[reading] = 2
+            else:
+                state.surname_votes[reading] += 1
+            votes = state.surname_votes
+            runner_up = max((count for name, count in votes.items() if name != reading), default=0)
+            if votes[reading] >= 2 and votes[reading] > runner_up:
+                if state.name != reading:
+                    state.revoke_name()
+                    state.name = reading
+                state.surname_votes.clear()
+                state.surname_votes[reading] = 2
+                state.surname_name = reading
+                self.surname_confirmed.add((shot_index, track_id))
+
     def candidates(self, state, matcher):
         if revoke_conflicting_name(state, self.roster_numbers, self.teams):
             self.evidence_revocations += 1
@@ -227,6 +264,8 @@ def add_arguments(parser: argparse.ArgumentParser):
     parser.add_argument("--roster-numbers", type=Path)
     parser.add_argument("--ocr-numbers", action="store_true",
                         help="Read visible shirt digits before ranking names")
+    parser.add_argument("--ocr-surnames", action="store_true",
+                        help="Read repeated, unique roster surnames on large wide player crops")
     parser.add_argument("--number-reader", choices=("rapidocr", "jnr"), default="rapidocr")
     parser.add_argument("--jnr-source", type=Path, default=ROOT / "weights/uncertainty_jnr_source")
     parser.add_argument("--jnr-checkpoint", type=Path, default=ROOT / "weights/uncertainty_jnr_small.pt")
