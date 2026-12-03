@@ -14,7 +14,7 @@ from soccer_gif_reid.common import read_rgb, write_manifest
 from soccer_gif_reid.data import EvalDataset, IdentityBatchSampler, PairDataset
 from soccer_gif_reid.infer import make_prototypes, rank_tracklet, roster_images
 from soccer_gif_reid.metrics import retrieval_metrics
-from soccer_gif_reid.model import ProjectionModel, ReIDModel
+from soccer_gif_reid.model import ProjectionModel, ReIDModel, from_payload
 from soccer_gif_reid.prepare import audit, holdout_train_identities
 from soccer_gif_reid.train import can_promote, cross_domain_circle, load_config
 
@@ -193,6 +193,46 @@ def test_projection_is_upstream_parameter_compatible():
     assert set(model.state_dict()) == {"net.0.weight", "net.0.bias", "net.1.weight", "net.1.bias", "net.1.running_mean",
                                       "net.1.running_var", "net.1.num_batches_tracked", "net.3.weight", "net.3.bias", "net.4.weight",
                                       "net.4.bias", "net.4.running_mean", "net.4.running_var", "net.4.num_batches_tracked"}
+    assert ProjectionModel(input_dim=512).net[0].weight.shape == (512, 512)
+
+
+@pytest.mark.parametrize(("architecture", "patch_size"), (
+    ("GIF-CLIP-ViT-B16-Proj", 16),
+    ("GIF-CLIP-ViT-B32-Proj", 32),
+))
+def test_vit_b_checkpoint_payload_uses_512_dimensional_projection(
+        monkeypatch, architecture, patch_size):
+    import clip.model
+
+    calls = []
+
+    class TinyCheckpointVisual(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.transformer = torch.nn.Module()
+            self.transformer.resblocks = torch.nn.Sequential()
+            self.ln_post = torch.nn.Identity()
+            self.proj = torch.nn.Parameter(torch.ones(1))
+
+        def forward(self, images):
+            return torch.zeros((len(images), 512), device=images.device)
+
+    def fake_visual(*args):
+        calls.append(args)
+        return TinyCheckpointVisual()
+
+    monkeypatch.setattr(clip.model, "VisionTransformer", fake_visual)
+    state = ReIDModel(TinyCheckpointVisual(), input_dim=512).state_dict()
+    payload = {
+        "format_version": 1,
+        "architecture": architecture,
+        "preprocess": "letterbox_clip_224_v1",
+        "model": state,
+    }
+    model, returned = from_payload(payload)
+    assert calls == [(224, patch_size, 768, 12, 12, 512)]
+    assert model.projection.net[0].in_features == 512
+    assert returned is payload
 
 
 def test_multi_reference_inference_and_tracklet_rejection():

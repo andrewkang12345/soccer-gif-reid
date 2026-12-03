@@ -1,0 +1,103 @@
+{
+  "question": "Can CLIP ViT-B/32 provide a faster high-abstention video ReID profile while jersey-number gating limits its lower standalone retrieval accuracy?",
+  "training": {
+    "script": "experiments/soccernet_full_v2/compare_clip_vitb16.py --clip-model ViT-B/32 --out runs/soccernet_clip_vitb32",
+    "encoder": "OpenAI CLIP ViT-B/32",
+    "source_checkpoint_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+    "head_training": "The same deterministic 30 epoch x 500 step soccer projection-head recipe used by the ViT-B/16, DINOv2, ResNet-50, and OSNet comparisons.",
+    "selected_epoch": 17,
+    "validation": {
+      "rank1": 0.06903163950143816,
+      "mAP": 0.09621323898682767
+    }
+  },
+  "independent_test": {
+    "clip_vit_b16_soccer_projection": {
+      "rank1": 0.06422651933701658,
+      "mAP": 0.0681940588915746
+    },
+    "clip_vit_b32_frozen": {
+      "rank1": 0.023480662983425413,
+      "mAP": 0.02518878553458367
+    },
+    "clip_vit_b32_soccer_projection": {
+      "rank1": 0.04558011049723757,
+      "mAP": 0.056937349971007835,
+      "rank1_change_points_vs_b16": -1.8646,
+      "mAP_change_points_vs_b16": -1.1257
+    }
+  },
+  "mps_fp16_128_crop_benchmark": {
+    "configuration": "Matched RosterMatcher preprocessing, projection, batch size 32, and five warmed repeats on real reviewed player crops",
+    "clip_vit_b16_median_seconds": 1.6954108330101008,
+    "clip_vit_b32_median_seconds": 0.5118347919924418,
+    "clip_vit_b16_crops_per_second": 75.49792505026268,
+    "clip_vit_b32_crops_per_second": 250.0806940101293,
+    "vit_b32_speedup": 3.31
+  },
+  "video": {
+    "source": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+    "shared_configuration": [
+      "YOLO11s at 640 pixels and confidence 0.15",
+      "configs/botsort_no_gmc.yaml with detector batch size 4",
+      "MPS FP16 and ReID batch size 32",
+      "--sample-every 10 --named-sample-every 30",
+      "--number-pending-reid-sample-every 30",
+      "--min-crop-side 60 --named-min-crop-side 80",
+      "hard-vote JNR with --require-ocr-number and post-confirmation early stop",
+      "roster cache hit and asynchronous FFmpeg x264 output",
+      "--min-margin 0.15 --min-observations 3 --appearance-threshold 0.35"
+    ],
+    "600_frames": {
+      "vit_b16_processing_fps": 24.643147416433287,
+      "vit_b32_processing_fps": 31.322570616186027,
+      "throughput_increase_percent": 27.1,
+      "named_tracks_each": 13,
+      "duplicate_name_frames_each": 0,
+      "track_display_differences": [
+        "Verified Enzo Fernandez track 113 displayed 60 rather than 67 named frames."
+      ]
+    },
+    "1800_frames": {
+      "vit_b16_processing_fps": 27.842061036412094,
+      "vit_b32_processing_fps": 29.886858420408338,
+      "throughput_increase_percent": 7.35,
+      "speedup_vs_original_vitl14_default_gmc": 2.96,
+      "named_tracks_each": 31,
+      "duplicate_name_frames_each": 0,
+      "track_display_differences": [
+        "Verified Enzo Fernandez track 113 displayed 136 rather than 143 named frames."
+      ],
+      "all_identity_labels_equal": true,
+      "all_other_track_display_counts_equal": true
+    }
+  },
+  "reviewed_crop_subset": {
+    "known_tracks": 16,
+    "unknown_tracks": 7,
+    "vit_b16_photo_top1_correct": 3,
+    "vit_b32_photo_top1_correct": 4,
+    "caveat": "Selected crops are a small secondary screen and do not measure detector recall, tracker consistency, or unknown rejection."
+  },
+  "calibration_followups": {
+    "min_margin_0_10": "Changed no 600-frame track display relative to 0.15; retain the safer inherited margin.",
+    "appearance_threshold_0_25": "Removed B/32 appearance resets but did not recover the seven Enzo frames; retain 0.35 until a multi-match threshold calibration exists.",
+    "min_observations_2": "Named five tracks earlier over 1800 frames but also labels a known mixed Gvardiol track earlier. Reject and retain three observations."
+  },
+  "runtime_followups_rejected": {
+    "channels_last": "128-crop median changed from 1.6425 to 1.6444 seconds.",
+    "mps_prefer_metal": "128-crop median was 1.6428 seconds, indistinguishable from baseline.",
+    "direct_fp16_weights": "Current MPS aborted in matrix multiplication because destination and accumulator dtypes differed.",
+    "torchscript_trace": "Only 0.043% microbenchmark improvement, changed embeddings by up to 9.18e-5, and the API is deprecated."
+  },
+  "post_replacement_profile_600_frames": {
+    "profiled_processing_fps": 30.87,
+    "detector_track_cumulative_seconds": 8.10,
+    "jnr_cumulative_seconds": 3.38,
+    "reid_encode_cumulative_seconds": 2.95,
+    "video_decode_seconds": 1.11,
+    "interpretation": "The backbone replacement moves ReID from a joint primary bottleneck to third place. Detector tracking is now the dominant optimization target, followed by JNR."
+  },
+  "decision": "Support ViT-B/32 checkpoints as an aggressive opt-in high-abstention video profile, but retain ViT-B/16 as the recommended fast profile. B/32 is 3.31x faster in matched crop encoding and adds 7.4-27.1% end-to-end throughput in the tested pipeline, with identical identity labels and only seven fewer verified Enzo frames. Its independent retrieval Rank-1/mAP is 1.86/1.13 points below B/16, and all video evidence is from one match, so it is not an accuracy-neutral replacement."
+}

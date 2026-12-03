@@ -1,0 +1,2130 @@
+{
+  "question": "Can a tiny number head on already-computed ReID features reproduce the image-JNR soft-score gain without another visual encoder?",
+  "selection": "Prior correction and soft weight selected jointly on validation non-regression; then maximize Rank-1, MRR, and assignment and prefer the smallest weights.",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "feature_checkpoint_sha256": "4a7964892fdac9067535201a680abf65decafc232b24b53b936eca24a5d538ec",
+  "prior_strengths": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "soft_weights": [
+    0.0,
+    0.0025,
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.075
+  ],
+  "chosen_prior_strength": 0.5,
+  "chosen_soft_weight": 0.05,
+  "validation": {
+    "prior=0,soft=0": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0,soft=0.0025": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0025,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0,soft=0.005": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.005,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0,soft=0.01": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.01,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0,soft=0.02": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.02,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0,soft=0.03": {
+      "baseline": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "constrained": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.03,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0,soft=0.05": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.985632183908046,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.985632183908046,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.05,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "EilL1urA",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "EilL1urA",
+          "predicted": "xSSkyg9o",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0,soft=0.075": {
+      "baseline": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9798850574712643,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "constrained": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9798850574712643,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.075,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "zHWLJOHq",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+          "truth": "nBtLrBRF",
+          "predicted": "ryTQK8GE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+          "truth": "ryTQK8GE",
+          "predicted": "nBtLrBRF",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.05,soft=0": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.05,soft=0.0025": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0025,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.05,soft=0.005": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.005,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.05,soft=0.01": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.01,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.05,soft=0.02": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.02,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.05,soft=0.03": {
+      "baseline": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "constrained": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.03,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.05,soft=0.05": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.985632183908046,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.985632183908046,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.05,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "EilL1urA",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "EilL1urA",
+          "predicted": "xSSkyg9o",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.05,soft=0.075": {
+      "baseline": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9798850574712643,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "constrained": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9798850574712643,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.075,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "zHWLJOHq",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+          "truth": "nBtLrBRF",
+          "predicted": "ryTQK8GE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+          "truth": "ryTQK8GE",
+          "predicted": "nBtLrBRF",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.1,soft=0": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.1,soft=0.0025": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0025,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.1,soft=0.005": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.005,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.1,soft=0.01": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.01,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.1,soft=0.02": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.02,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.1,soft=0.03": {
+      "baseline": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "constrained": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.03,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.1,soft=0.05": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.985632183908046,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.985632183908046,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.05,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "EilL1urA",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "EilL1urA",
+          "predicted": "xSSkyg9o",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.1,soft=0.075": {
+      "baseline": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9798850574712643,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "constrained": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9798850574712643,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.075,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "zHWLJOHq",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+          "truth": "nBtLrBRF",
+          "predicted": "ryTQK8GE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+          "truth": "ryTQK8GE",
+          "predicted": "nBtLrBRF",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.2,soft=0": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.2,soft=0.0025": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0025,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.2,soft=0.005": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.005,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.2,soft=0.01": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.01,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.2,soft=0.02": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.02,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.2,soft=0.03": {
+      "baseline": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "constrained": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.03,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.2,soft=0.05": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.05,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "EilL1urA",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.2,soft=0.075": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9841954022988505,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9841954022988505,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.075,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "zHWLJOHq",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+          "truth": "ryTQK8GE",
+          "predicted": "nBtLrBRF",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.3,soft=0": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.3,soft=0.0025": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0025,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.3,soft=0.005": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.005,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.3,soft=0.01": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.01,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.3,soft=0.02": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.02,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.3,soft=0.03": {
+      "baseline": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "constrained": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.03,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.3,soft=0.05": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.05,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "EilL1urA",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.3,soft=0.075": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9841954022988505,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9841954022988505,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.075,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "zHWLJOHq",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+          "truth": "ryTQK8GE",
+          "predicted": "nBtLrBRF",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.5,soft=0": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.5,soft=0.0025": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0025,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.5,soft=0.005": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.005,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "predicted": "KUrMsHso",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.5,soft=0.01": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.01,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.5,soft=0.02": {
+      "baseline": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "constrained": {
+        "rank1": 0.9827586206896551,
+        "top3": 1.0,
+        "MRR": 0.9913793103448276,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.02,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "predicted": "nBEIWHXE",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.5,soft=0.03": {
+      "baseline": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "constrained": {
+        "rank1": 0.9913793103448276,
+        "top3": 1.0,
+        "MRR": 0.9956896551724138,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.03,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "predicted": "2wCEQg05",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "prior=0.5,soft=0.05": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.05,
+      "assignment_policy": "hungarian",
+      "errors": []
+    },
+    "prior=0.5,soft=0.075": {
+      "baseline": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9841954022988505,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "constrained": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9841954022988505,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.075,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "predicted": "EilL1urA",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "zHWLJOHq",
+          "predicted": "8zxfYRtn",
+          "confirmed_number": null
+        },
+        {
+          "game": "spain_laliga/2016-2017/2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+          "truth": "ryTQK8GE",
+          "predicted": "nBtLrBRF",
+          "confirmed_number": null
+        }
+      ]
+    }
+  },
+  "test": {
+    "baseline": {
+      "baseline": {
+        "rank1": 0.9781420765027322,
+        "top3": 0.994535519125683,
+        "MRR": 0.9877049180327869,
+        "median_rank": 1,
+        "units": 183,
+        "assignment_rank1": 0.9890710382513661
+      },
+      "constrained": {
+        "rank1": 0.9781420765027322,
+        "top3": 0.994535519125683,
+        "MRR": 0.9877049180327869,
+        "median_rank": 1,
+        "units": 183,
+        "assignment_rank1": 0.9890710382513661
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.0,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+          "truth": "WhxKEDEE",
+          "predicted": "p8gXHqnA",
+          "confirmed_number": null
+        },
+        {
+          "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+          "truth": "vN7cIkFq",
+          "predicted": "WjVDTkpK",
+          "confirmed_number": null
+        },
+        {
+          "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+          "truth": "0ABrmqye",
+          "predicted": "dIvO159A",
+          "confirmed_number": null
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "predicted": "UVnq6dH9",
+          "confirmed_number": null
+        }
+      ]
+    },
+    "candidate": {
+      "baseline": {
+        "rank1": 0.9617486338797814,
+        "top3": 0.994535519125683,
+        "MRR": 0.9792349726775955,
+        "median_rank": 1,
+        "units": 183,
+        "assignment_rank1": 0.9781420765027322
+      },
+      "constrained": {
+        "rank1": 0.9617486338797814,
+        "top3": 0.994535519125683,
+        "MRR": 0.9792349726775955,
+        "median_rank": 1,
+        "units": 183,
+        "assignment_rank1": 0.9781420765027322
+      },
+      "confirmed_tracklets": 0,
+      "confirmed_precision": null,
+      "effective_constraints": 0,
+      "soft_weight": 0.05,
+      "assignment_policy": "hungarian",
+      "errors": [
+        {
+          "game": "england_epl/2016-2017/2016-10-01 - 14-30 Swansea 1 - 2 Liverpool",
+          "truth": "WhxKEDEE",
+          "predicted": "p8gXHqnA",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+          "truth": "27fpNoQk",
+          "predicted": "n3VwNCjb",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+          "truth": "Gl85V5x3",
+          "predicted": "jDZdVBrL",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+          "truth": "jDZdVBrL",
+          "predicted": "ngjnWqzl",
+          "confirmed_number": null
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-12-20 - 22-00 Dortmund 1 - 1 FC Augsburg",
+          "truth": "n3VwNCjb",
+          "predicted": "27fpNoQk",
+          "confirmed_number": null
+        },
+        {
+          "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+          "truth": "0ABrmqye",
+          "predicted": "CpkrpxME",
+          "confirmed_number": null
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "predicted": "UVnq6dH9",
+          "confirmed_number": null
+        }
+      ]
+    }
+  },
+  "test_delta": {
+    "rank1": -0.016393442622950838,
+    "MRR": -0.00846994535519141,
+    "assignment_rank1": -0.010928961748633892
+  },
+  "paired_player_bootstrap": {
+    "rank1": {
+      "delta": -0.016393442622950838,
+      "ci95": [
+        -0.03858695652173917,
+        0.005434782608695676
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        -0.016393442622950838,
+        0.016393442622950838
+      ]
+    },
+    "MRR": {
+      "delta": -0.00846994535519141,
+      "ci95": [
+        -0.02280219780219772,
+        0.004098360655737654
+      ]
+    }
+  },
+  "paired_match_bootstrap": {
+    "rank1": {
+      "delta": -0.016393442622950838,
+      "ci95": [
+        -0.06283549187103891,
+        0.01630434782608703
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        -0.015544041450777257,
+        0.016129032258064502
+      ]
+    },
+    "MRR": {
+      "delta": -0.00846994535519141,
+      "ci95": [
+        -0.03518518518518521,
+        0.008877060439560464
+      ]
+    }
+  },
+  "assignment_player_bootstrap": {
+    "delta": -0.010928961748633892,
+    "ci95": [
+      -0.027472527472527486,
+      0.0
+    ]
+  },
+  "assignment_match_bootstrap": {
+    "delta": -0.010928961748633892,
+    "ci95": [
+      -0.032258064516129004,
+      0.0
+    ]
+  },
+  "accepted": false,
+  "decision": "Reject: the low-cost feature-only cue did not reproduce the image-JNR test gain.",
+  "caveats": [
+    "The test split has been reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

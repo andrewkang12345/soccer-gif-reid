@@ -1,0 +1,69 @@
+{
+  "selection": "Require stable per-frame JNR gates as well as tracklet and video outputs; reject low precision when its end-to-end gain is too small to justify numerical drift.",
+  "checkpoint": "weights/uncertainty_jnr_small.pt",
+  "microbenchmark": {
+    "device": "Apple MPS",
+    "images": 128,
+    "batch_size": 16,
+    "fp32_seconds": [0.5341469580016565, 0.5309882090004976],
+    "fp16_seconds": [0.4627882499989937, 0.46291920900694095],
+    "approximate_speedup": 1.1506,
+    "same_top1": 128,
+    "same_acceptance_gate": 128,
+    "maximum_score_difference": 0.0022665858268737793,
+    "maximum_uncertainty_difference": 0.002343475818634033
+  },
+  "full_prediction_comparison": {
+    "fp16_seconds_for_2491_images": 12.039880041993456,
+    "validation": {
+      "images": 1043,
+      "same_top1": 1019,
+      "same_default_gate": 1038,
+      "same_strict_gate": 1034,
+      "maximum_score_difference": 0.4689810574054718,
+      "maximum_uncertainty_difference": 0.4790351837873459
+    },
+    "test": {
+      "images": 1448,
+      "same_top1": 1402,
+      "same_default_gate": 1438,
+      "same_strict_gate": 1433,
+      "maximum_score_difference": 0.47115394473075867,
+      "maximum_uncertainty_difference": 0.25791603326797485
+    },
+    "tracklet_metrics": {
+      "validation_exactly_equal": {
+        "confirmed_tracklets": 84,
+        "confirmed_precision": 1.0,
+        "confirmed_coverage": 0.7241379310344828,
+        "number_constrained_rank1": 0.9568965517241379,
+        "number_constrained_MRR": 0.9770114942528736,
+        "number_constrained_assignment_rank1": 0.9827586206896551
+      },
+      "test_exactly_equal": {
+        "confirmed_tracklets": 125,
+        "confirmed_precision": 1.0,
+        "confirmed_coverage": 0.6830601092896175,
+        "number_constrained_rank1": 0.9672131147540983,
+        "number_constrained_MRR": 0.9778688524590163,
+        "number_constrained_assignment_rank1": 0.9781420765027322
+      }
+    }
+  },
+  "video": {
+    "frames_processed": 600,
+    "configuration": "distributional JNR with all four accepted video performance settings",
+    "fp32_jnr_fps": 7.306396928371357,
+    "fp16_jnr_fps": 7.345322111306918,
+    "fps_improvement": 0.005327548354841172,
+    "reid_crops_each": 813,
+    "jnr_crops_each": 673,
+    "all_58_track_displays_exactly_equal": true
+  },
+  "decision": "Reject JNR FP16. Although aggregate tracklet metrics and the 600-frame video output stayed unchanged, full-data per-frame number/gate decisions drifted and end-to-end video throughput improved by only 0.53%. Keep JNR in FP32.",
+  "caveats": [
+    "The 128-image microbenchmark understated the numerical instability visible across the full dataset.",
+    "The historical FP32 prediction cache and new FP16 run may also reflect library-level numerical differences, but that uncertainty strengthens the case for retaining FP32.",
+    "The same cached validation/test data and development clip have been reused for multiple ablations."
+  ]
+}

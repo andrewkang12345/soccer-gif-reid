@@ -1,0 +1,45 @@
+{
+  "question": "Can the 96x54 shot-change preview use OpenCV linear interpolation instead of expensive area averaging without changing cut boundaries on the shared recording?",
+  "implementation": {
+    "flag": "--fast-cut-detection",
+    "default": false,
+    "behavior": "Use INTER_LINEAR rather than INTER_AREA only for the 96x54 visual-difference preview. Detector input, tracking, crops, recognition, and saved frames are unchanged.",
+    "review_parity": "The same flag is available in review_tracks.py and is included in the tracking-settings fingerprint."
+  },
+  "cut_scan_1800_frames": {
+    "area_resize_seconds": 8.728854557994055,
+    "linear_resize_seconds": 0.07786941877566278,
+    "area_cut_frames": [10, 775],
+    "linear_cut_frames": [10, 775],
+    "threshold": 0.18,
+    "minimum_gap": 8
+  },
+  "full_pipeline": {
+    "vit_b16_600_frames": {
+      "area_fps": 25.96657725676248,
+      "linear_fps": 29.7016375830794,
+      "throughput_increase_percent": 14.38,
+      "semantic_prediction_payload_equal": true,
+      "mp4_sha256_equal": true
+    },
+    "vit_b32_600_frames": {
+      "area_fps": 33.53047670250279,
+      "linear_fps": 39.9588813121277,
+      "throughput_increase_percent": 19.17,
+      "semantic_prediction_payload_equal": true,
+      "mp4_sha256_equal": true
+    },
+    "vit_b32_1800_frames": {
+      "area_fps": 31.862176262314385,
+      "linear_fps": 35.64595719401585,
+      "throughput_increase_percent": 11.88,
+      "speedup_vs_original_10_08_fps": 3.54,
+      "semantic_prediction_payload_equal": true,
+      "track_payload_exactly_equal": true,
+      "mp4_sha256_equal": true,
+      "shared_cut_frames": [10, 775]
+    }
+  },
+  "caveat": "Interpolation can change visual-difference scores on a different video source. Keep the faster path opt-in and compare reported cut frames around edits before using it for a new recording.",
+  "decision": "Accept as an opt-in saved-video throughput setting for sources whose cut boundaries have been checked."
+}

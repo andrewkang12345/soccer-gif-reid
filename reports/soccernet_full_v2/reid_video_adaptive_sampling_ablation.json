@@ -1,0 +1,86 @@
+{
+  "selection": "Keep the existing ten-frame sampling until a track has both a displayed identity and, when number reading is enabled, a confirmed number. Test a twenty-frame interval only after that point and require every track's displayed-frame counts to match the baseline exactly.",
+  "video": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+  "frames_processed": 600,
+  "shared_configuration": {
+    "detector": "YOLO11s at 640 pixels and confidence 0.15",
+    "tracker": "botsort.yaml",
+    "base_sample_every": 10,
+    "number_reader": "uncertainty-JNR ViT-S",
+    "require_ocr_number": true,
+    "stop_number_reader_after_confirmation": true,
+    "device": "MPS"
+  },
+  "uniform_fifteen_frame_followup": {
+    "processing_fps": 7.6028264135897565,
+    "baseline_processing_fps": 5.923875896737163,
+    "clear_known_correct_frames": 1906,
+    "baseline_clear_known_correct_frames": 2056,
+    "clear_known_total_frames": 2931,
+    "correct_rate": 0.6502900034118049,
+    "baseline_correct_rate": 0.701467076083248,
+    "wrong_frames": 0,
+    "decision": "Reject: the 28.3% throughput gain costs 5.12 percentage points of correct displayed-frame coverage."
+  },
+  "hard_vote": {
+    "baseline": {
+      "processing_fps": 5.923875896737163,
+      "reid_crops": 1006
+    },
+    "named_sample_every_20": {
+      "processing_fps": 6.426869412795216,
+      "reid_crops": 886,
+      "reid_skipped_crops": 120
+    },
+    "reid_crop_reduction": 0.11928429423459241,
+    "fps_improvement": 0.0849095296434381,
+    "all_58_track_displays_exactly_equal": true,
+    "duplicate_name_diagnostics_equal": true
+  },
+  "distributional_confirmation": {
+    "jnr_soft_confirm_margin": 0.95,
+    "baseline": {
+      "processing_fps": 5.912805029583401,
+      "reid_crops": 1006
+    },
+    "named_sample_every_20": {
+      "processing_fps": 6.479480804734107,
+      "reid_crops": 876,
+      "reid_skipped_crops": 130
+    },
+    "reid_crop_reduction": 0.12922465208747513,
+    "fps_improvement": 0.095838738520122,
+    "all_58_track_displays_exactly_equal": true,
+    "duplicate_name_diagnostics_equal": true
+  },
+  "aggressive_thirty_frame_followup": {
+    "configuration": "All six accepted video optimizations, changing only named-sample-every from 20 to 30",
+    "hard_vote": {
+      "named_sample_every_20_processing_fps": 7.580439825361991,
+      "named_sample_every_30_processing_fps": 7.762808992823467,
+      "named_sample_every_20_reid_crops": 805,
+      "named_sample_every_30_reid_crops": 770,
+      "incremental_fps_improvement": 0.02405786097678919,
+      "incremental_reid_crop_reduction": 0.043478260869565216,
+      "improvement_over_original_unoptimized_run": 0.3291431686898174,
+      "all_58_track_displays_exactly_equal": true
+    },
+    "distributional_confirmation": {
+      "named_sample_every_20_processing_fps": 7.660241891075142,
+      "named_sample_every_30_processing_fps": 7.853258376925347,
+      "named_sample_every_20_reid_crops": 790,
+      "named_sample_every_30_reid_crops": 757,
+      "incremental_fps_improvement": 0.02519717896573037,
+      "incremental_reid_crop_reduction": 0.04177215189873418,
+      "improvement_over_original_unoptimized_run": 0.34340165905913733,
+      "all_58_track_displays_exactly_equal": true
+    }
+  },
+  "decision": "Keep --named-sample-every 20 as the conservative opt-in recommendation. Thirty frames is an aggressive throughput option: on top of the other accepted settings it removed another 4.2-4.3% of ReID evaluations and added 2.4-2.5% throughput without changing any displayed track output, but it can detect a within-team tracker switch later.",
+  "caveats": [
+    "Each timing is one MPS run; crop counts and exact output comparisons are stronger evidence than wall-clock differences.",
+    "The same development clip has been reused for multiple ablations.",
+    "A coarser post-confirmation interval can detect a later tracker identity switch less quickly, so the option remains disabled by default.",
+    "The ten clear tracks are a deliberately easy reviewed subset and do not measure detector recall."
+  ]
+}

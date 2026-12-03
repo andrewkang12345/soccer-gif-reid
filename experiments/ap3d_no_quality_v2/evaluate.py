@@ -73,6 +73,10 @@ class Validation:
 
 def load_model(checkpoint, device):
     p = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    if p.get("format_version") == 1:
+        from soccer_gif_reid.model import from_payload
+
+        return from_payload(p, device)
     kind = p["kind"]
     if p.get("format") not in {"mupnit-native-quality-v2", "mupnit-native-quality-v3"}:
         raise ValueError("Unsupported checkpoint")

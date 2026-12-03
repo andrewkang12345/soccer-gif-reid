@@ -9,7 +9,7 @@ from pathlib import Path
 import cv2
 from PIL import Image, ImageDraw
 
-from .demo_video import ShotCutDetector, reset_tracker
+from .demo_video import ShotCutDetector, tracked_frame_results, tracking_settings
 from soccer_gif_reid.common import digest_file
 
 
@@ -72,24 +72,18 @@ def export(args):
     crops_dir = args.output / "crops"
     crops_dir.mkdir(exist_ok=True)
     tracks = defaultdict(lambda: {"first": None, "last": None, "frames": 0, "samples": []})
-    cut_detector = ShotCutDetector()
+    cut_detector = ShotCutDetector(
+        args.cut_threshold, args.cut_min_gap,
+        getattr(args, "fast_cut_detection", False))
     shot_index = 0
     frame_index = 0
     try:
-        while args.max_frames == 0 or frame_index < args.max_frames:
-            ok, frame = capture.read()
-            if not ok:
-                break
-            if cut_detector.update(frame, frame_index):
-                reset_tracker(detector)
+        for frame, shot_cut, tracked_rows in tracked_frame_results(
+                capture, detector, args, cut_detector):
+            if shot_cut:
                 shot_index += 1
-            result = detector.track(frame, persist=True, tracker="bytetrack.yaml",
-                                    classes=[0], conf=0.15, imgsz=640,
-                                    device=args.device, verbose=False)[0]
-            boxes = result.boxes
-            if boxes is not None and boxes.id is not None:
-                for coordinates, track_id in zip(boxes.xyxy.int().cpu().tolist(),
-                                                  boxes.id.int().cpu().tolist()):
+            if tracked_rows:
+                for coordinates, track_id in tracked_rows:
                     x1, y1, x2, y2 = coordinates
                     x1, y1 = max(0, x1), max(0, y1)
                     x2, y2 = min(frame.shape[1], x2), min(frame.shape[0], y2)
@@ -149,6 +143,7 @@ def export(args):
         "video_sha256": digest_file(args.video), "frames_processed": frame_index,
         "detected_tracks": len(tracks), "exported_tracks": len(rows),
         "max_tracks": args.max_tracks, "min_crop_side": args.min_crop_side,
+        "tracking_settings": tracking_settings(args),
     }, indent=2) + "\n", encoding="utf-8")
     print(f"Exported {len(rows)} tracks from {frame_index} frames to {args.output}")
 
@@ -159,6 +154,15 @@ def main():
     parser.add_argument("--detector", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--tracker", default="botsort.yaml")
+    parser.add_argument("--person-class", type=int, default=0)
+    parser.add_argument("--conf", type=float, default=0.15)
+    parser.add_argument("--imgsz", type=int, default=640)
+    parser.add_argument("--detector-batch-size", type=int, default=1)
+    parser.add_argument("--cut-threshold", type=float, default=0.18)
+    parser.add_argument("--cut-min-gap", type=int, default=8)
+    parser.add_argument("--no-cut-detection", action="store_true")
+    parser.add_argument("--fast-cut-detection", action="store_true")
     parser.add_argument("--max-frames", type=int, default=360)
     parser.add_argument("--max-tracks", type=int, default=40)
     parser.add_argument("--sample-every", type=int, default=6)
@@ -166,8 +170,13 @@ def main():
     args = parser.parse_args()
     if not args.video.is_file() or not args.detector.is_file():
         parser.error("Video and detector weights must exist")
-    if args.max_frames < 0 or args.max_tracks < 0 or args.sample_every < 1 or args.min_crop_side < 1:
+    if (args.max_frames < 0 or args.max_tracks < 0 or args.sample_every < 1 or
+            args.min_crop_side < 1 or args.detector_batch_size < 1):
         parser.error("Frame count must be nonnegative; other limits must be positive")
+    if not 0 <= args.conf <= 1 or args.imgsz < 1 or args.person_class < 0:
+        parser.error("Confidence must be in [0, 1]; image size must be positive")
+    if not 0 < args.cut_threshold <= 1 or args.cut_min_gap < 1:
+        parser.error("Cut threshold must be in (0, 1] and minimum gap must be positive")
     export(args)
 
 

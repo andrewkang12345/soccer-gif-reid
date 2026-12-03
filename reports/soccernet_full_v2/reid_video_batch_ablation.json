@@ -1,0 +1,72 @@
+{
+  "selection": "Compare MPS FP16 ReID batches 8, 16, and 32 on the same 128 crops, then require paired hard-vote and distributional video outputs to remain exactly unchanged before recommending the fastest batch.",
+  "checkpoint": "runs/soccernet_full_v8/best.pt",
+  "microbenchmark": {
+    "device": "Apple MPS",
+    "images": 128,
+    "precision": "FP16 autocast",
+    "batch_8_seconds": [7.4098302089987556, 7.422766874995432],
+    "batch_16_seconds": [7.172867708999547, 7.175694334000582],
+    "batch_32_seconds": [7.060268083005212, 7.0700381670030765],
+    "batch_32_speedup_vs_8": 1.0497,
+    "batch_16_vs_8_embedding_cosine_mean": 1.0,
+    "batch_32_vs_8_embedding_cosine_mean": 1.0,
+    "maximum_normalized_element_difference": 0.000007055699825286865
+  },
+  "video": {
+    "frames_processed": 600,
+    "shared_configuration": {
+      "detector": "YOLO11s at 640 pixels and confidence 0.15",
+      "tracker": "botsort.yaml",
+      "reid_mps_fp16": true,
+      "sample_every": 10,
+      "named_sample_every": 20,
+      "min_crop_side": 60,
+      "stop_number_reader_after_confirmation": true,
+      "require_ocr_number": true
+    },
+    "hard_vote": {
+      "batch_8_fps": 7.285637061026724,
+      "batch_32_fps": 7.480623191133685,
+      "fps_improvement": 0.026763085845986856,
+      "reid_crops_each": 823,
+      "jnr_crops_each": 690,
+      "all_58_track_displays_exactly_equal": true,
+      "combined_fps_improvement_vs_unoptimized": 0.2808274970091189
+    },
+    "distributional_confirmation": {
+      "jnr_soft_confirm_margin": 0.95,
+      "batch_8_fps": 7.306396928371357,
+      "batch_32_fps": 7.4948317982059685,
+      "fps_improvement": 0.025790395961503565,
+      "reid_crops_each": 813,
+      "jnr_crops_each": 673,
+      "all_58_track_displays_exactly_equal": true,
+      "combined_fps_improvement_vs_unoptimized": 0.28208814594243004
+    }
+  },
+  "torch_compile_followup": {
+    "configuration": "MPS FP16, dynamic batches, batch size 32, distributional JNR",
+    "eager_loop_fps": 7.537226783093861,
+    "compiled_loop_fps": 7.614136786918264,
+    "loop_fps_improvement": 0.010204018803960269,
+    "eager_full_command_seconds": 84.85,
+    "compiled_full_command_seconds": 95.06,
+    "full_command_time_change": 0.12033000000000005,
+    "all_58_track_displays_exactly_equal": true,
+    "decision": "Reject: dynamic compilation adds startup cost and makes the complete 600-frame command about 12% slower despite a 1% faster measured loop."
+  },
+  "cross_frame_batching_followup": {
+    "configuration": "MPS FP16, batch size 32, repeated roster images after warmup",
+    "two_sequential_15_crop_calls_median_seconds": 1.7330942089974997,
+    "one_30_crop_call_median_seconds": 1.7068179999987478,
+    "reid_time_reduction": 0.015161442962729144,
+    "decision": "Reject: merging two sampled frames saves only 1.5% of ReID time and less than 1% end to end, while requiring delayed evidence and output buffering."
+  },
+  "decision": "Recommend --reid-batch-size 32 as an opt-in companion to MPS FP16 ReID. It adds 2.6-2.7% end-to-end throughput with identical crop counts and displayed outputs; all five accepted video settings together are 28.1-28.2% faster than the unoptimized runs.",
+  "caveats": [
+    "Each video timing is one MPS run, so the small wall-clock gain should be rechecked on other hardware.",
+    "Larger batches increase peak memory and may not be optimal on smaller accelerators.",
+    "The same development clip has been reused for multiple ablations."
+  ]
+}

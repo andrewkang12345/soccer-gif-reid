@@ -1,0 +1,28 @@
+{
+  "policy": "For each match, initialize rank_many with one sequential tracklet, then combine the next two frames of every active tracklet into one model batch. Each tracklet keeps the validation-selected three-check stopping rule.",
+  "settings": {
+    "batch_size": 2,
+    "stable_checks": 3,
+    "min_margin": 0.0
+  },
+  "sequential": {
+    "seconds": 70.436015416999,
+    "processed_frames": 954,
+    "maximum_feature_difference_vs_cache": 5.21540641784668e-08
+  },
+  "round_batched": {
+    "seconds": 66.46647329100233,
+    "processed_frames": 954,
+    "maximum_feature_difference_vs_cache": 1.4901161193847656e-07
+  },
+  "same_processed_paths": true,
+  "maximum_pooled_score_difference": 5.364418029785156e-07,
+  "top1_mismatches": 0,
+  "speedup": 1.059722472540664,
+  "time_saved_fraction": 0.05635671044842583,
+  "caveats": [
+    "One warmed MPS ReID-stage run; this is not end-to-end latency.",
+    "Ground-truth player-match groups stand in for rank_many calls sharing one roster.",
+    "The test split was reused during project development."
+  ]
+}

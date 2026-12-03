@@ -39,10 +39,10 @@ class NumberAdapter(nn.Module):
 
 
 class ReIDModel(nn.Module):
-    def __init__(self, visual, numbers=False):
+    def __init__(self, visual, numbers=False, input_dim=768):
         super().__init__()
         self.visual = visual.float()
-        self.projection = ProjectionModel()
+        self.projection = ProjectionModel(input_dim=input_dim)
         self.number_adapter = NumberAdapter() if numbers else None
         self.unfrozen_blocks = 0
         self.set_trainable_blocks(0)
@@ -87,15 +87,32 @@ def build_model(device="cpu", cache_dir=None, numbers=False):
     return ReIDModel(base.visual, numbers=numbers).to(device)
 
 
-def from_checkpoint(path, device="cpu"):
-    # Self-contained visual weights: inference requires no network or CLIP download.
+def from_payload(payload, device="cpu"):
+    """Build a supported self-contained CLIP image checkpoint payload."""
     from clip.model import VisionTransformer
-    payload = torch.load(path, map_location="cpu", weights_only=True)
-    if payload.get("format_version") != 1 or payload.get("architecture") != "GIF-CLIP-ViT-L14-Proj":
+    if payload.get("format_version") != 1:
         raise ValueError("Unsupported checkpoint architecture/format")
     if payload.get("preprocess") != "letterbox_clip_224_v1":
         raise ValueError("Unsupported checkpoint preprocessing")
-    visual = VisionTransformer(224, 14, 1024, 24, 16, 768)
-    model = ReIDModel(visual, numbers="number_adapter.map.weight" in payload["model"])
+    architecture = payload.get("architecture")
+    if architecture == "GIF-CLIP-ViT-L14-Proj":
+        visual = VisionTransformer(224, 14, 1024, 24, 16, 768)
+        input_dim = 768
+    elif architecture == "GIF-CLIP-ViT-B16-Proj":
+        visual = VisionTransformer(224, 16, 768, 12, 12, 512)
+        input_dim = 512
+    elif architecture == "GIF-CLIP-ViT-B32-Proj":
+        visual = VisionTransformer(224, 32, 768, 12, 12, 512)
+        input_dim = 512
+    else:
+        raise ValueError("Unsupported checkpoint architecture/format")
+    model = ReIDModel(
+        visual, numbers="number_adapter.map.weight" in payload["model"], input_dim=input_dim)
     model.load_state_dict(payload["model"], strict=True)
     return model.to(device).eval(), payload
+
+
+def from_checkpoint(path, device="cpu"):
+    # Self-contained visual weights: inference requires no network or CLIP download.
+    payload = torch.load(path, map_location="cpu", weights_only=True)
+    return from_payload(payload, device)

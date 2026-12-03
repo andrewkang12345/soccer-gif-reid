@@ -1,0 +1,204 @@
+{
+  "question": "Does refreshing self-seeded kit prototypes until top-1 labels stabilize improve the one-pass validation-selected team-color policy?",
+  "selection": "The existing validation-selected weight 0.1 is frozen. Iteration is accepted only if validation assignment Rank-1 does not fall and no batch cycles; test is then scored once. Five is a safety cap; refinement stops as soon as top-1 labels stabilize.",
+  "checkpoint": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/best.pt",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "weight": 0.1,
+  "maximum_iterations": 5,
+  "validation": {
+    "one_pass": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "iterative": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 14,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    }
+  },
+  "test": {
+    "one_pass": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.994535519125683,
+      "MRR": 0.9795081967213115,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "seeded_teams": 25,
+      "seeded_tracklets": 177,
+      "described_tracklets": 177,
+      "errors": [
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "assigned": "UVnq6dH9",
+          "truth_team": "AS Roma",
+          "assigned_team": "Atalanta"
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "UVnq6dH9",
+          "assigned": "6NtwHZ7F",
+          "truth_team": "Atalanta",
+          "assigned_team": "AS Roma"
+        }
+      ]
+    },
+    "iterative": {
+      "rank1": 0.9672131147540983,
+      "top3": 0.994535519125683,
+      "MRR": 0.98224043715847,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "seeded_teams": 25,
+      "seeded_tracklets": 177,
+      "described_tracklets": 177,
+      "max_refinement_iterations": 5,
+      "refinement_rounds": 19,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "errors": [
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "assigned": "UVnq6dH9",
+          "truth_team": "AS Roma",
+          "assigned_team": "Atalanta"
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "UVnq6dH9",
+          "assigned": "6NtwHZ7F",
+          "truth_team": "Atalanta",
+          "assigned_team": "AS Roma"
+        }
+      ]
+    },
+    "rank1_delta": 0.005464480874316946,
+    "MRR_delta": 0.002732240437158473,
+    "assignment_rank1_delta": 0.0
+  },
+  "paired_player_bootstrap": {
+    "rank1": {
+      "delta": 0.005464480874316946,
+      "ci95": [
+        0.0,
+        0.016483516483516536
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "MRR": {
+      "delta": 0.002732240437158473,
+      "ci95": [
+        0.0,
+        0.008241758241758323
+      ]
+    }
+  },
+  "paired_match_bootstrap": {
+    "rank1": {
+      "delta": 0.005464480874316946,
+      "ci95": [
+        0.0,
+        0.015957446808510634
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "MRR": {
+      "delta": 0.002732240437158473,
+      "ci95": [
+        0.0,
+        0.007978723404255317
+      ]
+    }
+  },
+  "assignment_clustered_intervals": {
+    "players": {
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "clusters": 182
+    },
+    "games": {
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "clusters": 12
+    }
+  },
+  "decision": "Use iterative self-seeded team-color refinement for accuracy-oriented complete tracklet ranking. It improves test matrix Rank-1 and MRR without changing validation metrics or final test assignment accuracy. Do not claim an assignment gain.",
+  "caveats": [
+    "The measured Rank-1 gain is one tracklet out of 183 and its clustered interval includes zero.",
+    "Final Hungarian assignment remains 98.91%; the last two cross-team errors are unchanged.",
+    "This is valid only for verified complete tracklets with at most one tracklet per identity.",
+    "Ground-truth player-match groups are not tracker-generated tracklets.",
+    "The test split has been reused during project development."
+  ]
+}

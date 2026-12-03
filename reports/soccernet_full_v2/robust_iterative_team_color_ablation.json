@@ -1,0 +1,239 @@
+{
+  "question": "Does the already-selected robust medoid filter remain useful after adding iterative self-seeded team-color refinement?",
+  "selection": "No parameters are selected here. The previously train/validation-selected 0.35 similarity threshold and 0.7 keep fraction are frozen before this test.",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "recipe": {
+    "robust_similarity_threshold": 0.35,
+    "robust_keep_fraction": 0.7,
+    "factorized_photo_weight": 0.3,
+    "score_pool_temperature": 10,
+    "self_seeded_team_color_weight": 0.1,
+    "self_seeded_team_color_iterations": 5
+  },
+  "seeds": 20,
+  "splits": {
+    "val": {
+      "0.0": {
+        "baseline": {
+          "rank1": 0.9655172413793103,
+          "MRR": 0.9827586206896551,
+          "assignment_rank1": 0.9827586206896551,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 1.1102230246251565e-16,
+          "assignment_seed_std": 0.0
+        },
+        "robust": {
+          "rank1": 0.9655172413793103,
+          "MRR": 0.9827586206896551,
+          "assignment_rank1": 0.9827586206896551,
+          "trigger_rate": 0.0689655172413793,
+          "rank1_seed_std": 1.1102230246251565e-16,
+          "assignment_seed_std": 0.0
+        },
+        "rank1_delta": 0.0,
+        "MRR_delta": 0.0,
+        "assignment_rank1_delta": 0.0
+      },
+      "0.1": {
+        "baseline": {
+          "rank1": 0.909051724137931,
+          "MRR": 0.9517025862068967,
+          "assignment_rank1": 0.9219827586206897,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.025496700726155605,
+          "assignment_seed_std": 0.02475729393236962
+        },
+        "robust": {
+          "rank1": 0.9168103448275863,
+          "MRR": 0.9553232758620691,
+          "assignment_rank1": 0.9314655172413794,
+          "trigger_rate": 0.3258620689655172,
+          "rank1_seed_std": 0.026186896860489722,
+          "assignment_seed_std": 0.022722509229477918
+        },
+        "rank1_delta": 0.007758620689655271,
+        "MRR_delta": 0.003620689655172371,
+        "assignment_rank1_delta": 0.009482758620689702
+      },
+      "0.2": {
+        "baseline": {
+          "rank1": 0.9030172413793103,
+          "MRR": 0.9477093596059113,
+          "assignment_rank1": 0.9133620689655173,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.023589048780193318,
+          "assignment_seed_std": 0.028523281476837425
+        },
+        "robust": {
+          "rank1": 0.9228448275862069,
+          "MRR": 0.9580285303776683,
+          "assignment_rank1": 0.9297413793103446,
+          "trigger_rate": 0.4107758620689655,
+          "rank1_seed_std": 0.021889592975163137,
+          "assignment_seed_std": 0.028103316056384556
+        },
+        "rank1_delta": 0.01982758620689662,
+        "MRR_delta": 0.010319170771757036,
+        "assignment_rank1_delta": 0.016379310344827314
+      },
+      "0.3": {
+        "baseline": {
+          "rank1": 0.8762931034482758,
+          "MRR": 0.9329135878489329,
+          "assignment_rank1": 0.8905172413793103,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.02252541832836884,
+          "assignment_seed_std": 0.028343590039264836
+        },
+        "robust": {
+          "rank1": 0.9047413793103448,
+          "MRR": 0.9478591954022988,
+          "assignment_rank1": 0.9120689655172415,
+          "trigger_rate": 0.4961206896551723,
+          "rank1_seed_std": 0.027864304067058594,
+          "assignment_seed_std": 0.03713906763541037
+        },
+        "rank1_delta": 0.028448275862068995,
+        "MRR_delta": 0.014945607553365936,
+        "assignment_rank1_delta": 0.02155172413793116
+      },
+      "0.4": {
+        "baseline": {
+          "rank1": 0.8517241379310345,
+          "MRR": 0.9163300492610837,
+          "assignment_rank1": 0.8663793103448276,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.03220955464184381,
+          "assignment_seed_std": 0.03208240356194551
+        },
+        "robust": {
+          "rank1": 0.8741379310344829,
+          "MRR": 0.9290359879584018,
+          "assignment_rank1": 0.8853448275862069,
+          "trigger_rate": 0.5629310344827587,
+          "rank1_seed_std": 0.025339549063274267,
+          "assignment_seed_std": 0.03758660233895111
+        },
+        "rank1_delta": 0.022413793103448376,
+        "MRR_delta": 0.012705938697318064,
+        "assignment_rank1_delta": 0.018965517241379293
+      }
+    },
+    "test": {
+      "0.0": {
+        "baseline": {
+          "rank1": 0.9672131147540984,
+          "MRR": 0.98224043715847,
+          "assignment_rank1": 0.9890710382513663,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 1.1102230246251565e-16,
+          "assignment_seed_std": 2.220446049250313e-16
+        },
+        "robust": {
+          "rank1": 0.9672131147540984,
+          "MRR": 0.98224043715847,
+          "assignment_rank1": 0.9890710382513663,
+          "trigger_rate": 0.027322404371584695,
+          "rank1_seed_std": 1.1102230246251565e-16,
+          "assignment_seed_std": 2.220446049250313e-16
+        },
+        "rank1_delta": 0.0,
+        "MRR_delta": 0.0,
+        "assignment_rank1_delta": 0.0
+      },
+      "0.1": {
+        "baseline": {
+          "rank1": 0.9218579234972678,
+          "MRR": 0.9549467745369384,
+          "assignment_rank1": 0.9437158469945356,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.013171552779446953,
+          "assignment_seed_std": 0.02575272495726377
+        },
+        "robust": {
+          "rank1": 0.928688524590164,
+          "MRR": 0.95868950039032,
+          "assignment_rank1": 0.9508196721311475,
+          "trigger_rate": 0.2713114754098361,
+          "rank1_seed_std": 0.01588228593369793,
+          "assignment_seed_std": 0.023376229110609204
+        },
+        "rank1_delta": 0.006830601092896238,
+        "MRR_delta": 0.0037427258533815344,
+        "assignment_rank1_delta": 0.0071038251366118965
+      },
+      "0.2": {
+        "baseline": {
+          "rank1": 0.906830601092896,
+          "MRR": 0.9463257871454595,
+          "assignment_rank1": 0.9240437158469946,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.019889134027490075,
+          "assignment_seed_std": 0.028018456269495676
+        },
+        "robust": {
+          "rank1": 0.9144808743169399,
+          "MRR": 0.9512389409315638,
+          "assignment_rank1": 0.9330601092896174,
+          "trigger_rate": 0.3644808743169399,
+          "rank1_seed_std": 0.014892590245805092,
+          "assignment_seed_std": 0.02150500609414468
+        },
+        "rank1_delta": 0.00765027322404388,
+        "MRR_delta": 0.004913153786104352,
+        "assignment_rank1_delta": 0.009016393442622728
+      },
+      "0.3": {
+        "baseline": {
+          "rank1": 0.8882513661202186,
+          "MRR": 0.935051392141556,
+          "assignment_rank1": 0.9150273224043716,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.016161843083246197,
+          "assignment_seed_std": 0.025424521286741626
+        },
+        "robust": {
+          "rank1": 0.9057377049180326,
+          "MRR": 0.9457945181715672,
+          "assignment_rank1": 0.9221311475409836,
+          "trigger_rate": 0.4456284153005464,
+          "rank1_seed_std": 0.016290661405206405,
+          "assignment_seed_std": 0.023175777552730332
+        },
+        "rank1_delta": 0.017486338797814027,
+        "MRR_delta": 0.010743126030011263,
+        "assignment_rank1_delta": 0.0071038251366120075
+      },
+      "0.4": {
+        "baseline": {
+          "rank1": 0.8595628415300546,
+          "MRR": 0.9160087900866589,
+          "assignment_rank1": 0.8882513661202186,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.0201594172084117,
+          "assignment_seed_std": 0.030003682575295183
+        },
+        "robust": {
+          "rank1": 0.8898907103825137,
+          "MRR": 0.9334094851717802,
+          "assignment_rank1": 0.8956284153005465,
+          "trigger_rate": 0.5117486338797816,
+          "rank1_seed_std": 0.01623557870682579,
+          "assignment_seed_std": 0.02642798314610657
+        },
+        "rank1_delta": 0.030327868852459083,
+        "MRR_delta": 0.01740069508512132,
+        "assignment_rank1_delta": 0.007377049180327888
+      }
+    }
+  },
+  "clean_non_regression": true,
+  "decision": "Use robust tracklet filtering together with iterative team-color refinement when mixed-player tracklets are plausible: it preserves clean validation/test metrics and improves synthetic identity-switch robustness.",
+  "caveats": [
+    "Contamination is synthetic and uses labelled same-match players.",
+    "Ground-truth player-match groups are not tracker-generated tracklets.",
+    "The test split has been reused during project development.",
+    "The robust filter remains opt-in until checked on manually labelled tracker switches."
+  ]
+}

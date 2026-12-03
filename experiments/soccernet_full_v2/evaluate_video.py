@@ -14,6 +14,10 @@ def evaluate(labels_path, predictions_path, metadata_path, roster_names=None):
         raise ValueError("Review and predictions refer to different videos")
     if predictions["frames_processed"] != metadata["frames_processed"]:
         raise ValueError("Review and predictions used different frame ranges")
+    if (predictions.get("tracking_settings") is not None and
+            metadata.get("tracking_settings") is not None and
+            predictions["tracking_settings"] != metadata["tracking_settings"]):
+        raise ValueError("Review and predictions used different tracking settings")
     if metadata["max_tracks"] != 0 or metadata["exported_tracks"] != metadata["detected_tracks"]:
         raise ValueError("Review must export every detected track; use --max-tracks 0 --min-crop-side 1")
 
@@ -77,6 +81,7 @@ def evaluate(labels_path, predictions_path, metadata_path, roster_names=None):
         "video_sha256": predictions["video_sha256"],
         "frames_processed": predictions["frames_processed"],
         "processing_fps": predictions["processing_fps"],
+        "tracking_settings": predictions.get("tracking_settings"),
         "reviewed_tracks": len(rows),
         "mixed_identity_tracks": mixed_tracks,
         "unclear_tracks": unclear_tracks,

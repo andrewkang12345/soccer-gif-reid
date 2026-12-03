@@ -1,0 +1,244 @@
+{
+  "question": "Can CLIP ViT-B/16 replace ViT-L/14 as a materially faster video ReID backbone without introducing an observed end-to-end naming regression?",
+  "training": {
+    "script": "experiments/soccernet_full_v2/compare_clip_vitb16.py",
+    "encoder": "OpenAI CLIP ViT-B/16",
+    "source_checkpoint_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+    "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+    "head_training": "The same deterministic 30 epoch x 500 step soccer projection-head recipe used by the DINOv2 and ResNet-50 comparisons.",
+    "selected_epoch": 11,
+    "validation": {
+      "rank1": 0.09012464046021093,
+      "mAP": 0.12150098827739099
+    }
+  },
+  "independent_test": {
+    "clip_vit_l14_selected": {
+      "rank1": 0.07803867403314917,
+      "mAP": 0.08959516075967319
+    },
+    "clip_vit_b16_frozen": {
+      "rank1": 0.031767955801104975,
+      "mAP": 0.03874628632564427
+    },
+    "clip_vit_b16_soccer_projection": {
+      "rank1": 0.06422651933701658,
+      "mAP": 0.0681940588915746,
+      "rank1_change_points_vs_l14": -1.3812,
+      "mAP_change_points_vs_l14": -2.1401
+    }
+  },
+  "mps_fp16_128_crop_benchmark": {
+    "batch_size_32": {
+      "clip_vit_l14_crops_per_second": 18.216107072243563,
+      "clip_vit_b16_crops_per_second": 78.58361385531605,
+      "speedup": 4.313963106588031
+    },
+    "clip_vit_b16_peak_crops_per_second": 80.12194393616902,
+    "clip_vit_l14_peak_crops_per_second": 18.40165972620278
+  },
+  "video": {
+    "source": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+    "shared_configuration": [
+      "YOLO11s at 640 pixels and confidence 0.15",
+      "configs/botsort_no_gmc.yaml",
+      "hard-vote JNR with --require-ocr-number",
+      "--reid-mps-fp16 --reid-batch-size 32",
+      "--sample-every 10 --named-sample-every 30",
+      "--min-crop-side 60 --named-min-crop-side 80",
+      "--stop-number-reader-after-confirmation",
+      "--video-writer ffmpeg-x264"
+    ],
+    "600_frames": {
+      "clip_vit_l14": {
+        "processing_fps": 9.49746,
+        "wall_seconds": 68.42
+      },
+      "clip_vit_b16_default_margin": {
+        "processing_fps": 19.522426804890657,
+        "wall_seconds": 33.75
+      },
+      "throughput_increase_percent": 105.55,
+      "wall_time_reduction_percent": 50.67
+    },
+    "1800_frames": {
+      "clip_vit_l14_margin_0_05": {
+        "processing_fps": 11.78844,
+        "wall_seconds": 157.88,
+        "named_tracks": 30
+      },
+      "clip_vit_b16_margin_0_05": {
+        "processing_fps": 22.459012407633313,
+        "wall_seconds": 82.93,
+        "named_tracks": 32
+      },
+      "clip_vit_b16_margin_0_15": {
+        "processing_fps": 22.375453876731275,
+        "wall_seconds": 83.36,
+        "named_tracks": 31,
+        "raw_duplicate_name_frames": 0,
+        "displayed_duplicate_name_frames": 0
+      },
+      "safe_profile_throughput_increase_percent_vs_l14": 89.81,
+      "safe_profile_wall_time_reduction_percent_vs_l14": 47.2
+    }
+  },
+  "review": {
+    "frozen_34_clear_tracks": "The safe ViT-B/16 profile differs from the default-margin ViT-B/16 run on only one unscored mixed track, so the frozen clear-track score remains 3,342 correct, 2,714 unnamed, zero wrong known-player frames, and zero false-named off-roster frames.",
+    "additional_mixed_track": {
+      "key": "shot 1, track 151, frames 490-774",
+      "manual_observation": "The tracker ID contains a City player during the celebration and is not a safe Gabriel identity track.",
+      "clip_vit_l14_margin_0_05": {
+        "Unknown": 252,
+        "Gabriel Magalhaes": 25
+      },
+      "clip_vit_b16_margin_0_05": {
+        "Unknown": 140,
+        "Gabriel Magalhaes": 137
+      },
+      "clip_vit_b16_margin_0_10": {
+        "Unknown": 140,
+        "Gabriel Magalhaes": 137
+      },
+      "clip_vit_b16_margin_0_15": {
+        "Unknown": 277
+      }
+    },
+    "preserved_correct_unscored_tracks": [
+      "shot 1 track 113 retained 143 Enzo Fernandez frames",
+      "shot 2 track 341 retained 145 Enzo Fernandez frames"
+    ],
+    "all_track_diff_at_margin_0_15": "Only shot 1 track 151 changed relative to the default-margin ViT-B/16 run."
+  },
+  "runtime_followups": {
+    "yolo11n_600_frames": {
+      "yolo11s_processing_fps": 19.522426804890657,
+      "yolo11n_processing_fps": 23.088661330138805,
+      "throughput_increase_percent": 18.27,
+      "wall_time_reduction_percent": 14.76,
+      "yolo11s_tracks": 57,
+      "yolo11n_tracks": 70,
+      "yolo11s_named_tracks": 13,
+      "yolo11n_named_tracks": 11,
+      "yolo11n_duplicate_name_frames": 294,
+      "decision": "Reject for the selected profile. YOLO11n is faster, but it fragments the short run into 13 more tracks, confirms two fewer identities, and introduces 294 duplicate-name frames. It remains only a coverage-reducing lightweight detector option."
+    },
+    "pytorch_mps_fast_math_600_frames": {
+      "standard_processing_fps_runs": [
+        19.522426804890657,
+        19.915991856850862
+      ],
+      "fast_math_processing_fps_runs": [
+        19.797259890949434,
+        19.87105048869906
+      ],
+      "median_throughput_increase_percent": 0.58,
+      "standard_wall_seconds_runs": [
+        33.75,
+        32.93
+      ],
+      "fast_math_wall_seconds_runs": [
+        33.12,
+        33.04
+      ],
+      "median_wall_time_reduction_percent": 0.78,
+      "all_track_displays_equal": true,
+      "decision": "Reject: paired output is stable, but the sub-one-percent median gain is noise-scale and does not justify a process-wide numerical mode."
+    },
+    "opencv_decode_only": {
+      "600_frame_median_seconds": 0.9831,
+      "1800_frame_median_seconds": 2.8744,
+      "decision": "Do not add threaded prefetch. Decode is only about 3.5% of the 83-second command even before overlap, so the maximum possible gain is small relative to the added lifecycle complexity."
+    },
+    "cross_frame_reid_batching": {
+      "real_sample_frames": 59,
+      "crops": 923,
+      "mean_crops_per_frame": 15.64406779661017,
+      "one_sample_frame_per_call_seconds": 12.635283250012435,
+      "two_sample_frames_per_call_seconds": 12.385798999996041,
+      "three_sample_frames_per_call_seconds": 12.396035083002062,
+      "four_sample_frames_per_call_seconds": 12.378173791003064,
+      "best_stage_time_reduction_percent": 2.03,
+      "maximum_embedding_absolute_difference": 4.163011908531189e-05,
+      "decision": "Reject temporal lookahead batching. The roughly 2% ReID-stage saving is too small to justify speculative crops, delayed rendering, and batch-shape numerical drift."
+    },
+    "post_nms_person_filter": {
+      "120_frame_detector_median_seconds": {
+        "ultralytics_classes_0": 1.4327603749989066,
+        "all_classes_then_person_filter": 1.36526987500838
+      },
+      "person_detection_rows_exact": true,
+      "1800_frame_processing_fps_before": 26.01976086639856,
+      "1800_frame_processing_fps_after": 26.02201664640196,
+      "observed_end_to_end_change_percent": 0.009,
+      "semantic_prediction_payload_equal": true,
+      "mp4_sha256_equal": true,
+      "decision": "Reject. Avoiding Ultralytics' per-call MPS class tensor helps the detector microbenchmark, but running NMS over every class cancels the gain in the complete tracker pipeline."
+    },
+    "jnr_crop_side_gate": {
+      "threshold_80_600_frames": {
+        "number_reader_crops": 380,
+        "quality_skipped_crops": 313,
+        "processing_fps": 20.796843477720348,
+        "throughput_increase_percent": 6.53,
+        "regressions": [
+          "Shot 1 track 113 lost 67 correct Enzo Fernandez frames.",
+          "Shot 1 track 51 lost 20 Bruno Guimaraes frames."
+        ]
+      },
+      "threshold_70_600_frames": {
+        "number_reader_crops": 518,
+        "quality_skipped_crops": 167,
+        "processing_fps": 20.378804876249678,
+        "throughput_increase_percent": 4.39,
+        "all_57_track_displays_equal": true
+      },
+      "threshold_70_1800_frames": {
+        "number_reader_crops": 1286,
+        "quality_skipped_crops": 208,
+        "processing_fps": 22.592189547467132,
+        "throughput_increase_percent": 0.97,
+        "regressions": [
+          "Shot 1 track 20 lost 109 Riccardo Calafiori frames.",
+          "Shot 2 track 388 lost 10 Martin Odegaard frames."
+        ]
+      },
+      "decision": "Reject and do not expose the experimental flag. The short-run 70-pixel gate looked safe, but the frozen longer run lost identity coverage for less than 1% throughput; 80 pixels already lost clear correct frames in the short run."
+    }
+  },
+  "appearance_guard_followup": {
+    "baseline_threshold_0_35": {
+      "processing_fps": 22.375453876731275,
+      "appearance_resets": 2
+    },
+    "threshold_0_50": {
+      "processing_fps": 22.35,
+      "appearance_resets": 4,
+      "changed_track_displays": 0,
+      "decision": "Reject: two extra resets changed no displayed label."
+    },
+    "threshold_0_52": {
+      "processing_fps": 22.34,
+      "appearance_resets": 4,
+      "changed_track_displays": 0,
+      "decision": "Reject: the narrow boundary increase also changed no displayed label."
+    },
+    "threshold_0_65": {
+      "processing_fps": 22.45,
+      "appearance_resets": 20,
+      "changed_track_displays": 4,
+      "frozen_review_correct_frames_lost": 92,
+      "frozen_review_losses": {
+        "shot_1_track_4_Noni_Madueke": 45,
+        "shot_2_track_26_Jurrien_Timber": 47
+      },
+      "other_changes": [
+        "Shot 1 track 114 became fully Unknown, but the mixed track includes both City and Arsenal and the removed Gvardiol frames cannot all be claimed as an accuracy gain.",
+        "Unscored shot 2 track 101 lost ten Riccardo Calafiori frames."
+      ],
+      "decision": "Reject: the aggressive threshold loses verified correct coverage."
+    },
+    "decision": "Retain the default 0.35 appearance threshold for ViT-B/16. The 0.50 and 0.52 candidates add resets without changing output, while 0.65 loses 92 verified correct frames."
+  },
+  "decision": "Support a reproducible self-contained CLIP ViT-B/16 checkpoint as an opt-in fast ReID profile. For the tested high-abstention JNR video configuration, pair it with --min-margin 0.15 and retain YOLO11s, the default 0.35 appearance threshold, ordinary MPS math, and the shared 60-pixel crop gate: it nearly doubles complete-pipeline throughput versus ViT-L/14, preserves the frozen clear-track score and the two manually confirmed Enzo gains, and removes the observed mixed-track false name. On Apple MPS, --detector-batch-size 4 adds another independently verified 5.84% throughput with exact semantic output. Keep ViT-L/14 as the accuracy default because ViT-B/16 loses 1.38 Rank-1 and 2.14 mAP points on the independent retrieval test, and the 0.15 streaming threshold was selected on one development video and needs another match before generalization is claimed."
+}

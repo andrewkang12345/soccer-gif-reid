@@ -1,0 +1,75 @@
+{
+  "selection": "Test MPS FP16 autocast first on a 128-crop embedding/runtime sample, then require full cached-test metrics and paired video displayed outputs before exposing an opt-in flag.",
+  "checkpoint": "runs/soccernet_full_v8/best.pt",
+  "microbenchmark": {
+    "device": "Apple MPS",
+    "images": 128,
+    "batch_size": 8,
+    "fp32_seconds": [8.501217666998855, 8.521052916999906],
+    "fp16_seconds": [7.393847624996852, 7.395614291999664],
+    "mean_speedup": 1.1513723208574698,
+    "embedding_cosine_mean": 0.9999954700469971,
+    "embedding_cosine_min": 0.9999715089797974,
+    "maximum_normalized_element_difference": 0.0009050425142049789,
+    "same_nearest_neighbor": 126,
+    "nearest_neighbor_total": 128
+  },
+  "cached_test": {
+    "images_encoded_fp16": 2266,
+    "fp16_seconds": 141.70228141699772,
+    "units": 183,
+    "fp32": {
+      "rank1": 0.9344262295081968,
+      "top3": 0.9836065573770492,
+      "MRR": 0.9605646630236796,
+      "median_rank": 1,
+      "assignment_rank1": 0.9398907103825137
+    },
+    "fp16": {
+      "rank1": 0.9344262295081968,
+      "top3": 0.9836065573770492,
+      "MRR": 0.9602914389799636,
+      "median_rank": 1,
+      "assignment_rank1": 0.9398907103825137
+    },
+    "decision": "Rank-1, Top-3, median rank, and assignment are unchanged; MRR decreases by 0.000273 because of lower-rank ordering changes."
+  },
+  "video": {
+    "frames_processed": 600,
+    "shared_configuration": {
+      "detector": "YOLO11s at 640 pixels and confidence 0.15",
+      "tracker": "botsort.yaml",
+      "sample_every": 10,
+      "named_sample_every": 20,
+      "min_crop_side": 60,
+      "stop_number_reader_after_confirmation": true,
+      "require_ocr_number": true
+    },
+    "hard_vote": {
+      "fp32_fps": 6.756335164257216,
+      "fp16_fps": 7.285637061026724,
+      "fps_improvement": 0.07834156889812882,
+      "reid_crops_each": 823,
+      "jnr_crops_each": 690,
+      "all_58_track_displays_exactly_equal": true,
+      "combined_fps_improvement_vs_unoptimized": 0.24744209707714537
+    },
+    "distributional_confirmation": {
+      "jnr_soft_confirm_margin": 0.95,
+      "fp32_fps": 6.813035050829914,
+      "fp16_fps": 7.306396928371357,
+      "fps_improvement": 0.07241440471986782,
+      "reid_crops_each": 813,
+      "jnr_crops_each": 673,
+      "all_58_track_displays_exactly_equal": true,
+      "combined_fps_improvement_vs_unoptimized": 0.2498539184905224
+    }
+  },
+  "decision": "Expose --reid-mps-fp16 as an Apple-MPS-only opt-in. It adds 7.2-7.8% end-to-end video throughput on top of the three crop-saving optimizations without changing any displayed output, while retaining the primary cached-test metrics.",
+  "caveats": [
+    "Cached-test MRR decreases by 0.027 percentage points even though Rank-1 and assignment are unchanged.",
+    "Each video timing is one MPS run; exact output and crop-count comparisons are stronger evidence than wall-clock differences.",
+    "The same development clip and cached test have been reused for multiple ablations.",
+    "The flag affects only ReID image encoding; JNR retains its own precision behavior."
+  ]
+}

@@ -25,6 +25,7 @@ def review_files(tmp_path):
     predictions = tmp_path / "predictions.json"
     predictions.write_text(json.dumps({
         "video_sha256": "video", "frames_processed": 3, "processing_fps": 10.0,
+        "tracking_settings": {"tracker": "bytetrack.yaml"},
         "tracks": [
             {"shot": 0, "track_id": 1, "first_frame": 0, "last_frame": 2,
              "displayed": {"Unknown": 1, "Alex": 2}, "name_switches": 0},
@@ -37,6 +38,7 @@ def review_files(tmp_path):
     metadata = tmp_path / "metadata.json"
     metadata.write_text(json.dumps({
         "video_sha256": "video", "frames_processed": 3,
+        "tracking_settings": {"tracker": "bytetrack.yaml"},
         "max_tracks": 0, "detected_tracks": 3, "exported_tracks": 3,
     }), encoding="utf-8")
     return labels, predictions, metadata
@@ -64,4 +66,13 @@ def test_video_metrics_reject_mismatched_source_and_incomplete_review(tmp_path):
     payload["max_tracks"] = 40
     metadata.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="every detected track"):
+        evaluate(labels, predictions, metadata)
+
+
+def test_video_metrics_reject_mismatched_tracker_settings(tmp_path):
+    labels, predictions, metadata = review_files(tmp_path)
+    payload = json.loads(metadata.read_text(encoding="utf-8"))
+    payload["tracking_settings"] = {"tracker": "botsort.yaml"}
+    metadata.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match="tracking settings"):
         evaluate(labels, predictions, metadata)

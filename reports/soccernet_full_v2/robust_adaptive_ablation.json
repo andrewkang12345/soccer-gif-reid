@@ -1,0 +1,308 @@
+{
+  "selection": {
+    "split": "val",
+    "rates": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "thresholds": [
+      -1.0,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55
+    ],
+    "keep_fractions": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "clean_requirement": "every adaptive train and validation rank and assignment decision unchanged, with at most 10% clean trigger rate",
+    "maximum_clean_trigger_rate": 0.1,
+    "chosen_similarity_threshold": 0.35,
+    "chosen_keep_fraction": 0.7
+  },
+  "recipe": {
+    "photo_weight": 0.4,
+    "score_pool_temperature": 10,
+    "query_local_weight": 0.4,
+    "query_margin": 0.03,
+    "reference_similarity": 0.8,
+    "reference_local_weight": 0.5,
+    "score_normalization": "sinkhorn40x20"
+  },
+  "seeds": 20,
+  "reference_compute": {
+    "val": {
+      "reference_frames": 324,
+      "local_reference_frames": 177
+    },
+    "test": {
+      "reference_frames": 818,
+      "local_reference_frames": 468
+    }
+  },
+  "splits": {
+    "val": {
+      "0.0": {
+        "baseline": {
+          "rank1": 0.9482758620689653,
+          "MRR": 0.9741379310344829,
+          "assignment_rank1": 0.9482758620689653,
+          "trigger_rate": 0.0,
+          "local_query_frames": 237.0,
+          "rank1_seed_std": 2.220446049250313e-16,
+          "assignment_seed_std": 2.220446049250313e-16
+        },
+        "robust": {
+          "rank1": 0.9482758620689653,
+          "MRR": 0.9741379310344829,
+          "assignment_rank1": 0.9482758620689653,
+          "trigger_rate": 0.09482758620689655,
+          "local_query_frames": 234.0,
+          "rank1_seed_std": 2.220446049250313e-16,
+          "assignment_seed_std": 2.220446049250313e-16
+        },
+        "rank1_delta": 0.0,
+        "MRR_delta": 0.0,
+        "assignment_rank1_delta": 0.0,
+        "local_query_frames_delta": -3.0
+      },
+      "0.1": {
+        "baseline": {
+          "rank1": 0.848706896551724,
+          "MRR": 0.917521551724138,
+          "assignment_rank1": 0.8642241379310345,
+          "trigger_rate": 0.0,
+          "local_query_frames": 322.2,
+          "rank1_seed_std": 0.030292249708300183,
+          "assignment_seed_std": 0.038924585611687865
+        },
+        "robust": {
+          "rank1": 0.8586206896551722,
+          "MRR": 0.9231824712643679,
+          "assignment_rank1": 0.8693965517241379,
+          "trigger_rate": 0.35172413793103446,
+          "local_query_frames": 263.55,
+          "rank1_seed_std": 0.03207081937541082,
+          "assignment_seed_std": 0.03588475326989694
+        },
+        "rank1_delta": 0.009913793103448199,
+        "MRR_delta": 0.005660919540229958,
+        "assignment_rank1_delta": 0.005172413793103403,
+        "local_query_frames_delta": -58.64999999999998
+      },
+      "0.2": {
+        "baseline": {
+          "rank1": 0.8362068965517242,
+          "MRR": 0.907852011494253,
+          "assignment_rank1": 0.8521551724137932,
+          "trigger_rate": 0.0,
+          "local_query_frames": 399.7,
+          "rank1_seed_std": 0.027396980313915003,
+          "assignment_seed_std": 0.038579392175026955
+        },
+        "robust": {
+          "rank1": 0.8534482758620691,
+          "MRR": 0.9195474137931035,
+          "assignment_rank1": 0.8672413793103446,
+          "trigger_rate": 0.47284482758620694,
+          "local_query_frames": 306.3,
+          "rank1_seed_std": 0.02793422714830976,
+          "assignment_seed_std": 0.034740416688982555
+        },
+        "rank1_delta": 0.017241379310344862,
+        "MRR_delta": 0.011695402298850466,
+        "assignment_rank1_delta": 0.01508620689655138,
+        "local_query_frames_delta": -93.39999999999998
+      },
+      "0.3": {
+        "baseline": {
+          "rank1": 0.7892241379310345,
+          "MRR": 0.8792959770114942,
+          "assignment_rank1": 0.8034482758620689,
+          "trigger_rate": 0.0,
+          "local_query_frames": 537.15,
+          "rank1_seed_std": 0.027189359979155437,
+          "assignment_seed_std": 0.03581478978938101
+        },
+        "robust": {
+          "rank1": 0.8133620689655171,
+          "MRR": 0.8961566091954023,
+          "assignment_rank1": 0.8206896551724139,
+          "trigger_rate": 0.5413793103448276,
+          "local_query_frames": 383.3,
+          "rank1_seed_std": 0.02875681690365677,
+          "assignment_seed_std": 0.03465474352110652
+        },
+        "rank1_delta": 0.024137931034482585,
+        "MRR_delta": 0.016860632183908097,
+        "assignment_rank1_delta": 0.017241379310344973,
+        "local_query_frames_delta": -153.84999999999997
+      },
+      "0.4": {
+        "baseline": {
+          "rank1": 0.7702586206896551,
+          "MRR": 0.8664809113300495,
+          "assignment_rank1": 0.7706896551724137,
+          "trigger_rate": 0.0,
+          "local_query_frames": 682.6,
+          "rank1_seed_std": 0.03578105487864072,
+          "assignment_seed_std": 0.03954256876268866
+        },
+        "robust": {
+          "rank1": 0.7879310344827586,
+          "MRR": 0.8784523809523808,
+          "assignment_rank1": 0.7918103448275862,
+          "trigger_rate": 0.6012931034482759,
+          "local_query_frames": 491.5,
+          "rank1_seed_std": 0.03916488514345015,
+          "assignment_seed_std": 0.041278163015980265
+        },
+        "rank1_delta": 0.01767241379310347,
+        "MRR_delta": 0.01197146962233131,
+        "assignment_rank1_delta": 0.021120689655172442,
+        "local_query_frames_delta": -191.10000000000002
+      }
+    },
+    "test": {
+      "0.0": {
+        "baseline": {
+          "rank1": 0.9562841530054641,
+          "MRR": 0.9728597449908924,
+          "assignment_rank1": 0.9562841530054641,
+          "trigger_rate": 0.0,
+          "local_query_frames": 435.0,
+          "rank1_seed_std": 3.3306690738754696e-16,
+          "assignment_seed_std": 3.3306690738754696e-16
+        },
+        "robust": {
+          "rank1": 0.9562841530054641,
+          "MRR": 0.9728597449908924,
+          "assignment_rank1": 0.9562841530054641,
+          "trigger_rate": 0.043715846994535526,
+          "local_query_frames": 431.0,
+          "rank1_seed_std": 3.3306690738754696e-16,
+          "assignment_seed_std": 3.3306690738754696e-16
+        },
+        "rank1_delta": 0.0,
+        "MRR_delta": 0.0,
+        "assignment_rank1_delta": 0.0,
+        "local_query_frames_delta": -4.0
+      },
+      "0.1": {
+        "baseline": {
+          "rank1": 0.8614754098360656,
+          "MRR": 0.9177355848462405,
+          "assignment_rank1": 0.8685792349726775,
+          "trigger_rate": 0.0,
+          "local_query_frames": 540.2,
+          "rank1_seed_std": 0.01605060452756776,
+          "assignment_seed_std": 0.022759743240843965
+        },
+        "robust": {
+          "rank1": 0.871584699453552,
+          "MRR": 0.9237204924704925,
+          "assignment_rank1": 0.8745901639344261,
+          "trigger_rate": 0.305464480874317,
+          "local_query_frames": 483.35,
+          "rank1_seed_std": 0.023022267139826105,
+          "assignment_seed_std": 0.02761996438159367
+        },
+        "rank1_delta": 0.010109289617486361,
+        "MRR_delta": 0.005984907624251967,
+        "assignment_rank1_delta": 0.006010928961748596,
+        "local_query_frames_delta": -56.85000000000002
+      },
+      "0.2": {
+        "baseline": {
+          "rank1": 0.8434426229508196,
+          "MRR": 0.906608854108854,
+          "assignment_rank1": 0.8543715846994535,
+          "trigger_rate": 0.0,
+          "local_query_frames": 592.35,
+          "rank1_seed_std": 0.02194484084913116,
+          "assignment_seed_std": 0.0304874450926989
+        },
+        "robust": {
+          "rank1": 0.8674863387978142,
+          "MRR": 0.9206878170402761,
+          "assignment_rank1": 0.8759562841530055,
+          "trigger_rate": 0.4142076502732241,
+          "local_query_frames": 495.4,
+          "rank1_seed_std": 0.020510010126597058,
+          "assignment_seed_std": 0.02649568944787029
+        },
+        "rank1_delta": 0.024043715846994607,
+        "MRR_delta": 0.01407896293142219,
+        "assignment_rank1_delta": 0.021584699453552014,
+        "local_query_frames_delta": -96.95000000000005
+      },
+      "0.3": {
+        "baseline": {
+          "rank1": 0.8185792349726777,
+          "MRR": 0.8916274208487323,
+          "assignment_rank1": 0.8306010928961749,
+          "trigger_rate": 0.0,
+          "local_query_frames": 737.75,
+          "rank1_seed_std": 0.02283342340521989,
+          "assignment_seed_std": 0.03653445825234269
+        },
+        "robust": {
+          "rank1": 0.8551912568306012,
+          "MRR": 0.9128523851679591,
+          "assignment_rank1": 0.8565573770491802,
+          "trigger_rate": 0.48743169398907094,
+          "local_query_frames": 552.3,
+          "rank1_seed_std": 0.026178228561756233,
+          "assignment_seed_std": 0.03314355183468151
+        },
+        "rank1_delta": 0.03661202185792345,
+        "MRR_delta": 0.021224964319226824,
+        "assignment_rank1_delta": 0.025956284153005327,
+        "local_query_frames_delta": -185.45000000000005
+      },
+      "0.4": {
+        "baseline": {
+          "rank1": 0.7915300546448089,
+          "MRR": 0.8734185562464252,
+          "assignment_rank1": 0.8016393442622952,
+          "trigger_rate": 0.0,
+          "local_query_frames": 869.8,
+          "rank1_seed_std": 0.02221531589656127,
+          "assignment_seed_std": 0.03592039000993399
+        },
+        "robust": {
+          "rank1": 0.8270491803278688,
+          "MRR": 0.8953781896609765,
+          "assignment_rank1": 0.8355191256830601,
+          "trigger_rate": 0.5532786885245902,
+          "local_query_frames": 630.05,
+          "rank1_seed_std": 0.02300767093503681,
+          "assignment_seed_std": 0.02833637631139709
+        },
+        "rank1_delta": 0.03551912568305993,
+        "MRR_delta": 0.021959633414551316,
+        "assignment_rank1_delta": 0.033879781420764865,
+        "local_query_frames_delta": -239.75
+      }
+    }
+  },
+  "decision": "Use robust tracklet filtering with adaptive query/reference views for accuracy-oriented complete-tracklet inference when mixed-player tracklets are plausible. It preserves every clean test rank and assignment while improving synthetic contamination robustness and reducing local-view compute.",
+  "caveats": [
+    "Contamination is synthetic and uses labelled same-match players.",
+    "Ground-truth player-match groups are not tracker-generated tracklets.",
+    "The test split was reused during project development.",
+    "Robust filtering remains opt-in until confirmed on manually labelled tracker errors."
+  ]
+}

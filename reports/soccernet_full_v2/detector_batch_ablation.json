@@ -1,0 +1,163 @@
+{
+  "question": "Can YOLO detector inference be micro-batched while BoT-SORT still updates sequentially, improving MPS throughput without changing tracks or identity output?",
+  "implementation": {
+    "flag": "--detector-batch-size",
+    "default": 1,
+    "selected": 4,
+    "behavior": "Frames are read ahead only within one shot. Ultralytics batches detector inference, then its non-stream tracking callback updates the same tracker once per result in frame order. A detected shot cut flushes the current batch and resets the tracker before the next batch.",
+    "preview": "Batching is rejected with --preview so interactive stopping remains frame-responsive."
+  },
+  "environment": {
+    "device": "Apple MPS",
+    "detector": "yolo11s.pt",
+    "image_size": 640,
+    "confidence": 0.15,
+    "tracker": "configs/botsort_no_gmc.yaml",
+    "reid": "CLIP ViT-B/16 safe profile with --min-margin 0.15"
+  },
+  "detector_tracker_microbenchmark_120_frames": {
+    "batch_1": {
+      "seconds": 2.4872133750031935,
+      "fps": 48.24676531817296
+    },
+    "batch_2": {
+      "seconds": 1.7668935409892583,
+      "fps": 67.91580659286,
+      "throughput_increase_percent": 40.77,
+      "frame_track_diffs": 0
+    },
+    "batch_4": {
+      "seconds": 1.678010791001725,
+      "fps": 71.51324690132856,
+      "throughput_increase_percent": 48.22,
+      "frame_track_diffs": 0
+    },
+    "batch_8": {
+      "seconds": 1.6812861660000635,
+      "fps": 71.37392933261991,
+      "throughput_increase_percent": 47.94,
+      "frame_track_diffs": 0
+    },
+    "batch_16": {
+      "seconds": 2.2107467919995543,
+      "fps": 54.280300409918766
+    },
+    "batch_24": {
+      "seconds": 1.8327635000023292,
+      "fps": 65.47489624266714
+    },
+    "comparison": "Every per-frame track ID and integer box coordinate matched batch 1 for batches 2, 4 and 8. Batch 4 was selected because batch 8 added no speed, batches 16 and 24 were slower, and larger batches require more accelerator memory."
+  },
+  "review_tracks_600_frames": {
+    "batch_1_wall_seconds": 17.5,
+    "batch_4_wall_seconds": 16.45,
+    "wall_time_reduction_percent": 6.0,
+    "detected_tracks_each": 57,
+    "exported_tracks_each": 54,
+    "labels_csv_track_rows_equal": true,
+    "comparison_fields": [
+      "shot",
+      "track_id",
+      "first_frame",
+      "last_frame",
+      "frames_seen"
+    ],
+    "note": "review_tracks.py uses the same batched detector/sequential tracker generator as demo_video.py. Nondefault detector batch size is included in the tracking fingerprint; batch 1 omits the field for compatibility with existing reviews."
+  },
+  "box_id_transfer_followup": {
+    "question": "Can detector boxes and track IDs share one MPS-to-CPU transfer for the complete detector microbatch instead of synchronizing twice per frame?",
+    "120_frame_median_seconds": {
+      "separate_box_and_id_transfers_per_frame": 0.04913949999900069,
+      "one_combined_transfer_per_frame": 0.02471437500207685,
+      "one_combined_transfer_per_detector_batch": 0.008017207990633324
+    },
+    "transfer_stage_speedup": 6.13,
+    "integer_box_and_track_rows_equal": true,
+    "1800_frame_async_profile": {
+      "before_processing_fps": 25.858786831568423,
+      "after_processing_fps": 26.01976086639856,
+      "observed_throughput_increase_percent": 0.62,
+      "before_full_command_seconds": 71.62,
+      "after_full_command_seconds": 71.2,
+      "observed_wall_time_reduction_percent": 0.59,
+      "semantic_prediction_payload_equal": true,
+      "mp4_sha256_equal": true,
+      "decoded_frames": 1800
+    },
+    "decision": "Use the combined transfer automatically in demo_video.py and review_tracks.py. The isolated transfer saving is repeatable and exact; the sub-one-percent complete-pipeline timing is a single-run observation and should not be presented as a hardware-independent speed claim."
+  },
+  "full_pipeline": {
+    "shared_options": [
+      "--tracker configs/botsort_no_gmc.yaml",
+      "--checkpoint runs/soccernet_clip_vitb16/best.pt",
+      "--min-margin 0.15",
+      "--reid-mps-fp16 --reid-batch-size 32",
+      "--sample-every 10 --named-sample-every 30",
+      "--min-crop-side 60 --named-min-crop-side 80",
+      "hard-vote JNR with --require-ocr-number and post-confirmation early stop",
+      "--video-writer ffmpeg-x264"
+    ],
+    "600_frames": {
+      "batch_1": {
+        "processing_fps": 19.522426804890657,
+        "wall_seconds": 33.75
+      },
+      "batch_4": {
+        "processing_fps": 20.745596209114172,
+        "wall_seconds": 31.74
+      },
+      "throughput_increase_percent": 6.27,
+      "wall_time_reduction_percent": 5.96,
+      "semantic_track_diffs": 0
+    },
+    "1800_frames": {
+      "batch_1": {
+        "processing_fps": 22.375453876731275,
+        "wall_seconds": 83.36
+      },
+      "batch_4": {
+        "processing_fps": 23.681341890080542,
+        "wall_seconds": 78.8
+      },
+      "throughput_increase_percent": 5.84,
+      "wall_time_reduction_percent": 5.47,
+      "semantic_track_diffs": 0,
+      "shared_counts": {
+        "tracks": 191,
+        "reid_crops": 1650,
+        "reid_cadence_skipped_crops": 281,
+        "reid_quality_skipped_crops": 149,
+        "number_reader_crops": 1483,
+        "number_reader_post_confirmation_skips": 164,
+        "appearance_resets": 2,
+        "raw_duplicate_name_frames": 0,
+        "displayed_duplicate_name_frames": 0
+      },
+      "video_validation": {
+        "decoded_frames": 1800,
+        "width": 3840,
+        "height": 2160
+      }
+    }
+  },
+  "combined_fast_profile": {
+    "original_l14_default_gmc_processing_fps": 10.081023703052951,
+    "batched_vitb16_no_gmc_processing_fps": 23.681341890080542,
+    "throughput_increase_percent": 134.9,
+    "original_wall_seconds": 183.81,
+    "batched_wall_seconds": 78.8,
+    "wall_time_reduction_percent": 57.13
+  },
+  "current_profile_after_later_safe_optimizations": {
+    "processing_fps": 26.01976086639856,
+    "full_command_seconds": 71.2,
+    "speedup_vs_original_l14_default_gmc": 2.58,
+    "wall_time_reduction_percent_vs_original": 61.26,
+    "included_later_optimizations": [
+      "fingerprinted roster cache hit",
+      "bounded asynchronous FFmpeg writes",
+      "one combined detector box/ID transfer per microbatch"
+    ]
+  },
+  "decision": "Expose detector batch size in both demo_video.py and review_tracks.py, and recommend --detector-batch-size 4 as an Apple-MPS fast-profile option. It adds 5.8-6.3% complete-pipeline throughput with exact 600- and 1800-frame semantic track output, complete decoded videos, and no change to downstream crop, reset, or duplicate-name counters. The paired review export was 6.0% faster with identical track rows. Coalescing box and ID transfer for each detector batch is an additional automatic exact optimization, although its observed end-to-end gain is below one percent. Keep the default detector batch at 1 because peak memory and useful batch size depend on the accelerator, and interactive preview requires batch 1."
+}

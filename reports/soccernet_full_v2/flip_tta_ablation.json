@@ -1,0 +1,1026 @@
+{
+  "selection": "Separate query/reference TTA weights selected on validation MRR; test scored once.",
+  "checkpoint": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/best.pt",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "flip_cache": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/flip_tta_cache",
+  "weights": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "chosen_query_weight": 0.0,
+  "chosen_reference_weight": 0.0,
+  "validation_sweep": {
+    "query_0_reference_0": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_0.1": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_0.2": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_0.3": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_0.4": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_0.5": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_0.6": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9727011494252873,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_0.7": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9727011494252873,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_0.8": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9727011494252873,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_0.9": {
+      "rank1": 0.9396551724137931,
+      "top3": 1.0,
+      "MRR": 0.9683908045977011,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0_reference_1": {
+      "rank1": 0.9396551724137931,
+      "top3": 1.0,
+      "MRR": 0.9683908045977011,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0": {
+      "rank1": 0.9396551724137931,
+      "top3": 1.0,
+      "MRR": 0.9698275862068966,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0.1": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0.2": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0.3": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0.4": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0.5": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0.6": {
+      "rank1": 0.9310344827586207,
+      "top3": 1.0,
+      "MRR": 0.9655172413793104,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0.7": {
+      "rank1": 0.9310344827586207,
+      "top3": 1.0,
+      "MRR": 0.9655172413793104,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0.8": {
+      "rank1": 0.9310344827586207,
+      "top3": 1.0,
+      "MRR": 0.9655172413793104,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.1_reference_0.9": {
+      "rank1": 0.9310344827586207,
+      "top3": 1.0,
+      "MRR": 0.9655172413793104,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    "query_0.1_reference_1": {
+      "rank1": 0.9310344827586207,
+      "top3": 1.0,
+      "MRR": 0.9655172413793104,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104
+    },
+    "query_0.2_reference_0": {
+      "rank1": 0.9051724137931034,
+      "top3": 1.0,
+      "MRR": 0.9525862068965517,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.2_reference_0.1": {
+      "rank1": 0.9137931034482759,
+      "top3": 1.0,
+      "MRR": 0.9568965517241379,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.2_reference_0.2": {
+      "rank1": 0.9137931034482759,
+      "top3": 1.0,
+      "MRR": 0.9568965517241379,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.2_reference_0.3": {
+      "rank1": 0.9224137931034483,
+      "top3": 1.0,
+      "MRR": 0.9612068965517241,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.2_reference_0.4": {
+      "rank1": 0.9224137931034483,
+      "top3": 1.0,
+      "MRR": 0.9612068965517241,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.2_reference_0.5": {
+      "rank1": 0.9224137931034483,
+      "top3": 1.0,
+      "MRR": 0.9612068965517241,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.2_reference_0.6": {
+      "rank1": 0.9224137931034483,
+      "top3": 1.0,
+      "MRR": 0.9597701149425288,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.2_reference_0.7": {
+      "rank1": 0.9310344827586207,
+      "top3": 1.0,
+      "MRR": 0.964080459770115,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.2_reference_0.8": {
+      "rank1": 0.9310344827586207,
+      "top3": 1.0,
+      "MRR": 0.964080459770115,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.2_reference_0.9": {
+      "rank1": 0.9310344827586207,
+      "top3": 1.0,
+      "MRR": 0.964080459770115,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.2_reference_1": {
+      "rank1": 0.9310344827586207,
+      "top3": 1.0,
+      "MRR": 0.964080459770115,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.3_reference_0": {
+      "rank1": 0.9137931034482759,
+      "top3": 1.0,
+      "MRR": 0.9554597701149427,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.3_reference_0.1": {
+      "rank1": 0.9137931034482759,
+      "top3": 1.0,
+      "MRR": 0.9554597701149427,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.3_reference_0.2": {
+      "rank1": 0.9051724137931034,
+      "top3": 1.0,
+      "MRR": 0.9525862068965517,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.3_reference_0.3": {
+      "rank1": 0.9051724137931034,
+      "top3": 1.0,
+      "MRR": 0.9511494252873564,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.3_reference_0.4": {
+      "rank1": 0.9051724137931034,
+      "top3": 1.0,
+      "MRR": 0.9511494252873564,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.3_reference_0.5": {
+      "rank1": 0.9137931034482759,
+      "top3": 1.0,
+      "MRR": 0.9554597701149427,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.3_reference_0.6": {
+      "rank1": 0.9137931034482759,
+      "top3": 1.0,
+      "MRR": 0.9554597701149427,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.3_reference_0.7": {
+      "rank1": 0.9137931034482759,
+      "top3": 1.0,
+      "MRR": 0.9554597701149427,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.3_reference_0.8": {
+      "rank1": 0.9224137931034483,
+      "top3": 1.0,
+      "MRR": 0.9597701149425288,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.3_reference_0.9": {
+      "rank1": 0.9137931034482759,
+      "top3": 1.0,
+      "MRR": 0.9554597701149427,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.3_reference_1": {
+      "rank1": 0.9224137931034483,
+      "top3": 1.0,
+      "MRR": 0.9597701149425288,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "query_0.4_reference_0": {
+      "rank1": 0.9051724137931034,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9489942528735633,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_0.1": {
+      "rank1": 0.9051724137931034,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9489942528735633,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_0.2": {
+      "rank1": 0.9051724137931034,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9489942528735633,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_0.3": {
+      "rank1": 0.896551724137931,
+      "top3": 1.0,
+      "MRR": 0.9454022988505748,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_0.4": {
+      "rank1": 0.896551724137931,
+      "top3": 1.0,
+      "MRR": 0.9454022988505748,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_0.5": {
+      "rank1": 0.896551724137931,
+      "top3": 1.0,
+      "MRR": 0.9454022988505748,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_0.6": {
+      "rank1": 0.8879310344827587,
+      "top3": 1.0,
+      "MRR": 0.9410919540229885,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_0.7": {
+      "rank1": 0.896551724137931,
+      "top3": 1.0,
+      "MRR": 0.9468390804597702,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_0.8": {
+      "rank1": 0.9051724137931034,
+      "top3": 1.0,
+      "MRR": 0.9511494252873564,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_0.9": {
+      "rank1": 0.9051724137931034,
+      "top3": 1.0,
+      "MRR": 0.9511494252873564,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9224137931034483
+    },
+    "query_0.4_reference_1": {
+      "rank1": 0.9051724137931034,
+      "top3": 1.0,
+      "MRR": 0.9511494252873564,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_0": {
+      "rank1": 0.8879310344827587,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9403735632183909,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_0.1": {
+      "rank1": 0.896551724137931,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9446839080459771,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_0.2": {
+      "rank1": 0.896551724137931,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9446839080459771,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_0.3": {
+      "rank1": 0.8879310344827587,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9403735632183909,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_0.4": {
+      "rank1": 0.8879310344827587,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9403735632183909,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.5_reference_0.5": {
+      "rank1": 0.8879310344827587,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9403735632183909,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_0.6": {
+      "rank1": 0.8879310344827587,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9403735632183909,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_0.7": {
+      "rank1": 0.8879310344827587,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9403735632183909,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_0.8": {
+      "rank1": 0.8879310344827587,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9403735632183909,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_0.9": {
+      "rank1": 0.8879310344827587,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9403735632183909,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.5_reference_1": {
+      "rank1": 0.896551724137931,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9446839080459771,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9051724137931034
+    },
+    "query_0.6_reference_0": {
+      "rank1": 0.8793103448275862,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9346264367816093,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_0.1": {
+      "rank1": 0.8706896551724138,
+      "top3": 0.9913793103448276,
+      "MRR": 0.930316091954023,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_0.2": {
+      "rank1": 0.8706896551724138,
+      "top3": 0.9913793103448276,
+      "MRR": 0.930316091954023,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_0.3": {
+      "rank1": 0.8620689655172413,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9274425287356323,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_0.4": {
+      "rank1": 0.8706896551724138,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9317528735632185,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_0.5": {
+      "rank1": 0.8793103448275862,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9360632183908046,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_0.6": {
+      "rank1": 0.8793103448275862,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9360632183908046,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_0.7": {
+      "rank1": 0.8793103448275862,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9346264367816091,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_0.8": {
+      "rank1": 0.8793103448275862,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9346264367816091,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_0.9": {
+      "rank1": 0.8793103448275862,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9346264367816091,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.6_reference_1": {
+      "rank1": 0.8793103448275862,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9346264367816091,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8879310344827587
+    },
+    "query_0.7_reference_0": {
+      "rank1": 0.8275862068965517,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9073275862068966,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8706896551724138
+    },
+    "query_0.7_reference_0.1": {
+      "rank1": 0.8189655172413793,
+      "top3": 0.9913793103448276,
+      "MRR": 0.901580459770115,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8706896551724138
+    },
+    "query_0.7_reference_0.2": {
+      "rank1": 0.8189655172413793,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9030172413793104,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8706896551724138
+    },
+    "query_0.7_reference_0.3": {
+      "rank1": 0.8189655172413793,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9030172413793104,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8706896551724138
+    },
+    "query_0.7_reference_0.4": {
+      "rank1": 0.8189655172413793,
+      "top3": 0.9913793103448276,
+      "MRR": 0.901580459770115,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8620689655172413
+    },
+    "query_0.7_reference_0.5": {
+      "rank1": 0.8189655172413793,
+      "top3": 0.9913793103448276,
+      "MRR": 0.901580459770115,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8620689655172413
+    },
+    "query_0.7_reference_0.6": {
+      "rank1": 0.8189655172413793,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9015804597701149,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8620689655172413
+    },
+    "query_0.7_reference_0.7": {
+      "rank1": 0.8275862068965517,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9073275862068966,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8620689655172413
+    },
+    "query_0.7_reference_0.8": {
+      "rank1": 0.8275862068965517,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9073275862068966,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8620689655172413
+    },
+    "query_0.7_reference_0.9": {
+      "rank1": 0.8275862068965517,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9073275862068966,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8620689655172413
+    },
+    "query_0.7_reference_1": {
+      "rank1": 0.8362068965517241,
+      "top3": 0.9913793103448276,
+      "MRR": 0.9116379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8448275862068966
+    },
+    "query_0.8_reference_0": {
+      "rank1": 0.8017241379310345,
+      "top3": 0.9568965517241379,
+      "MRR": 0.8839080459770114,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8017241379310345
+    },
+    "query_0.8_reference_0.1": {
+      "rank1": 0.8017241379310345,
+      "top3": 0.9568965517241379,
+      "MRR": 0.8839080459770114,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8017241379310345
+    },
+    "query_0.8_reference_0.2": {
+      "rank1": 0.8103448275862069,
+      "top3": 0.9568965517241379,
+      "MRR": 0.887212643678161,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8017241379310345
+    },
+    "query_0.8_reference_0.3": {
+      "rank1": 0.8103448275862069,
+      "top3": 0.9568965517241379,
+      "MRR": 0.8857758620689655,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8189655172413793
+    },
+    "query_0.8_reference_0.4": {
+      "rank1": 0.8103448275862069,
+      "top3": 0.9655172413793104,
+      "MRR": 0.8864942528735632,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8189655172413793
+    },
+    "query_0.8_reference_0.5": {
+      "rank1": 0.8103448275862069,
+      "top3": 0.9655172413793104,
+      "MRR": 0.8879310344827587,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8189655172413793
+    },
+    "query_0.8_reference_0.6": {
+      "rank1": 0.8103448275862069,
+      "top3": 0.9655172413793104,
+      "MRR": 0.8879310344827587,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8189655172413793
+    },
+    "query_0.8_reference_0.7": {
+      "rank1": 0.8103448275862069,
+      "top3": 0.9741379310344828,
+      "MRR": 0.8900862068965517,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8189655172413793
+    },
+    "query_0.8_reference_0.8": {
+      "rank1": 0.8103448275862069,
+      "top3": 0.9741379310344828,
+      "MRR": 0.8900862068965517,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.8189655172413793
+    },
+    "query_0.8_reference_0.9": {
+      "rank1": 0.8103448275862069,
+      "top3": 0.9741379310344828,
+      "MRR": 0.8915229885057471,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7931034482758621
+    },
+    "query_0.8_reference_1": {
+      "rank1": 0.8189655172413793,
+      "top3": 0.9741379310344828,
+      "MRR": 0.8958333333333333,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7931034482758621
+    },
+    "query_0.9_reference_0": {
+      "rank1": 0.7413793103448276,
+      "top3": 0.9568965517241379,
+      "MRR": 0.8425287356321838,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7758620689655172
+    },
+    "query_0.9_reference_0.1": {
+      "rank1": 0.7413793103448276,
+      "top3": 0.9568965517241379,
+      "MRR": 0.8425287356321838,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7844827586206896
+    },
+    "query_0.9_reference_0.2": {
+      "rank1": 0.7586206896551724,
+      "top3": 0.9568965517241379,
+      "MRR": 0.8511494252873562,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7844827586206896
+    },
+    "query_0.9_reference_0.3": {
+      "rank1": 0.7672413793103449,
+      "top3": 0.9568965517241379,
+      "MRR": 0.8554597701149425,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7844827586206896
+    },
+    "query_0.9_reference_0.4": {
+      "rank1": 0.7672413793103449,
+      "top3": 0.9482758620689655,
+      "MRR": 0.8547413793103448,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7844827586206896
+    },
+    "query_0.9_reference_0.5": {
+      "rank1": 0.7672413793103449,
+      "top3": 0.9482758620689655,
+      "MRR": 0.8559729064039409,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7931034482758621
+    },
+    "query_0.9_reference_0.6": {
+      "rank1": 0.7672413793103449,
+      "top3": 0.9396551724137931,
+      "MRR": 0.8538177339901478,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7931034482758621
+    },
+    "query_0.9_reference_0.7": {
+      "rank1": 0.7672413793103449,
+      "top3": 0.9396551724137931,
+      "MRR": 0.8538177339901478,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7758620689655172
+    },
+    "query_0.9_reference_0.8": {
+      "rank1": 0.7672413793103449,
+      "top3": 0.9396551724137931,
+      "MRR": 0.852811986863711,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7758620689655172
+    },
+    "query_0.9_reference_0.9": {
+      "rank1": 0.7672413793103449,
+      "top3": 0.9482758620689655,
+      "MRR": 0.8552442528735633,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7758620689655172
+    },
+    "query_0.9_reference_1": {
+      "rank1": 0.7672413793103449,
+      "top3": 0.9568965517241379,
+      "MRR": 0.8559626436781609,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7586206896551724
+    },
+    "query_1_reference_0": {
+      "rank1": 0.7241379310344828,
+      "top3": 0.9137931034482759,
+      "MRR": 0.8211925287356321,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.6982758620689655
+    },
+    "query_1_reference_0.1": {
+      "rank1": 0.7241379310344828,
+      "top3": 0.9224137931034483,
+      "MRR": 0.8204741379310344,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.6982758620689655
+    },
+    "query_1_reference_0.2": {
+      "rank1": 0.7241379310344828,
+      "top3": 0.9224137931034483,
+      "MRR": 0.822198275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7155172413793104
+    },
+    "query_1_reference_0.3": {
+      "rank1": 0.7241379310344828,
+      "top3": 0.9224137931034483,
+      "MRR": 0.8207614942528735,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7155172413793104
+    },
+    "query_1_reference_0.4": {
+      "rank1": 0.7241379310344828,
+      "top3": 0.9224137931034483,
+      "MRR": 0.8207614942528735,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7327586206896551
+    },
+    "query_1_reference_0.5": {
+      "rank1": 0.7327586206896551,
+      "top3": 0.9137931034482759,
+      "MRR": 0.8243534482758621,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7586206896551724
+    },
+    "query_1_reference_0.6": {
+      "rank1": 0.7413793103448276,
+      "top3": 0.9137931034482759,
+      "MRR": 0.8301005747126436,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.75
+    },
+    "query_1_reference_0.7": {
+      "rank1": 0.7413793103448276,
+      "top3": 0.9224137931034483,
+      "MRR": 0.8308189655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.75
+    },
+    "query_1_reference_0.8": {
+      "rank1": 0.75,
+      "top3": 0.9137931034482759,
+      "MRR": 0.83441091954023,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.75
+    },
+    "query_1_reference_0.9": {
+      "rank1": 0.75,
+      "top3": 0.9137931034482759,
+      "MRR": 0.8348419540229886,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.75
+    },
+    "query_1_reference_1": {
+      "rank1": 0.7586206896551724,
+      "top3": 0.9137931034482759,
+      "MRR": 0.8391522988505747,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.7413793103448276
+    }
+  },
+  "test": {
+    "original": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.9890710382513661,
+      "MRR": 0.9766848816029144,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9672131147540983
+    },
+    "flip_tta": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.9890710382513661,
+      "MRR": 0.9766848816029144,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9672131147540983
+    }
+  },
+  "recipe": {
+    "views": [
+      "full_player",
+      "upper_0.72"
+    ],
+    "augmentation": "horizontal_flip_before_letterbox",
+    "local_feature_weight": 0.4,
+    "photo_weight": 0.4,
+    "score_pool_temperature": 10,
+    "score_normalization": "sinkhorn40x20"
+  },
+  "caveats": [
+    "This doubles encoding on top of the two-view global/local pipeline.",
+    "The test split was reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

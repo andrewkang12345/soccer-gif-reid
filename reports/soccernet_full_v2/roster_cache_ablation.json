@@ -1,0 +1,76 @@
+{
+  "question": "Can repeated video runs skip fixed roster-photo encoding without changing prototypes or downstream tracking and identity output?",
+  "implementation": {
+    "flag": "--roster-cache",
+    "contents": "CPU photo prototype tensor plus ordered identities and a content fingerprint",
+    "fingerprint_inputs": [
+      "checkpoint SHA-256",
+      "ordered roster-relative paths and file SHA-256 values",
+      "preprocessing and aggregation recipe",
+      "local-feature weight",
+      "device type and MPS FP16 mode",
+      "PyTorch version"
+    ],
+    "behavior": "A missing or mismatched cache is rebuilt atomically. Loading uses torch.load(weights_only=True). The original fixed eight-photo construction batches are retained so the first build preserves the previously frozen prototype values."
+  },
+  "mps_vitb16_roster_startup": {
+    "configuration": "CLIP ViT-B/16, MPS FP16, 48 Arsenal-City roster photos",
+    "cache_miss_seconds": [
+      1.2684119169862242,
+      1.130576833995292,
+      1.1180356249969918
+    ],
+    "cache_hit_seconds": [
+      0.3257468750089174,
+      0.31971654199878685,
+      0.3218315830017673
+    ],
+    "miss_median_seconds": 1.130576833995292,
+    "hit_median_seconds": 0.3218315830017673,
+    "startup_time_reduction_percent": 71.53,
+    "prototype_tensor_exact_in_all_repeats": true
+  },
+  "fast_profile_600_frames": {
+    "shared_configuration": [
+      "YOLO11s at 640 pixels and confidence 0.15",
+      "configs/botsort_no_gmc.yaml",
+      "--detector-batch-size 4",
+      "CLIP ViT-B/16 with --reid-mps-fp16 --reid-batch-size 32",
+      "hard-vote JNR with --require-ocr-number",
+      "--sample-every 10 --named-sample-every 30",
+      "--min-crop-side 60 --named-min-crop-side 80",
+      "--video-writer ffmpeg-x264"
+    ],
+    "cache_miss": {
+      "full_command_seconds": 31.83,
+      "processing_fps": 20.71608711370705
+    },
+    "cache_hit": {
+      "full_command_seconds": 31.0,
+      "processing_fps": 20.694439751145858
+    },
+    "full_command_time_reduction_percent": 2.61,
+    "semantic_prediction_payload_equal": true,
+    "track_rows_equal": true,
+    "shared_counts": {
+      "reid_crops": 760,
+      "reid_cadence_skipped_crops": 143,
+      "reid_quality_skipped_crops": 104,
+      "number_reader_crops": 684,
+      "number_reader_skipped_crops": 75,
+      "appearance_resets": 0,
+      "raw_duplicate_name_frames": 0,
+      "displayed_duplicate_name_frames": 0
+    },
+    "decoded_frames_each": 600,
+    "note": "The semantic comparison ignores only processing_fps and roster_cache_hit. Loop throughput is unchanged as expected; the gain occurs before the timed video loop."
+  },
+  "rejected_first_build_batching": {
+    "candidate": "Use the configured ReID batch size of 32 instead of the frozen eight-photo roster construction batches",
+    "single_run_batch_8_seconds": 1.26937308399647,
+    "single_run_batch_32_seconds": 1.1171027079981286,
+    "prototype_max_absolute_difference": 4.341825842857361e-06,
+    "decision": "Reject. The roughly 0.15-second one-time saving is much smaller than the cache-hit gain and changes floating-point prototypes, so it is not worth perturbing the frozen output path."
+  },
+  "decision": "Accept an optional fingerprinted roster cache for repeated runs with the same checkpoint, roster, and numerical settings. It removes 71.5% of measured matcher startup and 2.6% of the paired 600-frame full command while preserving the prototype tensor exactly and every downstream semantic output. Keep cache creation optional because one-off runs receive no hit benefit and the cache is hardware/runtime specific by design."
+}

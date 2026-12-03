@@ -1,0 +1,87 @@
+{
+  "question": "Can Apple-MPS detector predictions be transferred once per microbatch and processed by the identical person-only NMS on CPU, avoiding fine-grained MPS synchronization without changing boxes or tracks?",
+  "implementation": {
+    "flag": "--detector-cpu-nms",
+    "default": false,
+    "behavior": "For each synchronous detector call, retain the four box channels, the selected person-class score, and any task-specific extra channels; transfer that reduced prediction microbatch once to CPU; then invoke the installed Ultralytics non_max_suppression function with equivalent one-class confidence and IoU arguments. BoT-SORT still updates once per frame in order.",
+    "scope": "Apple MPS only; other devices are rejected by CLI validation."
+  },
+  "detector_tracker_microbenchmark_120_frames": {
+    "configuration": "YOLO11s, 640 pixels, confidence 0.15, configs/botsort_no_gmc.yaml, detector batch size 4",
+    "mps_nms_seconds": [1.6934009579999838, 1.6926942910067737, 1.6932770839921432, 1.6943325409956742],
+    "cpu_nms_seconds": [1.4707412499992643, 1.4708062919962686, 1.4714413750043605, 1.4728252500062808],
+    "mps_nms_median_seconds": 1.6933390209960635,
+    "cpu_nms_median_seconds": 1.4711238335003145,
+    "throughput_increase_percent": 15.11,
+    "every_track_id_and_integer_box_exactly_equal": true
+  },
+  "full_pipeline": {
+    "shared_configuration": [
+      "YOLO11s at 640 pixels and confidence 0.15",
+      "configs/botsort_no_gmc.yaml with detector batch size 4",
+      "MPS FP16 ReID batch size 32",
+      "--sample-every 10 --named-sample-every 30",
+      "--number-pending-reid-sample-every 30",
+      "--min-crop-side 60 --named-min-crop-side 80",
+      "hard-vote JNR with --require-ocr-number and post-confirmation early stop",
+      "roster cache hit and asynchronous FFmpeg x264 output"
+    ],
+    "vit_b16_600_frames": {
+      "mps_nms_processing_fps": 24.643147416433287,
+      "cpu_nms_processing_fps": 25.90,
+      "throughput_increase_percent": 5.1,
+      "semantic_prediction_payload_equal": true,
+      "mp4_sha256_equal": true
+    },
+    "vit_b32_600_frames": {
+      "mps_nms_processing_fps": 31.322570616186027,
+      "cpu_nms_processing_fps": 33.44,
+      "throughput_increase_percent": 6.76,
+      "semantic_prediction_payload_equal": true,
+      "mp4_sha256_equal": true
+    },
+    "vit_b32_1800_frames": {
+      "mps_nms_processing_fps": 29.886858420408338,
+      "cpu_nms_processing_fps": 31.89,
+      "throughput_increase_percent": 6.7,
+      "speedup_vs_original_vitl14_default_gmc": 3.16,
+      "semantic_prediction_payload_equal": true,
+      "track_payload_exactly_equal": true,
+      "mp4_sha256_equal": true,
+      "shared_counts": {
+        "tracks": 191,
+        "named_tracks": 31,
+        "reid_crops": 1291,
+        "number_reader_crops": 1481,
+        "appearance_resets": 2,
+        "raw_duplicate_name_frames": 0,
+        "displayed_duplicate_name_frames": 0
+      }
+    }
+  },
+  "person_logit_transfer_followup": {
+    "question": "After selecting one person class, can unused class logits be removed on MPS before the CPU transfer?",
+    "detector_tracker_120_frames": {
+      "complete_logits_median_seconds": 2.129835396008275,
+      "person_only_logits_median_seconds": 2.1146067500012578,
+      "throughput_increase_percent": 0.72,
+      "every_box_and_track_id_exactly_equal": true
+    },
+    "vit_b32_600_frames": {
+      "complete_logits_fps": 33.38919260299118,
+      "person_only_logits_fps": 33.53,
+      "throughput_increase_percent": 0.42,
+      "semantic_prediction_payload_equal": true,
+      "mp4_sha256_equal": true
+    },
+    "vit_b32_1800_frames": {
+      "complete_logits_fps": 31.655571901652987,
+      "person_only_logits_fps": 31.862176262314385,
+      "throughput_increase_percent": 0.65,
+      "semantic_track_payload_equal": true,
+      "mp4_sha256_equal": true
+    },
+    "decision": "Enable the reduced transfer automatically inside the opt-in CPU-NMS path. The gain is small but consistent across all three screens, and both class-zero and nonzero selected-class handling are covered."
+  },
+  "decision": "Expose CPU NMS as an opt-in Apple-MPS performance setting. It preserves every tested detector box, tracker ID, semantic prediction field, and annotated video byte while adding 5.1-6.8% complete-pipeline throughput. Keep it disabled by default because accelerator/CPU balance and transfer cost are hardware dependent."
+}

@@ -1,0 +1,69 @@
+{
+  "question": "Can the existing train-split number-anchor embeddings provide high-precision hard jersey-number constraints without the external JNR model?",
+  "method": "For each complete tracklet, identity-conditionally pool similarities to the unique roster-number anchors at temperature 10. Confirm the top number only when its margin over the second number reaches a development-selected threshold, then mask identities with other numbers before ranking and Hungarian assignment.",
+  "selection": {
+    "rule": "Require 100% confirmed precision on both train and validation, then maximize joint coverage. End-to-end Rank-1, MRR, and assignment may not regress.",
+    "maximum_wrong_margin": {
+      "train": 0.2105594277381897,
+      "validation": 0.17401069402694702
+    },
+    "chosen_margin": 0.22
+  },
+  "development": {
+    "train": {
+      "units": 1266,
+      "confirmed": 223,
+      "confirmed_precision": 1.0,
+      "confirmed_coverage": 0.17614533965244866,
+      "baseline_rank1": 0.9818325434439179,
+      "candidate_rank1": 0.9818325434439179,
+      "baseline_MRR": 0.9894944707740917,
+      "candidate_MRR": 0.9894944707740917,
+      "baseline_assignment_rank1": 0.981042654028436,
+      "candidate_assignment_rank1": 0.981042654028436
+    },
+    "validation": {
+      "units": 116,
+      "confirmed": 8,
+      "confirmed_precision": 1.0,
+      "confirmed_coverage": 0.06896551724137931,
+      "baseline_rank1": 0.9741379310344828,
+      "candidate_rank1": 0.9741379310344828,
+      "baseline_MRR": 0.9870689655172413,
+      "candidate_MRR": 0.9870689655172413,
+      "baseline_assignment_rank1": 0.9827586206896551,
+      "candidate_assignment_rank1": 0.9827586206896551
+    }
+  },
+  "test": {
+    "units": 183,
+    "confirmed": 3,
+    "confirmed_correct": 3,
+    "confirmed_precision": 1.0,
+    "confirmed_coverage": 0.01639344262295082,
+    "baseline": {
+      "rank1": 0.9781420765027322,
+      "top3": 0.994535519125683,
+      "MRR": 0.9877049180327869,
+      "assignment_rank1": 0.9890710382513661
+    },
+    "candidate": {
+      "rank1": 0.9781420765027322,
+      "top3": 0.994535519125683,
+      "MRR": 0.9877049180327869,
+      "assignment_rank1": 0.9890710382513661
+    },
+    "delta": {
+      "rank1": 0.0,
+      "MRR": 0.0,
+      "assignment_rank1": 0.0
+    }
+  },
+  "accepted": false,
+  "decision": "Reject internal hard number constraints. The threshold was perfectly precise on all splits but coverage collapsed from 17.6% on train to 6.9% on validation and 1.6% on test, and no test rank or assignment changed. A dedicated non-overlapping JNR model is needed for useful number coverage.",
+  "caveats": [
+    "The test split has been reused during project development.",
+    "The external uncertainty-JNR result remains an upper bound because of its SoccerNet training-overlap caveat.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

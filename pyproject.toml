@@ -15,6 +15,7 @@ masks = ["ultralytics>=8.3"]
 video = ["ultralytics>=8.3", "lap>=0.5.12"]
 ocr = ["rapidocr>=3.10", "onnxruntime>=1.20"]
 jnr = ["timm>=1.0.11,<1.1"]
+coreml = ["coremltools==9.0"]
 
 [project.scripts]
 soccer-reid-prepare = "soccer_gif_reid.prepare:main"

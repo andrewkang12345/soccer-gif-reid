@@ -1,0 +1,296 @@
+{
+  "question": "Can detector-free direct OCR on fixed torso views provide safer number constraints than the ordinary general-OCR pipeline?",
+  "selection": "Require 100% validation confirmation precision and metric non-regression; then maximize assignment Rank-1, MRR, Rank-1, confidence threshold, repeated votes, and coverage. Test is opened only for a strict validation improvement.",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "prediction_fingerprint": {
+    "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+    "rapidocr_version": "3.10.0",
+    "preprocess": "direct_recognition_three_torso_views_center80_v1",
+    "views": [
+      [
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      [
+        0.0,
+        0.5
+      ],
+      [
+        0.1,
+        0.55
+      ]
+    ]
+  },
+  "thresholds": [
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "minimum_votes": [
+    2,
+    3
+  ],
+  "validation": {
+    "baseline": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "confirmed_tracklets": 0,
+      "confirmed_coverage": 0.0,
+      "confirmed_precision": null,
+      "constrained_top1_changes": 0,
+      "converged_games": 12,
+      "cycle_games": 0
+    },
+    "sweep": {
+      "threshold_0.6_votes_2": {
+        "rank1": 0.9655172413793104,
+        "top3": 0.9913793103448276,
+        "MRR": 0.9793103448275862,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "confirmed_tracklets": 12,
+        "confirmed_coverage": 0.10344827586206896,
+        "confirmed_precision": 0.9166666666666666,
+        "constrained_top1_changes": 2,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "threshold_0.6_votes_3": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0,
+        "confirmed_tracklets": 8,
+        "confirmed_coverage": 0.06896551724137931,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 1,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "threshold_0.7_votes_2": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0,
+        "confirmed_tracklets": 8,
+        "confirmed_coverage": 0.06896551724137931,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 1,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "threshold_0.7_votes_3": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0,
+        "confirmed_tracklets": 5,
+        "confirmed_coverage": 0.04310344827586207,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 1,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "threshold_0.8_votes_2": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0,
+        "confirmed_tracklets": 7,
+        "confirmed_coverage": 0.0603448275862069,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 1,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "threshold_0.8_votes_3": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9827586206896551,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "confirmed_tracklets": 3,
+        "confirmed_coverage": 0.02586206896551724,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 0,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "threshold_0.9_votes_2": {
+        "rank1": 0.9741379310344828,
+        "top3": 1.0,
+        "MRR": 0.9870689655172413,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0,
+        "confirmed_tracklets": 5,
+        "confirmed_coverage": 0.04310344827586207,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 1,
+        "converged_games": 12,
+        "cycle_games": 0
+      },
+      "threshold_0.9_votes_3": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9827586206896551,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "confirmed_tracklets": 2,
+        "confirmed_coverage": 0.017241379310344827,
+        "confirmed_precision": 1.0,
+        "constrained_top1_changes": 0,
+        "converged_games": 12,
+        "cycle_games": 0
+      }
+    }
+  },
+  "eligible_configs": [
+    [
+      0.6,
+      3
+    ],
+    [
+      0.7,
+      2
+    ],
+    [
+      0.7,
+      3
+    ],
+    [
+      0.8,
+      2
+    ],
+    [
+      0.8,
+      3
+    ],
+    [
+      0.9,
+      2
+    ],
+    [
+      0.9,
+      3
+    ]
+  ],
+  "chosen": {
+    "threshold": 0.9,
+    "minimum_votes": 2
+  },
+  "validation_selected_strict_improvement": true,
+  "test_opened": true,
+  "test": {
+    "baseline": {
+      "rank1": 0.9672131147540983,
+      "top3": 0.994535519125683,
+      "MRR": 0.98224043715847,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "confirmed_tracklets": 0,
+      "confirmed_coverage": 0.0,
+      "confirmed_precision": null,
+      "constrained_top1_changes": 0,
+      "converged_games": 12,
+      "cycle_games": 0
+    },
+    "candidate": {
+      "rank1": 0.9562841530054644,
+      "top3": 0.9836065573770492,
+      "MRR": 0.9726125422846734,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9672131147540983,
+      "confirmed_tracklets": 22,
+      "confirmed_coverage": 0.12021857923497267,
+      "confirmed_precision": 0.9090909090909091,
+      "constrained_top1_changes": 2,
+      "converged_games": 12,
+      "cycle_games": 0
+    },
+    "delta": {
+      "rank1": -0.010928961748633892,
+      "MRR": -0.00962789487379656,
+      "assignment_rank1": -0.021857923497267784
+    },
+    "baseline_errors": [
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "6NtwHZ7F",
+        "assigned": "UVnq6dH9",
+        "confirmed_number": null
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "UVnq6dH9",
+        "assigned": "6NtwHZ7F",
+        "confirmed_number": null
+      }
+    ],
+    "candidate_errors": [
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "truth": "Mgg9oPeM",
+        "assigned": "jwRV63z0",
+        "confirmed_number": 1
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "truth": "WjVDTkpK",
+        "assigned": "Mgg9oPeM",
+        "confirmed_number": null
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "truth": "jwRV63z0",
+        "assigned": "vN7cIkFq",
+        "confirmed_number": null
+      },
+      {
+        "game": "europe_uefa-champions-league/2014-2015/2014-11-04 - 20-00 Zenit Petersburg 1 - 2 Bayer Leverkusen",
+        "truth": "vN7cIkFq",
+        "assigned": "WjVDTkpK",
+        "confirmed_number": null
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "6NtwHZ7F",
+        "assigned": "UVnq6dH9",
+        "confirmed_number": null
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "UVnq6dH9",
+        "assigned": "6NtwHZ7F",
+        "confirmed_number": null
+      }
+    ]
+  },
+  "accepted": false,
+  "decision": "Reject direct RapidOCR constraints: the validation-selected candidate failed the frozen test non-regression or precision gate.",
+  "caveats": [
+    "RapidOCR is a general OCR dependency rather than a soccer-specific reader.",
+    "Coverage is deliberately low because confidence and repeated votes are strict.",
+    "The test split has been reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

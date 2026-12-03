@@ -1,0 +1,263 @@
+{
+  "selection": {
+    "split": "val",
+    "rates": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "thresholds": [
+      -1.0,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55
+    ],
+    "keep_fractions": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "clean_requirement": "every train and validation rank and assignment decision unchanged, with at most 10% clean trigger rate",
+    "maximum_clean_trigger_rate": 0.1,
+    "chosen_similarity_threshold": 0.35,
+    "chosen_keep_fraction": 0.7
+  },
+  "recipe": {
+    "photo_weight": 0.4,
+    "score_pool_temperature": 10,
+    "score_normalization": "sinkhorn40x20"
+  },
+  "seeds": 20,
+  "splits": {
+    "val": {
+      "0.0": {
+        "baseline": {
+          "rank1": 0.9396551724137933,
+          "MRR": 0.9669540229885059,
+          "assignment_rank1": 0.9396551724137933,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 1.1102230246251565e-16,
+          "assignment_seed_std": 1.1102230246251565e-16
+        },
+        "robust": {
+          "rank1": 0.9396551724137933,
+          "MRR": 0.9669540229885059,
+          "assignment_rank1": 0.9396551724137933,
+          "trigger_rate": 0.09482758620689655,
+          "rank1_seed_std": 1.1102230246251565e-16,
+          "assignment_seed_std": 1.1102230246251565e-16
+        },
+        "rank1_delta": 0.0,
+        "MRR_delta": 0.0,
+        "assignment_rank1_delta": 0.0
+      },
+      "0.1": {
+        "baseline": {
+          "rank1": 0.8512931034482758,
+          "MRR": 0.916824712643678,
+          "assignment_rank1": 0.8551724137931036,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.025114926089581407,
+          "assignment_seed_std": 0.029310344827586224
+        },
+        "robust": {
+          "rank1": 0.8525862068965517,
+          "MRR": 0.91816091954023,
+          "assignment_rank1": 0.8581896551724137,
+          "trigger_rate": 0.35172413793103446,
+          "rank1_seed_std": 0.029474691374618563,
+          "assignment_seed_std": 0.030536595265618142
+        },
+        "rank1_delta": 0.001293103448275934,
+        "MRR_delta": 0.0013362068965520058,
+        "assignment_rank1_delta": 0.0030172413793101427
+      },
+      "0.2": {
+        "baseline": {
+          "rank1": 0.8310344827586207,
+          "MRR": 0.9026693349753696,
+          "assignment_rank1": 0.8366379310344827,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.02533954906327426,
+          "assignment_seed_std": 0.032425140163543566
+        },
+        "robust": {
+          "rank1": 0.8452586206896552,
+          "MRR": 0.9125574712643678,
+          "assignment_rank1": 0.8508620689655173,
+          "trigger_rate": 0.47284482758620694,
+          "rank1_seed_std": 0.02942106370100264,
+          "assignment_seed_std": 0.03778380517381229
+        },
+        "rank1_delta": 0.014224137931034497,
+        "MRR_delta": 0.009888136288998206,
+        "assignment_rank1_delta": 0.014224137931034608
+      },
+      "0.3": {
+        "baseline": {
+          "rank1": 0.7943965517241379,
+          "MRR": 0.8807691912972085,
+          "assignment_rank1": 0.7974137931034482,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.023808559447657716,
+          "assignment_seed_std": 0.029925094754672043
+        },
+        "robust": {
+          "rank1": 0.8142241379310345,
+          "MRR": 0.8942528735632184,
+          "assignment_rank1": 0.8211206896551724,
+          "trigger_rate": 0.5413793103448276,
+          "rank1_seed_std": 0.027596307418119165,
+          "assignment_seed_std": 0.02921828850014195
+        },
+        "rank1_delta": 0.01982758620689662,
+        "MRR_delta": 0.013483682266009822,
+        "assignment_rank1_delta": 0.0237068965517242
+      },
+      "0.4": {
+        "baseline": {
+          "rank1": 0.7775862068965518,
+          "MRR": 0.8694658251231526,
+          "assignment_rank1": 0.7857758620689654,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.033786065417699004,
+          "assignment_seed_std": 0.0405516178452747
+        },
+        "robust": {
+          "rank1": 0.7900862068965517,
+          "MRR": 0.8783625821018062,
+          "assignment_rank1": 0.7887931034482759,
+          "trigger_rate": 0.6012931034482759,
+          "rank1_seed_std": 0.042694177661399164,
+          "assignment_seed_std": 0.04374522226332852
+        },
+        "rank1_delta": 0.012499999999999956,
+        "MRR_delta": 0.008896756978653553,
+        "assignment_rank1_delta": 0.0030172413793104758
+      }
+    },
+    "test": {
+      "0.0": {
+        "baseline": {
+          "rank1": 0.9344262295081969,
+          "MRR": 0.9605646630236793,
+          "assignment_rank1": 0.9398907103825136,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 1.1102230246251565e-16,
+          "assignment_seed_std": 1.1102230246251565e-16
+        },
+        "robust": {
+          "rank1": 0.9344262295081969,
+          "MRR": 0.9605646630236793,
+          "assignment_rank1": 0.9398907103825136,
+          "trigger_rate": 0.043715846994535526,
+          "rank1_seed_std": 1.1102230246251565e-16,
+          "assignment_seed_std": 1.1102230246251565e-16
+        },
+        "rank1_delta": 0.0,
+        "MRR_delta": 0.0,
+        "assignment_rank1_delta": 0.0
+      },
+      "0.1": {
+        "baseline": {
+          "rank1": 0.8453551912568307,
+          "MRR": 0.9072348742635625,
+          "assignment_rank1": 0.8565573770491804,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.01728884373722006,
+          "assignment_seed_std": 0.028545048459817885
+        },
+        "robust": {
+          "rank1": 0.8592896174863387,
+          "MRR": 0.915150581810418,
+          "assignment_rank1": 0.8642076502732241,
+          "trigger_rate": 0.305464480874317,
+          "rank1_seed_std": 0.017095617716896876,
+          "assignment_seed_std": 0.02700775101832127
+        },
+        "rank1_delta": 0.013934426229508023,
+        "MRR_delta": 0.007915707546855444,
+        "assignment_rank1_delta": 0.007650273224043658
+      },
+      "0.2": {
+        "baseline": {
+          "rank1": 0.8243169398907103,
+          "MRR": 0.8943751459530146,
+          "assignment_rank1": 0.839344262295082,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.024209253792380946,
+          "assignment_seed_std": 0.03427410225260485
+        },
+        "robust": {
+          "rank1": 0.853551912568306,
+          "MRR": 0.9116653489194473,
+          "assignment_rank1": 0.8590163934426231,
+          "trigger_rate": 0.4142076502732241,
+          "rank1_seed_std": 0.019747880873871727,
+          "assignment_seed_std": 0.031085164269569157
+        },
+        "rank1_delta": 0.029234972677595672,
+        "MRR_delta": 0.01729020296643269,
+        "assignment_rank1_delta": 0.019672131147541183
+      },
+      "0.3": {
+        "baseline": {
+          "rank1": 0.8128415300546447,
+          "MRR": 0.886873637898228,
+          "assignment_rank1": 0.8265027322404371,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.026651601495653838,
+          "assignment_seed_std": 0.029522107629746323
+        },
+        "robust": {
+          "rank1": 0.8527322404371585,
+          "MRR": 0.9095132955993612,
+          "assignment_rank1": 0.8549180327868852,
+          "trigger_rate": 0.48743169398907094,
+          "rank1_seed_std": 0.019201644623840518,
+          "assignment_seed_std": 0.027835348981660218
+        },
+        "rank1_delta": 0.039890710382513794,
+        "MRR_delta": 0.022639657701133187,
+        "assignment_rank1_delta": 0.02841530054644803
+      },
+      "0.4": {
+        "baseline": {
+          "rank1": 0.7778688524590165,
+          "MRR": 0.8637079867612654,
+          "assignment_rank1": 0.8060109289617486,
+          "trigger_rate": 0.0,
+          "rank1_seed_std": 0.024818310184411958,
+          "assignment_seed_std": 0.03501107864402481
+        },
+        "robust": {
+          "rank1": 0.8193989071038251,
+          "MRR": 0.8884961099920117,
+          "assignment_rank1": 0.831967213114754,
+          "trigger_rate": 0.5532786885245902,
+          "rank1_seed_std": 0.025010075905561258,
+          "assignment_seed_std": 0.03002358056808184
+        },
+        "rank1_delta": 0.041530054644808634,
+        "MRR_delta": 0.024788123230746306,
+        "assignment_rank1_delta": 0.025956284153005327
+      }
+    }
+  },
+  "caveats": [
+    "Contamination is synthetic and uses labelled same-match players.",
+    "Ground-truth player-match groups are not tracker-generated tracklets.",
+    "The test split was reused during project development.",
+    "The filter remains opt-in because contamination is synthetic, despite exact clean validation/test metrics."
+  ]
+}

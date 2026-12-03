@@ -1,0 +1,473 @@
+{
+  "selection": "Weight selected on validation assignment Rank-1, then MRR, Rank-1, and the smallest weight; test scored once.",
+  "policy": "Use the initial factorized-score Sinkhorn top-1 team labels to average match-kit color prototypes, then add a soft color score and rerun Sinkhorn/Hungarian. Ordinary independent ranking remains unchanged.",
+  "checkpoint": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/best.pt",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "weights": [
+    0.0,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.125,
+    0.15,
+    0.175,
+    0.2
+  ],
+  "chosen_weight": 0.1,
+  "validation": {
+    "0.0": {
+      "rank1": 0.9568965517241379,
+      "top3": 1.0,
+      "MRR": 0.978448275862069,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "dtoEGjd5",
+          "assigned": "phM8NElP",
+          "truth_team": "Sunderland",
+          "assigned_team": "Manchester United"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "phM8NElP",
+          "assigned": "dtoEGjd5",
+          "truth_team": "Manchester United",
+          "assigned_team": "Sunderland"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.025": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "dtoEGjd5",
+          "assigned": "phM8NElP",
+          "truth_team": "Sunderland",
+          "assigned_team": "Manchester United"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "phM8NElP",
+          "assigned": "dtoEGjd5",
+          "truth_team": "Manchester United",
+          "assigned_team": "Sunderland"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.05": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "dtoEGjd5",
+          "assigned": "phM8NElP",
+          "truth_team": "Sunderland",
+          "assigned_team": "Manchester United"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "phM8NElP",
+          "assigned": "dtoEGjd5",
+          "truth_team": "Manchester United",
+          "assigned_team": "Sunderland"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.075": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9655172413793104,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "dtoEGjd5",
+          "assigned": "phM8NElP",
+          "truth_team": "Sunderland",
+          "assigned_team": "Manchester United"
+        },
+        {
+          "game": "england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland",
+          "truth": "phM8NElP",
+          "assigned": "dtoEGjd5",
+          "truth_team": "Manchester United",
+          "assigned_team": "Sunderland"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.1": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.125": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.15": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.175": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    },
+    "0.2": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "seeded_teams": 23,
+      "seeded_tracklets": 113,
+      "described_tracklets": 113,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga"
+        }
+      ]
+    }
+  },
+  "test": {
+    "baseline_factorized_matrix": {
+      "rank1": 0.9508196721311475,
+      "top3": 0.9890710382513661,
+      "MRR": 0.9704007285974499,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9781420765027322,
+      "seeded_teams": 25,
+      "seeded_tracklets": 177,
+      "described_tracklets": 177,
+      "errors": [
+        {
+          "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+          "truth": "Aexbrioc",
+          "assigned": "xKyjFkf6",
+          "truth_team": "AC Milan",
+          "assigned_team": "Inter"
+        },
+        {
+          "game": "italy_serie-a/2014-2015/2015-04-19 - 21-45 Inter 0 - 0 AC Milan",
+          "truth": "xKyjFkf6",
+          "assigned": "Aexbrioc",
+          "truth_team": "Inter",
+          "assigned_team": "AC Milan"
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "assigned": "UVnq6dH9",
+          "truth_team": "AS Roma",
+          "assigned_team": "Atalanta"
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "UVnq6dH9",
+          "assigned": "6NtwHZ7F",
+          "truth_team": "Atalanta",
+          "assigned_team": "AS Roma"
+        }
+      ]
+    },
+    "self_seeded_team_color_matrix": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.994535519125683,
+      "MRR": 0.9795081967213115,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "seeded_teams": 25,
+      "seeded_tracklets": 177,
+      "described_tracklets": 177,
+      "errors": [
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "assigned": "UVnq6dH9",
+          "truth_team": "AS Roma",
+          "assigned_team": "Atalanta"
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "UVnq6dH9",
+          "assigned": "6NtwHZ7F",
+          "truth_team": "Atalanta",
+          "assigned_team": "AS Roma"
+        }
+      ]
+    },
+    "assignment_only_policy": {
+      "independent_rank1": 0.9617486338797814,
+      "independent_MRR": 0.9766848816029144,
+      "assignment_rank1": 0.9890710382513661
+    }
+  },
+  "paired_player_bootstrap": {
+    "rank1": {
+      "delta": 0.010928961748633892,
+      "ci95": [
+        -0.010989010989011061,
+        0.03825136612021862
+      ]
+    },
+    "top3": {
+      "delta": 0.005464480874316946,
+      "ci95": [
+        0.0,
+        0.016483516483516536
+      ]
+    },
+    "MRR": {
+      "delta": 0.00910746812386165,
+      "ci95": [
+        -0.004120879120879217,
+        0.02426739926739918
+      ]
+    }
+  },
+  "paired_match_bootstrap": {
+    "rank1": {
+      "delta": 0.010928961748633892,
+      "ci95": [
+        -0.016759776536312887,
+        0.042424242424242364
+      ]
+    },
+    "top3": {
+      "delta": 0.005464480874316946,
+      "ci95": [
+        0.0,
+        0.017243870839146896
+      ]
+    },
+    "MRR": {
+      "delta": 0.00910746812386165,
+      "ci95": [
+        -0.007102272727272707,
+        0.028987060041407973
+      ]
+    }
+  },
+  "assignment_clustered_intervals": {
+    "players": {
+      "difference": 0.010928961748633892,
+      "ci95": [
+        0.0,
+        0.027472527472527486
+      ],
+      "clusters": 182
+    },
+    "games": {
+      "difference": 0.010928961748633892,
+      "ci95": [
+        0.0,
+        0.0344877416782938
+      ],
+      "clusters": 12
+    }
+  },
+  "recipe": {
+    "local_feature_weight": 0.4,
+    "factorized_assignment_photo_weight": 0.3,
+    "score_pool_temperature": 10,
+    "score_normalization": "sinkhorn40x20",
+    "self_seeded_team_color_weight": 0.1
+  },
+  "caveats": [
+    "This policy is valid only for verified complete-tracklet batches.",
+    "The cue assumes roster team metadata and at least two seeded teams in a match.",
+    "Initial prediction errors can contaminate the self-seeded kit prototypes.",
+    "The test split was reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

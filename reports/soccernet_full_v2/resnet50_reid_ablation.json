@@ -1,0 +1,52 @@
+{
+  "selection": "Test whether a frozen ImageNet ResNet-50 plus the same 2048-to-768 soccer projection-head training protocol can replace the compute-heavy CLIP ViT-L/14 ReID backbone.",
+  "data": {
+    "relocated_manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+    "source_manifest_sha256": "4f9de598127cd103783728c1127ab00db84ec23193c85ce6284f04ab6cca1ab6",
+    "split_counts_verified_against_frozen_audit": true
+  },
+  "encoder": "torchvision ResNet50 IMAGENET1K_V2",
+  "training": {
+    "backbone": "frozen",
+    "projection": "2048 -> 512 -> 768 with batch normalization",
+    "epochs": 30,
+    "steps_per_epoch": 500,
+    "selection": "whole-split validation photo mAP",
+    "selected_epoch": 15,
+    "matched_batches": "Same deterministic match-balanced batch generator used by the DINOv2 comparison"
+  },
+  "metrics": {
+    "frozen_resnet50": {
+      "validation_rank1": 0.011505273250239693,
+      "validation_mAP": 0.03405294080190719,
+      "test_rank1": 0.008977900552486187,
+      "test_mAP": 0.014804864755245653
+    },
+    "resnet50_soccer_projection": {
+      "validation_rank1": 0.03547459252157239,
+      "validation_mAP": 0.05159716807896945,
+      "test_rank1": 0.011740331491712707,
+      "test_mAP": 0.021199714579560443
+    },
+    "selected_clip_vitl14": {
+      "test_rank1": 0.07803867403314917,
+      "test_mAP": 0.08959516075967319
+    }
+  },
+  "runtime": {
+    "device": "Apple MPS with FP16 autocast",
+    "images": 128,
+    "batch_size": 32,
+    "clip_vitl14_median_seconds": 7.138910208996094,
+    "resnet50_median_seconds": 0.9317998750047991,
+    "clip_vitl14_crops_per_second": 17.92990754228858,
+    "resnet50_crops_per_second": 137.36855244731683,
+    "resnet50_speedup": 7.661420011415355
+  },
+  "decision": "Reject ResNet-50 as the main ReID replacement. It is 7.66x faster in the crop benchmark, but the trained projection reaches only 1.17% test Rank-1 and 2.12% mAP versus 7.80% and 8.96% for the selected CLIP model.",
+  "caveats": [
+    "Only the projection head was trained; fine-tuning the ResNet backbone could improve accuracy but would require a separate controlled training run.",
+    "The pure appearance benchmark is difficult and does not include downstream jersey-number constraints.",
+    "Runtime is a warmed three-repeat local MPS microbenchmark."
+  ]
+}

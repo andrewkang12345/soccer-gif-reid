@@ -1,0 +1,57 @@
+{
+  "selection": "Preserve the final two soccer-finetuned CLIP ViT-L/14 transformer blocks and test skipping generic blocks immediately before them. Use a 128-image screen first, then run matched full validation only for the least aggressive one-block candidate.",
+  "checkpoint": "runs/soccernet_full_v8/best.pt",
+  "device": "Apple MPS with FP16 autocast",
+  "screen_128_images": {
+    "full_seconds": 7.037326541998482,
+    "candidates": {
+      "drop_1_before_final_2": {
+        "seconds": 6.750288458002615,
+        "speedup": 1.0425223434200914,
+        "embedding_cosine_mean_vs_full": 0.9120386242866516,
+        "embedding_cosine_min_vs_full": 0.7640025615692139,
+        "within_batch_nearest_neighbor_agreement": 0.5
+      },
+      "drop_2_before_final_2": {
+        "seconds": 6.459935250000854,
+        "embedding_cosine_mean_vs_full": 0.8564403057098389,
+        "embedding_cosine_min_vs_full": 0.6887732744216919,
+        "within_batch_nearest_neighbor_agreement": 0.4609375
+      },
+      "drop_4_before_final_2": {
+        "seconds": 5.875854790996527,
+        "embedding_cosine_mean_vs_full": 0.7360880374908447,
+        "embedding_cosine_min_vs_full": 0.4673463702201843,
+        "within_batch_nearest_neighbor_agreement": 0.3046875
+      },
+      "drop_6_before_final_2": {
+        "seconds": 5.290868791998946,
+        "embedding_cosine_mean_vs_full": 0.49854806065559387,
+        "embedding_cosine_min_vs_full": 0.18472251296043396,
+        "within_batch_nearest_neighbor_agreement": 0.140625
+      }
+    }
+  },
+  "matched_validation": {
+    "queries": 1043,
+    "gallery_images": 324,
+    "full": {
+      "seconds": 82.46063904200128,
+      "rank1": 0.12751677852348994,
+      "mAP": 0.15981225715330513
+    },
+    "drop_1_before_final_2": {
+      "seconds": 79.17646216599678,
+      "rank1": 0.09204218600191755,
+      "mAP": 0.13099689600374467,
+      "rank1_change": -0.03547459252157239,
+      "mAP_change": -0.02881536114956046
+    }
+  },
+  "decision": "Reject block pruning. Even the least aggressive candidate loses 3.55 Rank-1 points and 2.88 mAP points on validation for only about 4% ReID-stage speedup; more aggressive candidates already show substantially larger embedding drift.",
+  "caveats": [
+    "The candidate reuses the existing projection head without retraining.",
+    "Training a new head or fine-tuning the pruned transformer would be a separate model-training experiment, not a drop-in inference optimization.",
+    "The same audited development validation split is used for model selection."
+  ]
+}

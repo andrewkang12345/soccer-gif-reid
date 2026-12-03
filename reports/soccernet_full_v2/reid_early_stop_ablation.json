@@ -1,0 +1,2091 @@
+{
+  "selection": "For each check batch, keep policies that exactly match all full-tracklet validation metrics under six deterministic frame orders, minimize mean encoded frames, then select the batch with the fastest warmed natural-order validation runtime. Test is scored once.",
+  "policy": "Encode naturally sorted tracklet frames in small batches; stop after the pooled top-1 identity repeats for the selected number of checks.",
+  "chosen": {
+    "batch_size": 2,
+    "stable_checks": 3,
+    "min_margin": 0.0
+  },
+  "full_validation": {
+    "metrics": {
+      "rank1": 1.0,
+      "top3": 1.0,
+      "MRR": 1.0,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 1.0,
+      "pre_constraint": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 1.0
+      }
+    },
+    "compute": {
+      "input_frames": 1043,
+      "processed_frames": 1043,
+      "skipped_frames": 0,
+      "stopped_tracklets": 0,
+      "tracklets": 116,
+      "fraction_saved": 0.0
+    }
+  },
+  "validation_order_stress": [
+    "natural",
+    "reverse",
+    "even-odd",
+    "outside-in",
+    "hash-1",
+    "hash-2"
+  ],
+  "validation_candidates": [
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.0,
+      "eligible": false,
+      "failed_orders": [
+        "reverse",
+        "outside-in",
+        "hash-1"
+      ],
+      "processed_frames_by_order": {
+        "natural": 442,
+        "reverse": 465,
+        "even-odd": 450,
+        "outside-in": 458,
+        "hash-1": 466,
+        "hash-2": 456
+      },
+      "mean_processed_frames": 456.1666666666667
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.005,
+      "eligible": false,
+      "failed_orders": [
+        "reverse",
+        "outside-in",
+        "hash-1"
+      ],
+      "processed_frames_by_order": {
+        "natural": 452,
+        "reverse": 476,
+        "even-odd": 462,
+        "outside-in": 465,
+        "hash-1": 478,
+        "hash-2": 460
+      },
+      "mean_processed_frames": 465.5
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.01,
+      "eligible": false,
+      "failed_orders": [
+        "reverse",
+        "outside-in",
+        "hash-1"
+      ],
+      "processed_frames_by_order": {
+        "natural": 461,
+        "reverse": 495,
+        "even-odd": 471,
+        "outside-in": 474,
+        "hash-1": 502,
+        "hash-2": 487
+      },
+      "mean_processed_frames": 481.6666666666667
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.02,
+      "eligible": false,
+      "failed_orders": [
+        "reverse",
+        "outside-in",
+        "hash-1"
+      ],
+      "processed_frames_by_order": {
+        "natural": 491,
+        "reverse": 518,
+        "even-odd": 501,
+        "outside-in": 501,
+        "hash-1": 545,
+        "hash-2": 520
+      },
+      "mean_processed_frames": 512.6666666666666
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.03,
+      "eligible": false,
+      "failed_orders": [
+        "reverse",
+        "hash-1"
+      ],
+      "processed_frames_by_order": {
+        "natural": 516,
+        "reverse": 576,
+        "even-odd": 527,
+        "outside-in": 568,
+        "hash-1": 588,
+        "hash-2": 532
+      },
+      "mean_processed_frames": 551.1666666666666
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.04,
+      "eligible": false,
+      "failed_orders": [
+        "reverse",
+        "hash-1"
+      ],
+      "processed_frames_by_order": {
+        "natural": 544,
+        "reverse": 643,
+        "even-odd": 564,
+        "outside-in": 602,
+        "hash-1": 623,
+        "hash-2": 549
+      },
+      "mean_processed_frames": 587.5
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.05,
+      "eligible": false,
+      "failed_orders": [
+        "reverse",
+        "hash-1"
+      ],
+      "processed_frames_by_order": {
+        "natural": 571,
+        "reverse": 647,
+        "even-odd": 606,
+        "outside-in": 638,
+        "hash-1": 646,
+        "hash-2": 579
+      },
+      "mean_processed_frames": 614.5
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 618,
+        "reverse": 719,
+        "even-odd": 683,
+        "outside-in": 713,
+        "hash-1": 715,
+        "hash-2": 649
+      },
+      "mean_processed_frames": 682.8333333333334
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 725,
+        "reverse": 810,
+        "even-odd": 768,
+        "outside-in": 789,
+        "hash-1": 783,
+        "hash-2": 722
+      },
+      "mean_processed_frames": 766.1666666666666
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 2,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 880,
+        "reverse": 963,
+        "even-odd": 881,
+        "outside-in": 927,
+        "hash-1": 922,
+        "hash-2": 868
+      },
+      "mean_processed_frames": 906.8333333333334
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 592,
+        "reverse": 651,
+        "even-odd": 623,
+        "outside-in": 634,
+        "hash-1": 641,
+        "hash-2": 640
+      },
+      "mean_processed_frames": 630.1666666666666
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 596,
+        "reverse": 653,
+        "even-odd": 627,
+        "outside-in": 634,
+        "hash-1": 649,
+        "hash-2": 640
+      },
+      "mean_processed_frames": 633.1666666666666
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 605,
+        "reverse": 666,
+        "even-odd": 632,
+        "outside-in": 637,
+        "hash-1": 671,
+        "hash-2": 656
+      },
+      "mean_processed_frames": 644.5
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 626,
+        "reverse": 700,
+        "even-odd": 666,
+        "outside-in": 664,
+        "hash-1": 682,
+        "hash-2": 677
+      },
+      "mean_processed_frames": 669.1666666666666
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 659,
+        "reverse": 725,
+        "even-odd": 675,
+        "outside-in": 708,
+        "hash-1": 715,
+        "hash-2": 696
+      },
+      "mean_processed_frames": 696.3333333333334
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 664,
+        "reverse": 773,
+        "even-odd": 687,
+        "outside-in": 712,
+        "hash-1": 734,
+        "hash-2": 708
+      },
+      "mean_processed_frames": 713.0
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 685,
+        "reverse": 791,
+        "even-odd": 725,
+        "outside-in": 743,
+        "hash-1": 746,
+        "hash-2": 729
+      },
+      "mean_processed_frames": 736.5
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 748,
+        "reverse": 851,
+        "even-odd": 757,
+        "outside-in": 802,
+        "hash-1": 790,
+        "hash-2": 772
+      },
+      "mean_processed_frames": 786.6666666666666
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 818,
+        "reverse": 901,
+        "even-odd": 843,
+        "outside-in": 851,
+        "hash-1": 860,
+        "hash-2": 835
+      },
+      "mean_processed_frames": 851.3333333333334
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 3,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 950,
+        "reverse": 987,
+        "even-odd": 944,
+        "outside-in": 965,
+        "hash-1": 958,
+        "hash-2": 950
+      },
+      "mean_processed_frames": 959.0
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 725,
+        "reverse": 767,
+        "even-odd": 757,
+        "outside-in": 759,
+        "hash-1": 782,
+        "hash-2": 753
+      },
+      "mean_processed_frames": 757.1666666666666
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 731,
+        "reverse": 782,
+        "even-odd": 761,
+        "outside-in": 762,
+        "hash-1": 800,
+        "hash-2": 753
+      },
+      "mean_processed_frames": 764.8333333333334
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 738,
+        "reverse": 792,
+        "even-odd": 771,
+        "outside-in": 762,
+        "hash-1": 800,
+        "hash-2": 772
+      },
+      "mean_processed_frames": 772.5
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 761,
+        "reverse": 819,
+        "even-odd": 792,
+        "outside-in": 772,
+        "hash-1": 819,
+        "hash-2": 779
+      },
+      "mean_processed_frames": 790.3333333333334
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 770,
+        "reverse": 826,
+        "even-odd": 798,
+        "outside-in": 804,
+        "hash-1": 843,
+        "hash-2": 792
+      },
+      "mean_processed_frames": 805.5
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 770,
+        "reverse": 862,
+        "even-odd": 809,
+        "outside-in": 812,
+        "hash-1": 843,
+        "hash-2": 805
+      },
+      "mean_processed_frames": 816.8333333333334
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 783,
+        "reverse": 892,
+        "even-odd": 840,
+        "outside-in": 835,
+        "hash-1": 849,
+        "hash-2": 824
+      },
+      "mean_processed_frames": 837.1666666666666
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 832,
+        "reverse": 909,
+        "even-odd": 864,
+        "outside-in": 873,
+        "hash-1": 880,
+        "hash-2": 861
+      },
+      "mean_processed_frames": 869.8333333333334
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 872,
+        "reverse": 948,
+        "even-odd": 911,
+        "outside-in": 909,
+        "hash-1": 911,
+        "hash-2": 929
+      },
+      "mean_processed_frames": 913.3333333333334
+    },
+    {
+      "batch_size": 2,
+      "stable_checks": 4,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 992,
+        "reverse": 1014,
+        "even-odd": 975,
+        "outside-in": 994,
+        "hash-1": 999,
+        "hash-2": 975
+      },
+      "mean_processed_frames": 991.5
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 710,
+        "reverse": 752,
+        "even-odd": 744,
+        "outside-in": 732,
+        "hash-1": 766,
+        "hash-2": 726
+      },
+      "mean_processed_frames": 738.3333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 720,
+        "reverse": 757,
+        "even-odd": 752,
+        "outside-in": 739,
+        "hash-1": 786,
+        "hash-2": 726
+      },
+      "mean_processed_frames": 746.6666666666666
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 728,
+        "reverse": 769,
+        "even-odd": 764,
+        "outside-in": 743,
+        "hash-1": 790,
+        "hash-2": 742
+      },
+      "mean_processed_frames": 756.0
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 752,
+        "reverse": 797,
+        "even-odd": 785,
+        "outside-in": 758,
+        "hash-1": 813,
+        "hash-2": 759
+      },
+      "mean_processed_frames": 777.3333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 763,
+        "reverse": 812,
+        "even-odd": 804,
+        "outside-in": 794,
+        "hash-1": 836,
+        "hash-2": 773
+      },
+      "mean_processed_frames": 797.0
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 768,
+        "reverse": 859,
+        "even-odd": 817,
+        "outside-in": 800,
+        "hash-1": 836,
+        "hash-2": 790
+      },
+      "mean_processed_frames": 811.6666666666666
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 778,
+        "reverse": 887,
+        "even-odd": 838,
+        "outside-in": 831,
+        "hash-1": 840,
+        "hash-2": 809
+      },
+      "mean_processed_frames": 830.5
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 835,
+        "reverse": 907,
+        "even-odd": 864,
+        "outside-in": 871,
+        "hash-1": 875,
+        "hash-2": 859
+      },
+      "mean_processed_frames": 868.5
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 870,
+        "reverse": 943,
+        "even-odd": 911,
+        "outside-in": 908,
+        "hash-1": 907,
+        "hash-2": 928
+      },
+      "mean_processed_frames": 911.1666666666666
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 2,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 998,
+        "reverse": 1014,
+        "even-odd": 977,
+        "outside-in": 993,
+        "hash-1": 1002,
+        "hash-2": 979
+      },
+      "mean_processed_frames": 993.8333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 876,
+        "reverse": 901,
+        "even-odd": 903,
+        "outside-in": 880,
+        "hash-1": 917,
+        "hash-2": 886
+      },
+      "mean_processed_frames": 893.8333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 877,
+        "reverse": 909,
+        "even-odd": 903,
+        "outside-in": 880,
+        "hash-1": 917,
+        "hash-2": 887
+      },
+      "mean_processed_frames": 895.5
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 878,
+        "reverse": 909,
+        "even-odd": 916,
+        "outside-in": 884,
+        "hash-1": 917,
+        "hash-2": 899
+      },
+      "mean_processed_frames": 900.5
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 886,
+        "reverse": 948,
+        "even-odd": 918,
+        "outside-in": 885,
+        "hash-1": 924,
+        "hash-2": 899
+      },
+      "mean_processed_frames": 910.0
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 890,
+        "reverse": 949,
+        "even-odd": 922,
+        "outside-in": 908,
+        "hash-1": 938,
+        "hash-2": 899
+      },
+      "mean_processed_frames": 917.6666666666666
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 890,
+        "reverse": 969,
+        "even-odd": 930,
+        "outside-in": 912,
+        "hash-1": 938,
+        "hash-2": 910
+      },
+      "mean_processed_frames": 924.8333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 897,
+        "reverse": 973,
+        "even-odd": 934,
+        "outside-in": 927,
+        "hash-1": 941,
+        "hash-2": 914
+      },
+      "mean_processed_frames": 931.0
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 928,
+        "reverse": 996,
+        "even-odd": 944,
+        "outside-in": 959,
+        "hash-1": 967,
+        "hash-2": 941
+      },
+      "mean_processed_frames": 955.8333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 981,
+        "reverse": 1012,
+        "even-odd": 979,
+        "outside-in": 993,
+        "hash-1": 993,
+        "hash-2": 979
+      },
+      "mean_processed_frames": 989.5
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 3,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1018,
+        "reverse": 1030,
+        "even-odd": 997,
+        "outside-in": 1018,
+        "hash-1": 1023,
+        "hash-2": 1006
+      },
+      "mean_processed_frames": 1015.3333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 959,
+        "reverse": 972,
+        "even-odd": 977,
+        "outside-in": 961,
+        "hash-1": 988,
+        "hash-2": 966
+      },
+      "mean_processed_frames": 970.5
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 959,
+        "reverse": 976,
+        "even-odd": 981,
+        "outside-in": 961,
+        "hash-1": 988,
+        "hash-2": 966
+      },
+      "mean_processed_frames": 971.8333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 963,
+        "reverse": 980,
+        "even-odd": 985,
+        "outside-in": 961,
+        "hash-1": 988,
+        "hash-2": 966
+      },
+      "mean_processed_frames": 973.8333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 963,
+        "reverse": 1008,
+        "even-odd": 988,
+        "outside-in": 966,
+        "hash-1": 989,
+        "hash-2": 966
+      },
+      "mean_processed_frames": 980.0
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 967,
+        "reverse": 1014,
+        "even-odd": 988,
+        "outside-in": 987,
+        "hash-1": 999,
+        "hash-2": 966
+      },
+      "mean_processed_frames": 986.8333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 967,
+        "reverse": 1017,
+        "even-odd": 988,
+        "outside-in": 987,
+        "hash-1": 999,
+        "hash-2": 966
+      },
+      "mean_processed_frames": 987.3333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 971,
+        "reverse": 1017,
+        "even-odd": 988,
+        "outside-in": 995,
+        "hash-1": 999,
+        "hash-2": 966
+      },
+      "mean_processed_frames": 989.3333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 992,
+        "reverse": 1027,
+        "even-odd": 990,
+        "outside-in": 1005,
+        "hash-1": 1013,
+        "hash-2": 992
+      },
+      "mean_processed_frames": 1003.1666666666666
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1028,
+        "reverse": 1033,
+        "even-odd": 1007,
+        "outside-in": 1024,
+        "hash-1": 1028,
+        "hash-2": 1011
+      },
+      "mean_processed_frames": 1021.8333333333334
+    },
+    {
+      "batch_size": 4,
+      "stable_checks": 4,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1035,
+        "reverse": 1040,
+        "even-odd": 1035,
+        "outside-in": 1035,
+        "hash-1": 1039,
+        "hash-2": 1035
+      },
+      "mean_processed_frames": 1036.5
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 958,
+        "reverse": 958,
+        "even-odd": 967,
+        "outside-in": 953,
+        "hash-1": 974,
+        "hash-2": 959
+      },
+      "mean_processed_frames": 961.5
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 958,
+        "reverse": 966,
+        "even-odd": 975,
+        "outside-in": 953,
+        "hash-1": 974,
+        "hash-2": 959
+      },
+      "mean_processed_frames": 964.1666666666666
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 967,
+        "reverse": 966,
+        "even-odd": 975,
+        "outside-in": 953,
+        "hash-1": 974,
+        "hash-2": 962
+      },
+      "mean_processed_frames": 966.1666666666666
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 967,
+        "reverse": 998,
+        "even-odd": 978,
+        "outside-in": 954,
+        "hash-1": 978,
+        "hash-2": 962
+      },
+      "mean_processed_frames": 972.8333333333334
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 967,
+        "reverse": 999,
+        "even-odd": 978,
+        "outside-in": 983,
+        "hash-1": 996,
+        "hash-2": 962
+      },
+      "mean_processed_frames": 980.8333333333334
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 967,
+        "reverse": 1012,
+        "even-odd": 978,
+        "outside-in": 983,
+        "hash-1": 996,
+        "hash-2": 970
+      },
+      "mean_processed_frames": 984.3333333333334
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 975,
+        "reverse": 1012,
+        "even-odd": 978,
+        "outside-in": 999,
+        "hash-1": 996,
+        "hash-2": 983
+      },
+      "mean_processed_frames": 990.5
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1001,
+        "reverse": 1022,
+        "even-odd": 990,
+        "outside-in": 1005,
+        "hash-1": 1008,
+        "hash-2": 992
+      },
+      "mean_processed_frames": 1003.0
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1028,
+        "reverse": 1030,
+        "even-odd": 1007,
+        "outside-in": 1024,
+        "hash-1": 1021,
+        "hash-2": 1011
+      },
+      "mean_processed_frames": 1020.1666666666666
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 2,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1035,
+        "reverse": 1040,
+        "even-odd": 1035,
+        "outside-in": 1035,
+        "hash-1": 1040,
+        "hash-2": 1035
+      },
+      "mean_processed_frames": 1036.6666666666667
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1024,
+        "reverse": 1024,
+        "even-odd": 1025,
+        "outside-in": 1024,
+        "hash-1": 1026,
+        "hash-2": 1021
+      },
+      "mean_processed_frames": 1024.0
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1024,
+        "reverse": 1024,
+        "even-odd": 1025,
+        "outside-in": 1024,
+        "hash-1": 1026,
+        "hash-2": 1021
+      },
+      "mean_processed_frames": 1024.0
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1024,
+        "reverse": 1026,
+        "even-odd": 1025,
+        "outside-in": 1024,
+        "hash-1": 1026,
+        "hash-2": 1021
+      },
+      "mean_processed_frames": 1024.3333333333333
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1026,
+        "reverse": 1042,
+        "even-odd": 1027,
+        "outside-in": 1024,
+        "hash-1": 1026,
+        "hash-2": 1021
+      },
+      "mean_processed_frames": 1027.6666666666667
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1026,
+        "reverse": 1042,
+        "even-odd": 1027,
+        "outside-in": 1026,
+        "hash-1": 1034,
+        "hash-2": 1023
+      },
+      "mean_processed_frames": 1029.6666666666667
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1026,
+        "reverse": 1042,
+        "even-odd": 1027,
+        "outside-in": 1026,
+        "hash-1": 1034,
+        "hash-2": 1023
+      },
+      "mean_processed_frames": 1029.6666666666667
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1026,
+        "reverse": 1042,
+        "even-odd": 1027,
+        "outside-in": 1034,
+        "hash-1": 1034,
+        "hash-2": 1036
+      },
+      "mean_processed_frames": 1033.1666666666667
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1040,
+        "hash-2": 1040
+      },
+      "mean_processed_frames": 1042.0
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1040
+      },
+      "mean_processed_frames": 1042.5
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 3,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1039.6666666666667
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1039.6666666666667
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 8,
+      "stable_checks": 4,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1038
+      },
+      "mean_processed_frames": 1038.8333333333333
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1039.6666666666667
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1038,
+        "reverse": 1043,
+        "even-odd": 1038,
+        "outside-in": 1038,
+        "hash-1": 1038,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1039.6666666666667
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 2,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 3,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.0,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.005,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.01,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.02,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.03,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.04,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.05,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.075,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.1,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    },
+    {
+      "batch_size": 16,
+      "stable_checks": 4,
+      "min_margin": 0.15,
+      "eligible": true,
+      "failed_orders": [],
+      "processed_frames_by_order": {
+        "natural": 1043,
+        "reverse": 1043,
+        "even-odd": 1043,
+        "outside-in": 1043,
+        "hash-1": 1043,
+        "hash-2": 1043
+      },
+      "mean_processed_frames": 1043.0
+    }
+  ],
+  "validation_runtime": {
+    "full": {
+      "seconds": 72.52176062500075,
+      "processed_frames": 1043,
+      "stopped_tracklets": 0
+    },
+    "2": {
+      "seconds": 44.99665174999973,
+      "processed_frames": 592,
+      "stopped_tracklets": 67
+    },
+    "4": {
+      "seconds": 52.46234574999835,
+      "processed_frames": 710,
+      "stopped_tracklets": 50
+    },
+    "8": {
+      "seconds": 69.43233216699446,
+      "processed_frames": 958,
+      "stopped_tracklets": 14
+    },
+    "16": {
+      "seconds": 74.4001406249954,
+      "processed_frames": 1038,
+      "stopped_tracklets": 1
+    }
+  },
+  "test": {
+    "full": {
+      "metrics": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 183,
+        "assignment_rank1": 1.0,
+        "pre_constraint": {
+          "rank1": 0.994535519125683,
+          "top3": 1.0,
+          "MRR": 0.9972677595628415,
+          "median_rank": 1,
+          "units": 183,
+          "assignment_rank1": 0.9890710382513661
+        }
+      },
+      "compute": {
+        "input_frames": 1448,
+        "processed_frames": 1448,
+        "skipped_frames": 0,
+        "stopped_tracklets": 0,
+        "tracklets": 183,
+        "fraction_saved": 0.0
+      }
+    },
+    "early_stop": {
+      "metrics": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 183,
+        "assignment_rank1": 1.0,
+        "pre_constraint": {
+          "rank1": 0.994535519125683,
+          "top3": 1.0,
+          "MRR": 0.9972677595628415,
+          "median_rank": 1,
+          "units": 183,
+          "assignment_rank1": 0.9890710382513661
+        }
+      },
+      "compute": {
+        "input_frames": 1448,
+        "processed_frames": 954,
+        "skipped_frames": 494,
+        "stopped_tracklets": 78,
+        "tracklets": 183,
+        "fraction_saved": 0.3411602209944752
+      }
+    }
+  },
+  "test_runtime": {
+    "full": {
+      "seconds": 104.10317437499907,
+      "processed_frames": 1448,
+      "stopped_tracklets": 0
+    },
+    "early_stop": {
+      "seconds": 72.4446105829993,
+      "processed_frames": 954,
+      "stopped_tracklets": 78
+    },
+    "speedup": 1.43700371272931,
+    "time_saved_fraction": 0.30410757387627496
+  },
+  "caveats": [
+    "Runtime is one warmed MPS ReID-stage measurement, not end-to-end latency.",
+    "Ground-truth player-match groups are not tracker-generated tracklets.",
+    "The policy is validated with identity score pooling at temperature 10.",
+    "The test split was reused during project development."
+  ]
+}

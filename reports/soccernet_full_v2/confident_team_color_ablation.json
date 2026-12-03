@@ -1,0 +1,174 @@
+{
+  "question": "Does keeping only the highest-margin team-color seeds reduce prototype contamination while preserving iterative refinement?",
+  "selection": "Choose on train and validation only. Assignment may not regress on either split and cycles are forbidden; then maximize worst-split assignment gain, mean assignment, MRR, Rank-1, and prefer more seeds. Test is scored once only if a trimmed candidate wins.",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "keep_fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "validation": {
+    "train": {
+      "0.25": {
+        "rank1": 0.9818325434439179,
+        "top3": 0.9968404423380727,
+        "MRR": 0.989362822538178,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.9818325434439179,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "refinement_rounds": 288
+      },
+      "0.5": {
+        "rank1": 0.981042654028436,
+        "top3": 0.9960505529225908,
+        "MRR": 0.9889020537124803,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.981042654028436,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "refinement_rounds": 287
+      },
+      "0.75": {
+        "rank1": 0.981042654028436,
+        "top3": 0.9968404423380727,
+        "MRR": 0.9890995260663508,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.981042654028436,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "refinement_rounds": 287
+      },
+      "1.0": {
+        "rank1": 0.981042654028436,
+        "top3": 0.9968404423380727,
+        "MRR": 0.9890995260663508,
+        "median_rank": 1,
+        "units": 1266,
+        "assignment_rank1": 0.981042654028436,
+        "converged_games": 286,
+        "cycle_games": 0,
+        "refinement_rounds": 287
+      }
+    },
+    "val": {
+      "0.25": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9827586206896551,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "refinement_rounds": 14
+      },
+      "0.5": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9827586206896551,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "refinement_rounds": 14
+      },
+      "0.75": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9827586206896551,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "refinement_rounds": 14
+      },
+      "1.0": {
+        "rank1": 0.9655172413793104,
+        "top3": 1.0,
+        "MRR": 0.9827586206896551,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9827586206896551,
+        "converged_games": 12,
+        "cycle_games": 0,
+        "refinement_rounds": 14
+      }
+    }
+  },
+  "eligible_fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "chosen_keep_fraction": 0.25,
+  "validation_selected_trimmed_candidate": true,
+  "test_opened": true,
+  "test": {
+    "baseline": {
+      "rank1": 0.9672131147540983,
+      "top3": 0.994535519125683,
+      "MRR": 0.98224043715847,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "converged_games": 12,
+      "cycle_games": 0,
+      "refinement_rounds": 19
+    },
+    "candidate": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.994535519125683,
+      "MRR": 0.9795081967213115,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "converged_games": 11,
+      "cycle_games": 1,
+      "refinement_rounds": 19
+    },
+    "delta": {
+      "rank1": -0.005464480874316946,
+      "MRR": -0.002732240437158473,
+      "assignment_rank1": 0.0
+    },
+    "baseline_errors": [
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "6NtwHZ7F",
+        "assigned": "UVnq6dH9"
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "UVnq6dH9",
+        "assigned": "6NtwHZ7F"
+      }
+    ],
+    "candidate_errors": [
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "6NtwHZ7F",
+        "assigned": "UVnq6dH9"
+      },
+      {
+        "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+        "truth": "UVnq6dH9",
+        "assigned": "6NtwHZ7F"
+      }
+    ]
+  },
+  "accepted": false,
+  "decision": "Reject confidence trimming: the train/validation-selected candidate failed the frozen test non-regression gate.",
+  "caveats": [
+    "The test split has been reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

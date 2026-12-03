@@ -1,0 +1,57 @@
+{
+  "protocol": "ImageNet initialization; train-split fitting only; epoch and zero-observed-error threshold selected on validation; test images loaded once after freezing choices.",
+  "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+  "backbone": "vit_small_patch16_224.augreg_in21k",
+  "device": "mps",
+  "seed": 42,
+  "frames_per_train_tracklet": 4,
+  "initial_checkpoint": "runs/soccernet_full_v8/clean_image_jnr_continued.pt",
+  "selected_epoch": 0,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": null,
+      "tracklets": 116,
+      "raw_rank1": 0.31896551724137934,
+      "raw_mrr": 0.5029850942741942,
+      "roster_rank1": 0.6896551724137931,
+      "roster_mrr": 0.8113711001642036
+    }
+  ],
+  "validation": {
+    "metrics": {
+      "tracklets": 116,
+      "raw_rank1": 0.31896551724137934,
+      "raw_mrr": 0.5029850942741942,
+      "roster_rank1": 0.6896551724137931,
+      "roster_mrr": 0.8113711001642036
+    },
+    "confirmation": {
+      "threshold": 3.6635150909423833,
+      "confirmed": 13,
+      "coverage": 0.11206896551724138,
+      "precision": 1.0
+    }
+  },
+  "test": {
+    "metrics": {
+      "tracklets": 183,
+      "raw_rank1": 0.39344262295081966,
+      "raw_mrr": 0.5613226682715925,
+      "roster_rank1": 0.5846994535519126,
+      "roster_mrr": 0.725727596629236
+    },
+    "confirmation": {
+      "confirmed": 13,
+      "coverage": 0.07103825136612021,
+      "precision": 1.0,
+      "errors": []
+    },
+    "absent_train_numbers": [
+      36,
+      56,
+      88
+    ]
+  },
+  "checkpoint": "runs/soccernet_full_v8/clean_image_jnr_final.pt"
+}

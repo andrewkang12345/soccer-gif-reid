@@ -1,0 +1,758 @@
+{
+  "selection": "Policy selected on validation: require 100% confirmed precision, then maximize constrained assignment, constrained MRR, confirmed coverage, labelled frame-level number accuracy/evidence, pre-constraint assignment/MRR, and finally prefer fewer views.",
+  "views": {
+    "default": {
+      "crop_start": 0.16666666666666666,
+      "crop_end": 0.6666666666666666
+    },
+    "top50": {
+      "crop_start": 0.0,
+      "crop_end": 0.5
+    },
+    "mid10_55": {
+      "crop_start": 0.1,
+      "crop_end": 0.55
+    }
+  },
+  "per_frame_fusion": "Keep one view with highest score, then lowest uncertainty.",
+  "prediction_fingerprints": {
+    "default": {
+      "checkpoint_sha256": "536ec612136ec522f23bcf3ebf88b4d794c6fc02ea0f7e301cd22eeb259df4e6",
+      "source_model_sha256": "05123bfdcd7c9d9157b9eed95df0eb29dab1dfff1550da626045dbc1b7dda1b1",
+      "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+      "preprocess": "vertical_region_resize_224_full_probabilities_v1",
+      "view": "default",
+      "crop_start": 0.16666666666666666,
+      "crop_end": 0.6666666666666666
+    },
+    "top50": {
+      "checkpoint_sha256": "536ec612136ec522f23bcf3ebf88b4d794c6fc02ea0f7e301cd22eeb259df4e6",
+      "source_model_sha256": "05123bfdcd7c9d9157b9eed95df0eb29dab1dfff1550da626045dbc1b7dda1b1",
+      "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+      "preprocess": "vertical_region_resize_224_full_probabilities_v1",
+      "view": "top50",
+      "crop_start": 0.0,
+      "crop_end": 0.5
+    },
+    "mid10_55": {
+      "checkpoint_sha256": "536ec612136ec522f23bcf3ebf88b4d794c6fc02ea0f7e301cd22eeb259df4e6",
+      "source_model_sha256": "05123bfdcd7c9d9157b9eed95df0eb29dab1dfff1550da626045dbc1b7dda1b1",
+      "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b",
+      "preprocess": "vertical_region_resize_224_full_probabilities_v1",
+      "view": "mid10_55",
+      "crop_start": 0.1,
+      "crop_end": 0.55
+    }
+  },
+  "jnr_settings": {
+    "min_score": 0.5,
+    "max_uncertainty": 0.5,
+    "min_votes": 2,
+    "single_vote_min_score": 0.97,
+    "single_vote_max_uncertainty": 0.05,
+    "capacity_aware_single_votes": true,
+    "team_color_weight": 0.05,
+    "soft_number_weight": 0.05
+  },
+  "candidates": [
+    "default",
+    "default+top50",
+    "default+mid10_55",
+    "top50+mid10_55",
+    "default+top50+mid10_55"
+  ],
+  "chosen": "default+top50+mid10_55",
+  "validation": {
+    "default": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5436241610738255,
+        "mean_true_number_probability": 0.42159098567643577,
+        "mean_uncertainty_weighted_true_excess": 0.3972217740664449,
+        "frames": 1043
+      }
+    },
+    "default+top50": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5465004793863855,
+        "mean_true_number_probability": 0.4247187021045458,
+        "mean_uncertainty_weighted_true_excess": 0.3997879133106639,
+        "frames": 1043
+      }
+    },
+    "default+mid10_55": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.551294343240652,
+        "mean_true_number_probability": 0.43307926219191323,
+        "mean_uncertainty_weighted_true_excess": 0.4079629053742366,
+        "frames": 1043
+      }
+    },
+    "top50+mid10_55": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 91,
+      "confirmed_coverage": 0.7844827586206896,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 79,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5215723873441994,
+        "mean_true_number_probability": 0.3816553669563685,
+        "mean_uncertainty_weighted_true_excess": 0.35037501780898933,
+        "frames": 1043
+      }
+    },
+    "default+top50+mid10_55": {
+      "baseline": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 116
+      },
+      "baseline_assignment_rank1": 1.0,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 93,
+      "confirmed_coverage": 0.8017241379310345,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 21,
+        "seeded_tracklets": 81,
+        "described_tracklets": 113
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 116
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "labelled_frame_evidence": {
+        "frame_top1_accuracy": 0.5522531160115053,
+        "mean_true_number_probability": 0.4332177803414911,
+        "mean_uncertainty_weighted_true_excess": 0.40796688864763214,
+        "frames": 1043
+      }
+    }
+  },
+  "test": {
+    "default": {
+      "baseline": {
+        "rank1": 0.9890710382513661,
+        "top3": 1.0,
+        "MRR": 0.994535519125683,
+        "median_rank": 1,
+        "units": 183
+      },
+      "number_constrained": {
+        "rank1": 0.994535519125683,
+        "top3": 1.0,
+        "MRR": 0.9972677595628415,
+        "median_rank": 1,
+        "units": 183
+      },
+      "baseline_assignment_rank1": 0.9781420765027322,
+      "number_constrained_assignment_rank1": 0.9890710382513661,
+      "confirmed_tracklets": 145,
+      "confirmed_coverage": 0.7923497267759563,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 24,
+        "seeded_tracklets": 109,
+        "described_tracklets": 177
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 183
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.016483516483516536
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008241758241758212
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.017243870839146896
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008621935419573502
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.027472527472527486
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.0344877416782938
+        ]
+      }
+    },
+    "selected": {
+      "baseline": {
+        "rank1": 0.994535519125683,
+        "top3": 1.0,
+        "MRR": 0.9972677595628415,
+        "median_rank": 1,
+        "units": 183
+      },
+      "number_constrained": {
+        "rank1": 1.0,
+        "top3": 1.0,
+        "MRR": 1.0,
+        "median_rank": 1,
+        "units": 183
+      },
+      "baseline_assignment_rank1": 0.9890710382513661,
+      "number_constrained_assignment_rank1": 1.0,
+      "confirmed_tracklets": 149,
+      "confirmed_coverage": 0.8142076502732241,
+      "confirmed_precision": 1.0,
+      "team_color": {
+        "weight": 0.05,
+        "seeded_teams": 24,
+        "seeded_tracklets": 113,
+        "described_tracklets": 177
+      },
+      "soft_number": {
+        "weight": 0.05,
+        "described_tracklets": 183
+      },
+      "paired_player_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.016483516483516536
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008241758241758212
+          ]
+        }
+      },
+      "paired_match_bootstrap": {
+        "rank1": {
+          "delta": 0.005464480874316946,
+          "ci95": [
+            0.0,
+            0.0172438708391469
+          ]
+        },
+        "top3": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "MRR": {
+          "delta": 0.002732240437158473,
+          "ci95": [
+            0.0,
+            0.008621935419573394
+          ]
+        }
+      },
+      "assignment_player_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.027472527472527486
+        ]
+      },
+      "assignment_match_bootstrap": {
+        "delta": 0.010928961748633892,
+        "ci95": [
+          0.0,
+          0.03448774167829369
+        ]
+      }
+    }
+  },
+  "selected_vs_default_assignment_bootstrap": {
+    "players": {
+      "delta": 0.010928961748633892,
+      "ci95": [
+        0.0,
+        0.02717391304347827
+      ]
+    },
+    "games": {
+      "delta": 0.010928961748633892,
+      "ci95": [
+        0.0,
+        0.03409090909090906
+      ]
+    }
+  },
+  "caveats": [
+    "The test split was reused during project development.",
+    "The external JNR model has a SoccerNet training-overlap caveat.",
+    "Ground-truth player-match groups are not tracker-generated tracklets.",
+    "Multiple crop views increase external-JNR encoding cost linearly."
+  ]
+}

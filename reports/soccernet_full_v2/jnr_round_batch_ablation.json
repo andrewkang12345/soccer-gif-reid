@@ -1,0 +1,33 @@
+{
+  "policy": "For each match, initialize rank_many with one sequential JNR tracklet, then combine the next four frames of every active tracklet. Keep each tracklet's two-vote stopping decision independent.",
+  "settings": {
+    "check_batch_size": 4,
+    "stop_votes": 2
+  },
+  "sequential": {
+    "seconds": 9.782449874997837,
+    "processed_frames": 863,
+    "view_evaluations": 1861
+  },
+  "round_batched": {
+    "seconds": 8.401259541999025,
+    "processed_frames": 863,
+    "view_evaluations": 1861
+  },
+  "same_processed_paths": true,
+  "same_per_tracklet_view_costs": true,
+  "number_mismatches": 0,
+  "maximum_score_difference": 1.1920928955078125e-07,
+  "maximum_uncertainty_difference": 1.862645149230957e-09,
+  "maximum_probability_difference": 1.1920928955078125e-07,
+  "evidence_mismatches": 0,
+  "maximum_soft_evidence_difference": 1.1910430330885902e-07,
+  "speedup": 1.1644027691436096,
+  "time_saved_fraction": 0.14119063738101878,
+  "caveats": [
+    "One warmed MPS JNR-stage run; this is not end-to-end latency.",
+    "Ground-truth player-match groups stand in for rank_many calls sharing one roster.",
+    "The external JNR model has a SoccerNet training-overlap caveat.",
+    "The test split was reused during project development."
+  ]
+}

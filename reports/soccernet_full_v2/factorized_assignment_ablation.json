@@ -1,0 +1,271 @@
+{
+  "selection": "Factorized photo weight selected on validation assignment Rank-1, then MRR and independent Rank-1; test scored once.",
+  "policy": "Keep normalized-prototype scores for independent ranking; use factorized scores only for complete-tracklet Sinkhorn and Hungarian assignment.",
+  "checkpoint": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/best.pt",
+  "checkpoint_sha256": "cd93e217bcdfc2e7b4161e5938b3f7a4db3b4d7bc890b98dec6d30f49406aea7",
+  "feature_cache": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/number_cache_mps",
+  "local_cache": "/Users/zcgu/Documents/CV/runs/soccernet_full_v8/global_local_cache",
+  "bootstrap_draws": 5000,
+  "weights": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "chosen_photo_weight": 0.3,
+  "validation": {
+    "baseline_normalized_prototype": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655
+    },
+    "factorized_sweep": {
+      "0.0": {
+        "rank1": 0.853448275862069,
+        "top3": 0.9827586206896551,
+        "MRR": 0.9152298850574713,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.8879310344827587
+      },
+      "0.05": {
+        "rank1": 0.9051724137931034,
+        "top3": 0.9827586206896551,
+        "MRR": 0.9439655172413792,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.8879310344827587
+      },
+      "0.1": {
+        "rank1": 0.9310344827586207,
+        "top3": 1.0,
+        "MRR": 0.964080459770115,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9051724137931034
+      },
+      "0.15": {
+        "rank1": 0.9396551724137931,
+        "top3": 1.0,
+        "MRR": 0.9683908045977012,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "0.2": {
+        "rank1": 0.9482758620689655,
+        "top3": 1.0,
+        "MRR": 0.9741379310344828,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "0.25": {
+        "rank1": 0.9482758620689655,
+        "top3": 1.0,
+        "MRR": 0.9741379310344828,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "0.3": {
+        "rank1": 0.9568965517241379,
+        "top3": 1.0,
+        "MRR": 0.978448275862069,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9655172413793104
+      },
+      "0.35": {
+        "rank1": 0.9396551724137931,
+        "top3": 1.0,
+        "MRR": 0.9698275862068966,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9482758620689655
+      },
+      "0.4": {
+        "rank1": 0.9310344827586207,
+        "top3": 1.0,
+        "MRR": 0.9655172413793104,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9310344827586207
+      },
+      "0.45": {
+        "rank1": 0.9224137931034483,
+        "top3": 1.0,
+        "MRR": 0.9597701149425287,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9310344827586207
+      },
+      "0.5": {
+        "rank1": 0.9137931034482759,
+        "top3": 1.0,
+        "MRR": 0.9511494252873562,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.9310344827586207
+      },
+      "0.55": {
+        "rank1": 0.8620689655172413,
+        "top3": 1.0,
+        "MRR": 0.9238505747126436,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.8620689655172413
+      },
+      "0.6": {
+        "rank1": 0.8448275862068966,
+        "top3": 0.9827586206896551,
+        "MRR": 0.9066091954022988,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.8620689655172413
+      },
+      "0.65": {
+        "rank1": 0.8362068965517241,
+        "top3": 0.9741379310344828,
+        "MRR": 0.898994252873563,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.8362068965517241
+      },
+      "0.7": {
+        "rank1": 0.7931034482758621,
+        "top3": 0.9568965517241379,
+        "MRR": 0.8708333333333332,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.8189655172413793
+      },
+      "0.75": {
+        "rank1": 0.7672413793103449,
+        "top3": 0.9396551724137931,
+        "MRR": 0.8515804597701149,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.7672413793103449
+      },
+      "0.8": {
+        "rank1": 0.7413793103448276,
+        "top3": 0.9224137931034483,
+        "MRR": 0.8322660098522167,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.7327586206896551
+      },
+      "0.85": {
+        "rank1": 0.7068965517241379,
+        "top3": 0.8706896551724138,
+        "MRR": 0.8036124794745484,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.7241379310344828
+      },
+      "0.9": {
+        "rank1": 0.6551724137931034,
+        "top3": 0.853448275862069,
+        "MRR": 0.7727216748768472,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.6896551724137931
+      },
+      "0.95": {
+        "rank1": 0.5948275862068966,
+        "top3": 0.8275862068965517,
+        "MRR": 0.7364771483305966,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.5603448275862069
+      },
+      "1.0": {
+        "rank1": 0.5517241379310345,
+        "top3": 0.8448275862068966,
+        "MRR": 0.7106150793650793,
+        "median_rank": 1,
+        "units": 116,
+        "assignment_rank1": 0.5603448275862069
+      }
+    }
+  },
+  "test": {
+    "baseline_normalized_prototype": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.9890710382513661,
+      "MRR": 0.9766848816029144,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9672131147540983
+    },
+    "factorized_scores": {
+      "rank1": 0.9508196721311475,
+      "top3": 0.9890710382513661,
+      "MRR": 0.9704007285974499,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9781420765027322
+    },
+    "assignment_only_policy": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.9890710382513661,
+      "MRR": 0.9766848816029144,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9781420765027322
+    }
+  },
+  "assignment_clustered_intervals": {
+    "players": {
+      "difference": 0.010928961748633892,
+      "ci95": [
+        0.0,
+        0.027472527472527486
+      ],
+      "clusters": 182
+    },
+    "games": {
+      "difference": 0.010928961748633892,
+      "ci95": [
+        0.0,
+        0.0344877416782938
+      ],
+      "clusters": 12
+    }
+  },
+  "recipe": {
+    "local_feature_weight": 0.4,
+    "independent_photo_weight": 0.4,
+    "factorized_assignment_photo_weight": 0.3,
+    "score_pool_temperature": 10,
+    "score_normalization": "sinkhorn40x20",
+    "assignment": "Hungarian"
+  },
+  "caveats": [
+    "This policy is valid only for complete tracklet batches with at most one tracklet per identity.",
+    "The player- and match-cluster confidence intervals should be considered before deployment.",
+    "The test split was reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

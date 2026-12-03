@@ -1,0 +1,1010 @@
+{
+  "selection": "Detection threshold and face weight selected on validation assignment Rank-1, then MRR and Rank-1; test scored once.",
+  "decision": "Reject the face cue for complete-tracklet assignment: the validation-selected configuration changed no test assignment, and neither remaining goalkeeper pair had a usable high-confidence query face.",
+  "face_models": {
+    "detector_sha256": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+    "recognizer_sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+    "detector_threshold": 0.55,
+    "scales": [
+      1,
+      2
+    ],
+    "manifest_sha256": "fb81766a5bfc81c7ce182e5bec8fd62b5eaae976ae24663ff796b27f0cc5b73b"
+  },
+  "detection_thresholds": [
+    0.55,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "face_weights": [
+    0.0,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "chosen": {
+    "detection_threshold": 0.9,
+    "face_weight": 0.025
+  },
+  "validation": {
+    "0.55/0": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 89,
+      "face_observations": 353,
+      "reference_identities": 116,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.55/0.025": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 89,
+      "face_observations": 353,
+      "reference_identities": 116,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.55/0.05": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 89,
+      "face_observations": 353,
+      "reference_identities": 116,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.55/0.075": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 89,
+      "face_observations": 353,
+      "reference_identities": 116,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.55/0.1": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 89,
+      "face_observations": 353,
+      "reference_identities": 116,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.55/0.15": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 89,
+      "face_observations": 353,
+      "reference_identities": 116,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.55/0.2": {
+      "rank1": 0.9482758620689655,
+      "top3": 1.0,
+      "MRR": 0.9741379310344828,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9482758620689655,
+      "face_tracklets": 89,
+      "face_observations": 353,
+      "reference_identities": 116,
+      "errors": [
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "8zxfYRtn",
+          "assigned": "YqaMp0rN",
+          "truth_team": "1. FSV Mainz 05",
+          "assigned_team": "1. FSV Mainz 05",
+          "has_query_face": false
+        },
+        {
+          "game": "germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich",
+          "truth": "YqaMp0rN",
+          "assigned": "8zxfYRtn",
+          "truth_team": "1. FSV Mainz 05",
+          "assigned_team": "1. FSV Mainz 05",
+          "has_query_face": true
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "GWSMlnRk",
+          "assigned": "I5d54NWB",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt",
+          "has_query_face": false
+        },
+        {
+          "game": "germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund",
+          "truth": "I5d54NWB",
+          "assigned": "GWSMlnRk",
+          "truth_team": "Eintracht Frankfurt",
+          "assigned_team": "Eintracht Frankfurt",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.7/0": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 77,
+      "face_observations": 240,
+      "reference_identities": 114,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.7/0.025": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 77,
+      "face_observations": 240,
+      "reference_identities": 114,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.7/0.05": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 77,
+      "face_observations": 240,
+      "reference_identities": 114,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.7/0.075": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 77,
+      "face_observations": 240,
+      "reference_identities": 114,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.7/0.1": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 77,
+      "face_observations": 240,
+      "reference_identities": 114,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.7/0.15": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 77,
+      "face_observations": 240,
+      "reference_identities": 114,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.7/0.2": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 77,
+      "face_observations": 240,
+      "reference_identities": 114,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.8/0": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 61,
+      "face_observations": 164,
+      "reference_identities": 111,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.8/0.025": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 61,
+      "face_observations": 164,
+      "reference_identities": 111,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.8/0.05": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 61,
+      "face_observations": 164,
+      "reference_identities": 111,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.8/0.075": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 61,
+      "face_observations": 164,
+      "reference_identities": 111,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.8/0.1": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 61,
+      "face_observations": 164,
+      "reference_identities": 111,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.8/0.15": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 61,
+      "face_observations": 164,
+      "reference_identities": 111,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.8/0.2": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 61,
+      "face_observations": 164,
+      "reference_identities": 111,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.9/0": {
+      "rank1": 0.9655172413793104,
+      "top3": 1.0,
+      "MRR": 0.9827586206896551,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 38,
+      "face_observations": 64,
+      "reference_identities": 108,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.9/0.025": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 38,
+      "face_observations": 64,
+      "reference_identities": 108,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.9/0.05": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 38,
+      "face_observations": 64,
+      "reference_identities": 108,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.9/0.075": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 38,
+      "face_observations": 64,
+      "reference_identities": 108,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.9/0.1": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 38,
+      "face_observations": 64,
+      "reference_identities": 108,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.9/0.15": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 38,
+      "face_observations": 64,
+      "reference_identities": 108,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    },
+    "0.9/0.2": {
+      "rank1": 0.9741379310344828,
+      "top3": 1.0,
+      "MRR": 0.9870689655172413,
+      "median_rank": 1,
+      "units": 116,
+      "assignment_rank1": 0.9827586206896551,
+      "face_tracklets": 38,
+      "face_observations": 64,
+      "reference_identities": 108,
+      "errors": [
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "2wCEQg05",
+          "assigned": "KUrMsHso",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        },
+        {
+          "game": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+          "truth": "KUrMsHso",
+          "assigned": "2wCEQg05",
+          "truth_team": "Malaga",
+          "assigned_team": "Malaga",
+          "has_query_face": true
+        }
+      ]
+    }
+  },
+  "test": {
+    "self_seeded_team_color": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.994535519125683,
+      "MRR": 0.9795081967213115,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "face_tracklets": 34,
+      "face_observations": 47,
+      "reference_identities": 174,
+      "errors": [
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "assigned": "UVnq6dH9",
+          "truth_team": "AS Roma",
+          "assigned_team": "Atalanta",
+          "has_query_face": false
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "UVnq6dH9",
+          "assigned": "6NtwHZ7F",
+          "truth_team": "Atalanta",
+          "assigned_team": "AS Roma",
+          "has_query_face": false
+        }
+      ]
+    },
+    "with_face_cue": {
+      "rank1": 0.9617486338797814,
+      "top3": 0.994535519125683,
+      "MRR": 0.9795081967213115,
+      "median_rank": 1,
+      "units": 183,
+      "assignment_rank1": 0.9890710382513661,
+      "face_tracklets": 34,
+      "face_observations": 47,
+      "reference_identities": 174,
+      "errors": [
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "6NtwHZ7F",
+          "assigned": "UVnq6dH9",
+          "truth_team": "AS Roma",
+          "assigned_team": "Atalanta",
+          "has_query_face": false
+        },
+        {
+          "game": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+          "truth": "UVnq6dH9",
+          "assigned": "6NtwHZ7F",
+          "truth_team": "Atalanta",
+          "assigned_team": "AS Roma",
+          "has_query_face": false
+        }
+      ]
+    }
+  },
+  "paired_player_bootstrap": {
+    "rank1": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "MRR": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "paired_match_bootstrap": {
+    "rank1": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "MRR": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "assignment_clustered_intervals": {
+    "players": {
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "clusters": 182
+    },
+    "games": {
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "clusters": 12
+    }
+  },
+  "caveats": [
+    "This cue adds separate biometric models and is not part of the CLIP checkpoint.",
+    "Only detected faces contribute; missing faces add zero evidence.",
+    "The validation-selected cue changed matrix ranking but not validation assignment.",
+    "The test split was reused during project development.",
+    "Ground-truth player-match groups are not tracker-generated tracklets."
+  ]
+}

@@ -1,0 +1,35 @@
+shot,track_id,first_frame,last_frame,frames_seen,true_name_or_unknown,evidence
+1,1,10,774,758,Elliot Anderson,player 5
+1,2,10,366,357,Josko Gvardiol,player 24
+1,3,10,774,763,Erling Haaland,player 9
+1,4,10,774,761,Noni Madueke,player 20
+1,5,10,774,748,Jeremy Doku,player 11
+1,7,10,774,765,Unknown,referee
+1,15,10,575,566,David Raya,goalkeeper 1
+1,36,51,139,85,Unknown,sideline staff
+1,84,231,774,544,Martin Odegaard,player 8
+1,146,457,774,318,Jurrien Timber,player 12
+1,148,478,774,293,Ezri Konsa,player 15
+2,1,775,932,133,Erling Haaland,face
+2,4,775,847,58,Erling Haaland,face
+2,14,846,879,32,Erling Haaland,face
+2,26,894,1031,130,Jurrien Timber,player 12
+2,34,911,985,75,Unknown,sideline staff
+2,38,916,1028,113,Noni Madueke,player 20
+2,45,927,970,44,Unknown,steward
+2,46,936,1019,84,Unknown,sideline staff
+2,50,956,1031,76,David Raya,goalkeeper 1
+2,58,968,1033,66,Ezri Konsa,player 15
+2,75,983,1031,49,Bruno Guimaraes,player 39
+2,99,1028,1131,80,Erling Haaland,face
+2,100,1028,1120,66,Riccardo Calafiori,player 33
+2,107,1052,1072,21,Gabriel Magalhaes,player 6
+2,126,1114,1230,88,Josko Gvardiol,player 24
+2,135,1133,1203,39,David Raya,goalkeeper 1
+2,185,1263,1413,151,Unknown,referee
+2,187,1263,1588,326,Unknown,coach
+2,190,1266,1593,328,Unknown,coach
+2,191,1266,1592,327,Unknown,steward
+2,193,1271,1521,249,Unknown,spectator
+2,265,1429,1592,164,Unknown,sideline staff
+2,271,1472,1590,119,Unknown,referee

@@ -60,6 +60,15 @@ def seed_everything(seed):
         torch.cuda.manual_seed_all(seed)
 
 
+def default_device():
+    """Choose the best available accelerator without assuming one host platform."""
+    if torch.cuda.is_available():
+        return "cuda:0"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 def atomic_json(path, value):
     atomic_write(path, lambda p: p.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n"))
 

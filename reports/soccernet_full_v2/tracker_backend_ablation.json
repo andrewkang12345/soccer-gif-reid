@@ -1,0 +1,219 @@
+{
+  "question": "Can a newer tracker backend or a relaxed BoT-SORT association gate reduce soccer-player fragmentation without introducing identity switches?",
+  "video": "demo_inputs/arsenal_city/clip_full_recording.mp4",
+  "environment": {
+    "device": "Apple MPS",
+    "ultralytics_version": "8.4.224",
+    "detector": "yolo11s.pt",
+    "image_size": 640,
+    "confidence": 0.15,
+    "detector_batch_size": 4,
+    "shot_cut_detection": true
+  },
+  "protocol": {
+    "structural_metrics": "Count every shot-local tracker ID and emitted person-frame; continuity is observed frames divided by first-to-last span. These are fragmentation proxies, not HOTA or IDF1.",
+    "appearance_audit": "Export up to three large, temporally separated crops per track and measure pairwise cosine similarity with the project SoccerNet ViT-L/14 ReID checkpoint. Manually inspect low-similarity and newly extended tracks.",
+    "selection_rule": "A candidate must preserve person-frame coverage and speed without adding a manually visible cross-player association. Fewer raw tracks alone is not sufficient."
+  },
+  "backend_screen_600_frames": {
+    "botsort_no_gmc": {
+      "seconds": 11.437,
+      "processing_fps": 52.459,
+      "person_frames": 10009,
+      "tracks": 57,
+      "mean_track_length": 175.596,
+      "mean_continuity": 0.994142,
+      "tracks_at_least_100_frames": 25,
+      "tracks_at_least_300_frames": 17,
+      "tracks_below_10_frames": 21
+    },
+    "ocsort": {
+      "seconds": 11.472,
+      "processing_fps": 52.301,
+      "person_frames": 9921,
+      "tracks": 65,
+      "mean_track_length": 152.631,
+      "mean_continuity": 0.987189,
+      "tracks_at_least_100_frames": 28,
+      "tracks_at_least_300_frames": 17,
+      "tracks_below_10_frames": 27
+    },
+    "deepocsort_without_reid": {
+      "seconds": 11.551,
+      "processing_fps": 51.942,
+      "person_frames": 9862,
+      "tracks": 62,
+      "mean_track_length": 159.065,
+      "mean_continuity": 0.987432,
+      "tracks_at_least_100_frames": 27,
+      "tracks_at_least_300_frames": 17,
+      "tracks_below_10_frames": 25
+    },
+    "fasttrack": {
+      "seconds": 11.488,
+      "processing_fps": 52.226,
+      "person_frames": 10040,
+      "tracks": 68,
+      "mean_track_length": 147.647,
+      "mean_continuity": 0.972512,
+      "tracks_at_least_100_frames": 28,
+      "tracks_at_least_300_frames": 15,
+      "tracks_below_10_frames": 22
+    },
+    "tracktrack_official_defaults": {
+      "seconds": 20.332,
+      "processing_fps": 29.51,
+      "person_frames": 9269,
+      "tracks": 33,
+      "mean_track_length": 280.879,
+      "mean_continuity": 0.972128,
+      "tracks_at_least_100_frames": 24,
+      "tracks_at_least_300_frames": 16,
+      "tracks_below_10_frames": 3,
+      "caveat": "Its official 0.6/0.25/0.7 confidence gates and sparse-optical-flow GMC are not matched to the current BoT-SORT profile."
+    },
+    "tracktrack_matched_gates_without_gmc": {
+      "seconds": 13.0,
+      "processing_fps": 46.154,
+      "person_frames": 10263,
+      "tracks": 62,
+      "mean_track_length": 165.532,
+      "mean_continuity": 0.967198,
+      "tracks_at_least_100_frames": 26,
+      "tracks_at_least_300_frames": 16,
+      "tracks_below_10_frames": 20,
+      "decision": "Rejected: after matching the confidence gates and disabling GMC, it emitted more fragmented tracks and was about 12% slower than BoT-SORT no-GMC."
+    }
+  },
+  "botsort_memory_screen_600_frames": {
+    "track_buffer_30": {
+      "person_frames": 10009,
+      "tracks": 57,
+      "mean_continuity": 0.994142
+    },
+    "track_buffer_60": {
+      "person_frames": 10009,
+      "tracks": 57,
+      "mean_continuity": 0.994142
+    },
+    "track_buffer_90": {
+      "person_frames": 10009,
+      "tracks": 57,
+      "mean_continuity": 0.994142
+    },
+    "decision": "Rejected: doubling or tripling lost-track memory changed no emitted row, so the observed fragmentation was not caused by the 30-frame expiry on this segment."
+  },
+  "botsort_match_threshold_1800_frames": {
+    "match_0_80_baseline": {
+      "seconds": 34.021,
+      "processing_fps": 52.908,
+      "person_frames": 20677,
+      "tracks": 191,
+      "mean_track_length": 108.257,
+      "median_track_length": 36,
+      "mean_continuity": 0.95925,
+      "tracks_at_least_100_frames": 59,
+      "tracks_at_least_300_frames": 22,
+      "tracks_at_least_600_frames": 7,
+      "tracks_below_10_frames": 74,
+      "appearance_review_tracks": 157,
+      "mean_sample_pair_similarity": 0.876398,
+      "mean_minimum_sample_similarity": 0.839139,
+      "tracks_with_minimum_similarity_below_0_7": 29,
+      "tracks_with_minimum_similarity_below_0_5": 4
+    },
+    "match_0_82": {
+      "seconds": 34.292,
+      "processing_fps": 52.491,
+      "person_frames": 20728,
+      "tracks": 172,
+      "mean_track_length": 120.512,
+      "median_track_length": 43,
+      "mean_continuity": 0.956642,
+      "tracks_at_least_100_frames": 57,
+      "tracks_at_least_300_frames": 22,
+      "tracks_at_least_600_frames": 8,
+      "tracks_below_10_frames": 64,
+      "manual_failure": "Shot 1 track 11 was extended from the Arsenal player visible around frames 216-228 to Manchester City number 30 at frame 696."
+    },
+    "match_0_85": {
+      "seconds": 35.654,
+      "processing_fps": 50.485,
+      "person_frames": 20838,
+      "tracks": 158,
+      "mean_track_length": 131.886,
+      "median_track_length": 54,
+      "mean_continuity": 0.960552,
+      "tracks_at_least_100_frames": 56,
+      "tracks_at_least_300_frames": 21,
+      "tracks_at_least_600_frames": 10,
+      "tracks_below_10_frames": 52,
+      "appearance_review_tracks": 141,
+      "mean_sample_pair_similarity": 0.877263,
+      "mean_minimum_sample_similarity": 0.841625,
+      "tracks_with_minimum_similarity_below_0_7": 25,
+      "tracks_with_minimum_similarity_below_0_5": 4,
+      "manual_failure": "The same shot 1 track 11 cross-team switch remained despite aggregate appearance proxies slightly improving."
+    },
+    "match_0_90": {
+      "seconds": 34.001,
+      "processing_fps": 52.94,
+      "person_frames": 20925,
+      "tracks": 145,
+      "mean_track_length": 144.31,
+      "median_track_length": 57,
+      "mean_continuity": 0.95264,
+      "tracks_at_least_100_frames": 56,
+      "tracks_at_least_300_frames": 21,
+      "tracks_at_least_600_frames": 12,
+      "tracks_below_10_frames": 45,
+      "appearance_review_tracks": 129,
+      "mean_sample_pair_similarity": 0.866217,
+      "mean_minimum_sample_similarity": 0.825716,
+      "tracks_with_minimum_similarity_below_0_7": 27,
+      "tracks_with_minimum_similarity_below_0_5": 8,
+      "manual_failures": [
+        "Shot 2 track 38 switched from the purple goalkeeper to Arsenal number 6.",
+        "Shot 1 tracks 11 and 16 crossed teams or players after being extended."
+      ]
+    }
+  },
+  "native_reid_screen_600_frames": {
+    "baseline": {
+      "config": "botsort.yaml",
+      "detected_tracks": 58,
+      "exported_tracks": 55,
+      "exported_person_frames": 10016,
+      "mean_track_length": 182.109,
+      "median_track_length": 64,
+      "mean_continuity": 0.984453,
+      "tracks_at_most_12_frames": 21
+    },
+    "detector_feature_reid_default_gates": {
+      "config": "configs/botsort_reid.yaml",
+      "detected_tracks": 75,
+      "exported_tracks": 63,
+      "exported_person_frames": 10159,
+      "mean_track_length": 161.254,
+      "median_track_length": 48,
+      "mean_continuity": 0.989545,
+      "tracks_at_most_12_frames": 23
+    },
+    "detector_feature_reid_strict_gates": {
+      "temporary_config": {
+        "proximity_thresh": 0.7,
+        "appearance_thresh": 0.9
+      },
+      "detected_tracks": 79,
+      "exported_tracks": 65,
+      "exported_person_frames": 10143,
+      "mean_track_length": 156.046,
+      "median_track_length": 42,
+      "mean_continuity": 0.983134,
+      "tracks_at_most_12_frames": 25
+    },
+    "reproducibility": "The default-gate run exactly reproduced the earlier 75 detected and 63 exported tracks. configs/botsort_reid.yaml differs from the Ultralytics 8.4.224 BoT-SORT default only by setting with_reid true; model auto reuses detector features.",
+    "decision": "Rejected: native detector-feature ReID recovered 1.4% more exported person-frames but increased detected track fragments by 29.3% and reduced mean track length by 11.5%. Stronger spatial and appearance gates fragmented the output further, so the regression is not explained by permissive gates. YOLO detector features are not a reliable soccer-player identity cue on this clip."
+  },
+  "decision": "Retain configs/botsort_no_gmc.yaml with match_thresh 0.8. OC-SORT, Deep OC-SORT, FastTrack, and calibrated TrackTrack did not improve the matched fragmentation/speed screen. Native detector-feature ReID increased fragmentation by 29.3%, and stricter ReID gates were worse. Increasing track_buffer changed nothing. Relaxing BoT-SORT match_thresh reduced raw fragments, but every tested value above 0.8 introduced a manually confirmed cross-player association; aggregate crop-similarity averages were not sufficient to catch that regression."
+}
