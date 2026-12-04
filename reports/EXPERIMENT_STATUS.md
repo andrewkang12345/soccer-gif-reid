@@ -1,6 +1,6 @@
 # Soccer player re-identification — full experiment status
 
-_Updated 2026-12-03. Current model: `runs/soccernet_full_v8/best.pt` (completed and verified
+_Updated 2026-12-04. Current model: `runs/soccernet_full_v8/best.pt` (completed and verified
 2026-10-21, paired-data only). Previous run: `runs/soccernet_full_v7/` (historical, auxiliary
 identity leakage found). Frozen supervised manifest: `4f9de598127cd103…`._
 
@@ -134,6 +134,13 @@ DINOv3 beat DINOv2 by 9.19 points after head training but was below CLIP when fr
 PE-Core-G ran at 448 pixels against CLIP's 224, and each encoder has one trained head on a
 reused test split. Whether v8's augmentation, fine-tuning and number fusion improve a
 PE-Core-G model is untested.
+
+**Decision (2026-12-04): no v9 on PE-Core-G at 448; v8 remains the current model.** On one
+RTX PRO 4500, its embedding took 63 ms for one crop against 6.9 ms for v8's CLIP ViT-L/14 at 224.
+One demo frame of 22 crops took 1.14 s against 54 ms, about 21 times as long. At the demo's
+sampling rate, about 50 crops per second of video at 25 fps, the encoder alone would need about
+2.6 GPU-seconds per second of video. Training would also take about 10–12 hours against v8's
+4.4. PE-Core-G at 224 pixels has not been measured.
 See the [backbone comparison report](soccernet_full_v2/backbone_comparison.md).
 
 ## 5. Argentina–France remains poor

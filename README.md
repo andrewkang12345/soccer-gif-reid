@@ -104,6 +104,11 @@ recipe also includes augmentation, visual fine-tuning, and jersey-number supervi
 [backbone comparison](reports/soccernet_full_v2/backbone_comparison.md) and the
 [DINOv2 comparison](reports/soccernet_full_v2/dinov2_comparison.md).
 
+PE-Core-G will not replace CLIP in the trained matcher. Batched, it takes about 21 times as long
+per crop as v8's encoder: 1.14 s against 54 ms for 22 crops on one RTX PRO 4500 GPU. The video
+demo would fall well behind real time. v8 remains the current matcher; see the
+[measured cost](reports/soccernet_full_v2/backbone_comparison.md#measured-cost-against-v8).
+
 Fusion ranks one prototype per identity, combining reference embeddings with CLIP
 text embeddings for known roster numbers. The photo weight of 0.5 was selected on validation.
 

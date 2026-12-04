@@ -14,6 +14,11 @@ and tied with CLIP after head training. Each encoder has one trained head, score
 split reused during development, and PE-Core-G ran at a larger input size than CLIP
 (see Caveats).
 
+**Decision (2026-12-04): PE-Core-G/14-448 will not be trained into a v9.** Its embedding takes
+about 21 times as long per crop as v8's CLIP ViT-L/14 at 224 when crops are batched, and 9 times
+as long for a single crop. The video demo cannot keep up at that speed
+(see [Measured cost against v8](#measured-cost-against-v8)). v8 remains the current model.
+
 | Model | Input | Within-match Rank-1 | Within-match mAP | Whole-split Rank-1 | Whole-split mAP |
 |---|---:|---:|---:|---:|---:|
 | Frozen DINOv2 ViT-S/14 | 224 | 8.43% | 12.83% | 0.90% | 1.72% |
@@ -85,6 +90,39 @@ SigLIP 2 and PE-Core-G use the contrastive image embedding from `open_clip`. DIN
 final-layer CLS token, as DINOv2 did. DINOv3's weights were loaded in bf16 because its FP32
 weights alone take 27 GB. The other encoders keep FP32 weights under bf16 autocast.
 
+### Measured cost against v8
+
+| Measurement | CLIP ViT-L/14 @ 224 (v8) | PE-Core-G/14 @ 448 | Ratio |
+|---|---:|---:|---:|
+| Embed 1 crop | 6.9 ms | 63 ms | 9.2× |
+| Embed 8 crops | 19 ms | 412 ms | 21.6× |
+| Embed 22 crops in chunks of 8 (one demo frame) | 54 ms | 1.14 s | 21.0× |
+| Embed 64 crops | 164 ms (390 crops/s) | 3.39 s (19 crops/s) | 20.6× |
+| Inference peak memory | 1.9 GB | 11.7 GB | |
+| Training step, head only | 0.10 s | 1.67 s | 16.7× |
+| Training step, last two blocks trainable | 0.11 s | 1.80 s | 17.1× |
+| Training peak memory, last two blocks trainable | 2.3 GB | 14.4 GB | |
+
+Times cover the full embedding, encoder and projection head, under bf16 autocast with FP32
+weights as v8 runs, on one otherwise idle RTX PRO 4500 Blackwell. Training steps use v8's
+16 query and 16 reference images, microbatch-8 encoding, Circle Loss and AdamW. The ratio
+tracks compute: PE-Core-G has six times CLIP ViT-L's vision parameters and four times its image
+tokens (1,025 against 257).
+
+The video demo samples every tracked player on every 10th frame of a shot. At 25 fps, and
+assuming about 20 crops per sampled frame, that is about 50 crops per second of video. CLIP
+encodes them in about 0.12 GPU-seconds; PE-Core-G would need about 2.6 GPU-seconds, before
+detection and tracking, so the demo would fall well behind real time.
+
+Training would also be slower, though this did not decide the question. v8's epochs took about
+400 s, or 0.8 s a step against 0.1 s of GPU time, so CPU augmentation limited v8. A PE-Core-G
+v9 would be limited by the GPU at about 1.75 s a step: about 16 minutes an epoch with
+validation, and 10–12 hours for v8's 40–45 epochs, after porting the CLIP-specific training,
+checkpoint, number-anchor and inference code.
+
+PE-Core-G at 224 pixels would use a quarter of the image tokens. Its cost and accuracy have not
+been measured.
+
 ## Protocol
 
 The protocol matches the [DINOv2 comparison](dinov2_comparison.md). Every encoder stayed frozen.
@@ -131,8 +169,9 @@ excludes zero against each.
   score lies between the two frozen-encoder heads (22.03% and 24.52%), so that recipe's photo
   benefit is within run-to-run noise; its larger gain comes from number fusion. Whether the
   recipe or number fusion improves a PE-Core-G model is untested.
-- PE-Core-G is about six times CLIP ViT-L's vision size and runs at four times the pixels. The
-  video demo's per-frame budget has not been measured with it.
+- The cost measurements use random inputs on one GPU model. The demo crop rate assumes about
+  20 crops per sampled frame; it varies with the number of tracked players and the minimum crop
+  size.
 
 ## Reproduction
 
@@ -145,6 +184,12 @@ log in with `hf auth login` before running it. From the repository root on a CUD
 python -m pip install 'transformers==5.2.0' 'open_clip_torch==3.3.0'
 OPENBLAS_NUM_THREADS=4 python -m experiments.soccernet_full_v2.compare_backbones \
   --backbones siglip2_giant pe_core_g dinov3_7b clip_rerun
+```
+
+To repeat the cost measurements on an otherwise idle GPU:
+
+```bash
+python -m experiments.soccernet_full_v2.benchmark_backbone_cost
 ```
 
 Weights are pinned to the revisions linked above. Outputs go to
